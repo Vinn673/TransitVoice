@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Kiosk suara TransitVoice untuk tiket KA Bandara dan rute transit Dukuh Atas.">
+    <title>TransitVoice | Kiosk suara</title>
+  </head>
+  <body class="kiosk-page">
+    <header class="topbar topbar--dark">
+      <a class="brand" href="./" aria-label="TransitVoice, kiosk suara">
+        <span class="brand-mark" aria-hidden="true"></span>TransitVoice
+      </a>
+      <span class="topbar-location">Dukuh Atas / BNI City</span>
+    </header>
+    <main class="kiosk" aria-label="Kiosk informasi perjalanan">
+      <section class="voice-panel" aria-label="Percakapan">
+        <div class="voice-display">
+          <p class="voice-status" id="voice-status" role="status"><span class="status-dot" aria-hidden="true"></span><span id="voice-status-text">Siap</span></p>
+          <h1 id="voice-heading">Mau ke mana?</h1>
+          <p class="voice-copy" id="voice-copy">Tanya rute transit atau coba pesan tiket KA Bandara dengan suara.</p>
+          <div class="transcript" id="transcript" hidden>
+            <p class="field-label">Transkrip</p>
+            <p id="transcript-text"></p>
+          </div>
+        </div>
+        <div class="voice-controls">
+          <p class="message message--dark" id="voice-error" role="alert" hidden></p>
+          <div class="voice-level" id="voice-level" hidden>
+            <label for="kiosk-meter">Level mikrofon</label>
+            <meter id="kiosk-meter" min="0" max="1" value="0"></meter>
+          </div>
+          <button class="button button--primary voice-button" id="voice-action" type="button">
+            <svg id="mic-icon" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <rect x="9" y="2.5" width="6" height="12" rx="3"></rect><path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1M12 18v3.5m-4 0h8"></path>
+            </svg>
+            <span id="voice-action-text">Mulai bicara</span>
+          </button>
+          <button class="text-button" type="button" id="demo-without-mic" hidden>Coba tanpa mikrofon</button>
+          <p class="voice-footnote" id="voice-footnote">Mode simulasi <span aria-hidden="true">·</span> Audio tetap di browser</p>
+        </div>
+      </section>
+      <section class="result-panel" aria-labelledby="result-heading">
+        <div class="result-inner">
+          <div class="result-top">
+            <h2 id="result-heading">Perjalanan</h2>
+            <span class="simulation-label">Simulasi</span>
+          </div>
+          <div id="result-content">
+            <div class="ticket ticket--example">
+              <div class="ticket-main">
+                <p class="ticket-kind">Contoh rute KRL</p>
+                <div class="ticket-route">
+                  <div><span class="field-label">Dari</span><strong>Dukuh Atas</strong></div>
+                  <span class="ticket-arrow" aria-hidden="true">→</span>
+                  <div><span class="field-label">Ke</span><strong>Bogor</strong></div>
+                </div>
+              </div>
+              <div class="ticket-stub"><div><span class="field-label">Perjalanan</span><strong>1 transit</strong></div></div>
+            </div>
+            <figure class="sample">
+              <figcaption>Coba ucapkan</figcaption>
+              <blockquote>“Dari Dukuh Atas mau ke Bogor, transit di mana dan tarifnya berapa?”</blockquote>
+            </figure>
+          </div>
+          <div class="scenario-field">
+            <label for="scenario">Contoh simulasi</label>
+            <select id="scenario">
+              <option value="route">Cari rute transit</option>
+              <option value="ticket">Pesan tiket KA Bandara</option>
+              <option value="both">Pesan tiket dan cari rute</option>
+            </select>
+          </div>
+          <dl class="metrics">
+            <div><dt>Latency</dt><dd title="Tersedia saat ASR lokal terhubung">Belum terhubung</dd></div>
+            <div><dt>RTF</dt><dd title="Tersedia saat ASR lokal terhubung">Belum terhubung</dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/kiosk/main.js"></script>
+  </body>
+</html>

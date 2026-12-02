@@ -1,0 +1,128 @@
+.recorder-page { background: var(--paper-cool); }
+.recorder-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 69fr) minmax(0, 31fr);
+  min-height: calc(100svh - var(--bar-height));
+}
+.recording-area,
+.recorder-sidebar { padding: clamp(30px, 4vh, 55px) var(--page-gutter); }
+.recording-inner { max-inline-size: 1050px; margin-inline: auto; }
+.recording-inner h1 { font-size: 4rem; letter-spacing: -.025em; }
+.intro { max-inline-size: 64ch; margin-top: 12px; color: var(--muted); }
+.prompt-sheet {
+  min-block-size: 202px;
+  padding: 21px 25px;
+  margin-top: 23px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.prompt-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 9px;
+  border-bottom: 1px dashed var(--line-strong);
+  color: var(--muted);
+  font-weight: 600;
+}
+#sentence-id { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+#sentence {
+  margin-top: 12px;
+  max-inline-size: 53ch;
+  font-size: 1.8rem;
+  line-height: 1.38;
+}
+.recording-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  font-weight: 700;
+}
+.rec-status { display: flex; align-items: center; gap: .65em; }
+.recording-indicator {
+  inline-size: 12px;
+  block-size: 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+[data-phase="recording"] .recording-indicator { color: var(--error); background: var(--error); }
+[data-phase="recording"] .rec-status { color: var(--error); }
+.recording-status time { font-variant-numeric: tabular-nums; }
+.audio-level {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 13px;
+  margin-top: 5px;
+  color: var(--muted);
+}
+.audio-level meter { inline-size: 100%; block-size: 13px; appearance: none; }
+.audio-level meter::-webkit-meter-optimum-value { background: var(--focus); }
+.audio-level meter::-webkit-meter-bar { background: var(--paper-deep); border: 1px solid var(--line-strong); }
+.record-actions,
+.review { margin-top: 18px; }
+.record-actions,
+.review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.record-actions .button { min-inline-size: 152px; }
+.record-icon {
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 50%;
+  background: currentColor;
+}
+[data-phase="recording"] .record-icon { border-radius: 2px; }
+.shortcut, .recording-footnote, #filename { color: var(--muted); }
+kbd {
+  font: inherit;
+  font-weight: 700;
+  padding: .02em .35em;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  color: var(--ink);
+  background: var(--white);
+}
+.review audio {
+  display: block;
+  width: min(100%, 460px);
+  height: 48px;
+}
+#filename { overflow-wrap: anywhere; margin-block: 5px 9px; }
+.recording-area .message { margin-top: 12px; }
+.recording-footnote, .completion { margin-top: 12px; }
+.completion { font-weight: 700; }
+.recorder-sidebar {
+  padding-inline-start: clamp(27px, 3vw, 58px);
+  color: var(--white);
+  background: var(--ink);
+}
+.sidebar-inner { max-inline-size: 400px; }
+.sidebar-inner h2 { font-size: 2.65rem; }
+.session-fields { display: grid; gap: 15px; margin-top: 24px; }
+.sidebar-inner label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+  color: var(--muted-on-dark);
+}
+.sidebar-inner select { inline-size: 100%; }
+.progress-area, .queue-field {
+  margin-top: 23px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-on-dark);
+}
+#progress-count {
+  display: block;
+  font: 700 3.2rem/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+#session-progress { inline-size: 100%; block-size: 10px; appearance: none; }
+#session-progress::-webkit-progress-bar { background: var(--ink-soft); border: 1px solid var(--line-on-dark); }
+#session-progress::-webkit-progress-value { background: var(--paper); }
+#progress-note, #tempo-note { margin-top: 5px; color: var(--muted-on-dark); }
+@media (max-height: 850px) {
+  .recording-inner h1 { font-size: 3.5rem; }
+  .prompt-sheet { min-block-size: 182px; }
+  #sentence { font-size: 1.65rem; }
+}

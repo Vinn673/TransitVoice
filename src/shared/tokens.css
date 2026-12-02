@@ -1,0 +1,31 @@
+@import '@fontsource/barlow-semi-condensed/latin-600.css';
+@import '@fontsource/barlow-semi-condensed/latin-700.css';
+@import '@fontsource/source-sans-3/latin-400.css';
+@import '@fontsource/source-sans-3/latin-600.css';
+@import '@fontsource/source-sans-3/latin-700.css';
+
+:root {
+  --font-display: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
+  --ink: #171918;
+  --ink-soft: #252925;
+  --paper: #f7f5ef;
+  --paper-cool: #f1f3ef;
+  --white: #fffefa;
+  --paper-deep: #ebe7db;
+  --muted: #565a51;
+  --muted-on-dark: #c4c7bb;
+  --line: #b9b9ad;
+  --line-strong: #6b7164;
+  --line-on-dark: #858b7c;
+  --action: #ffc857;
+  --action-hover: #f6b62f;
+  --error: #8e3027;
+  --error-on-dark: #ffc4b9;
+  --focus: #28594c;
+  --focus-on-dark: #fffefa;
+  --radius: 12px;
+  --page-gutter: clamp(30px, 4vw, 80px);
+  --bar-height: 76px;
+  --transition: 160ms ease-out;
+}

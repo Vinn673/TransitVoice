@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Rekam dan unduh kalimat dataset TransitVoice sebagai WAV 16 kHz mono.">
+    <title>TransitVoice | Perekam dataset</title>
+  </head>
+  <body class="recorder-page">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="TransitVoice, kiosk suara">
+        <span class="brand-mark" aria-hidden="true"></span>TransitVoice
+      </a>
+      <a class="page-link" href="./">Kembali ke kiosk</a>
+    </header>
+    <main class="recorder-layout">
+      <section class="recording-area" aria-labelledby="recorder-title">
+        <div class="recording-inner">
+          <h1 id="recorder-title">Perekam dataset</h1>
+          <p class="intro">Baca persis seperti tertulis. Rekam di ruangan tenang dengan jarak sekitar 15–20 cm dari mikrofon.</p>
+          <div class="prompt-sheet">
+            <div class="prompt-meta">
+              <span id="sentence-id"></span>
+              <span id="sentence-mode"></span>
+            </div>
+            <p id="sentence" aria-live="polite"></p>
+          </div>
+          <div class="recording-status">
+            <div class="rec-status" id="rec-status" role="status"><span class="recording-indicator" aria-hidden="true"></span><span id="rec-status-text">Siap merekam</span></div>
+            <time id="elapsed" datetime="PT0S">00:00</time>
+          </div>
+          <div class="audio-level">
+            <label for="rec-meter">Level mikrofon</label>
+            <meter id="rec-meter" min="0" max="1" value="0"></meter>
+          </div>
+          <p class="message" id="rec-error" role="alert" hidden></p>
+          <div class="record-actions" id="record-actions">
+            <button type="button" class="button button--primary" id="record-button">
+              <span class="record-icon" aria-hidden="true"></span><span id="record-button-text">Rekam</span>
+            </button>
+            <p class="shortcut"><kbd>Spasi</kbd> untuk mulai atau berhenti</p>
+          </div>
+          <div class="review" id="review" hidden>
+            <audio id="playback" controls preload="metadata" aria-label="Putar ulang rekaman"></audio>
+            <p id="filename"></p>
+            <div class="review-actions">
+              <button type="button" class="button button--primary" id="download">Unduh WAV &amp; lanjut</button>
+              <button type="button" class="button" id="retry">Ulangi rekaman</button>
+            </div>
+          </div>
+          <p class="completion" id="completion" role="status" hidden></p>
+          <p class="recording-footnote">WAV 16 kHz mono. File disimpan lewat unduhan browser.</p>
+        </div>
+      </section>
+      <aside class="recorder-sidebar" aria-labelledby="session-title">
+        <div class="sidebar-inner">
+          <h2 id="session-title">Sesi rekam</h2>
+          <div class="session-fields">
+            <div>
+              <label for="speaker">Speaker</label>
+              <select id="speaker">
+                <option value="spk02" selected>spk02 · Orang 2</option>
+                <option value="spk01">spk01 · Orang 1</option>
+                <option value="spk03">spk03 · Orang 3</option>
+                <option value="spk04">spk04 · Orang 4</option>
+                <option value="spk05">spk05 · Orang 5</option>
+              </select>
+            </div>
+            <div>
+              <label for="tempo">Tempo</label>
+              <select id="tempo">
+                <option value="normal">Normal · 25 kalimat</option>
+                <option value="cepat">Cepat · 10 kalimat</option>
+              </select>
+            </div>
+          </div>
+          <div class="progress-area">
+            <label for="session-progress">Kemajuan speaker</label>
+            <strong id="progress-count">0 / 35</strong>
+            <progress id="session-progress" max="35" value="0"></progress>
+            <p id="progress-note">Normal 0/25 · Cepat 0/10</p>
+          </div>
+          <div class="queue-field">
+            <label for="sentence-picker">Pilih kalimat</label>
+            <select id="sentence-picker"></select>
+            <p id="tempo-note">Baca dengan tempo bicara biasa.</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+    <script type="module" src="/src/recorder/main.js"></script>
+  </body>
+</html>
