@@ -7,77 +7,126 @@
     <title>TransitVoice | Kiosk suara</title>
   </head>
   <body class="kiosk-page">
-    <header class="topbar topbar--dark">
-      <a class="brand" href="./" aria-label="TransitVoice, kiosk suara">
-        <span class="brand-mark" aria-hidden="true"></span>TransitVoice
-      </a>
-      <span class="topbar-location">Dukuh Atas / BNI City</span>
-    </header>
-    <main class="kiosk" aria-label="Kiosk informasi perjalanan">
-      <section class="voice-panel" aria-label="Percakapan">
-        <div class="voice-display">
-          <p class="voice-status" id="voice-status" role="status"><span class="status-dot" aria-hidden="true"></span><span id="voice-status-text">Siap</span></p>
-          <h1 id="voice-heading">Mau ke mana?</h1>
-          <p class="voice-copy" id="voice-copy">Tanya rute transit atau coba pesan tiket KA Bandara dengan suara.</p>
-          <div class="transcript" id="transcript" hidden>
-            <p class="field-label">Transkrip</p>
-            <p id="transcript-text"></p>
-          </div>
+    <div class="station-shell">
+      <header class="station-header">
+        <nav class="station-nav" aria-label="Menu utama">
+          <a id="nav-services" href="#layanan" aria-current="page">Layanan</a>
+          <a id="nav-tickets" href="#tiket-saya">Tiket saya</a>
+        </nav>
+        <a class="station-brand" href="#layanan" aria-label="TransitVoice, halaman layanan">TransitVoice</a>
+        <div class="station-header-info">
+          <span class="station-location">Dukuh Atas / BNI City</span>
+          <span class="simulation-label">Mode simulasi</span>
         </div>
-        <div class="voice-controls">
-          <p class="message message--dark" id="voice-error" role="alert" hidden></p>
-          <div class="voice-level" id="voice-level" hidden>
-            <label for="kiosk-meter">Level mikrofon</label>
-            <meter id="kiosk-meter" min="0" max="1" value="0"></meter>
-          </div>
-          <button class="button button--primary voice-button" id="voice-action" type="button">
-            <svg id="mic-icon" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-              <rect x="9" y="2.5" width="6" height="12" rx="3"></rect><path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1M12 18v3.5m-4 0h8"></path>
-            </svg>
-            <span id="voice-action-text">Mulai bicara</span>
-          </button>
-          <button class="text-button" type="button" id="demo-without-mic" hidden>Coba tanpa mikrofon</button>
-          <p class="voice-footnote" id="voice-footnote">Mode simulasi <span aria-hidden="true">·</span> Audio tetap di browser</p>
-        </div>
-      </section>
-      <section class="result-panel" aria-labelledby="result-heading">
-        <div class="result-inner">
-          <div class="result-top">
-            <h2 id="result-heading">Perjalanan</h2>
-            <span class="simulation-label">Simulasi</span>
-          </div>
-          <div id="result-content">
-            <div class="ticket ticket--example">
-              <div class="ticket-main">
-                <p class="ticket-kind">Contoh rute KRL</p>
-                <div class="ticket-route">
-                  <div><span class="field-label">Dari</span><strong>Dukuh Atas</strong></div>
-                  <span class="ticket-arrow" aria-hidden="true">→</span>
-                  <div><span class="field-label">Ke</span><strong>Bogor</strong></div>
-                </div>
+      </header>
+
+      <main>
+        <div class="kiosk" id="services-view" aria-label="Kiosk informasi perjalanan">
+        <section class="voice-panel" aria-label="Percakapan">
+          <div class="voice-display">
+            <p class="voice-status" id="voice-status" role="status"><span class="status-dot" aria-hidden="true"></span><span id="voice-status-text">Siap</span></p>
+            <h1 id="voice-heading">Mau ke mana hari ini?</h1>
+            <p class="voice-copy" id="voice-copy">Tanya rute, titik transit, dan tarif, atau coba pesan tiket KA Bandara lewat suara.</p>
+            <div class="transcript" id="transcript" hidden>
+              <p class="field-label" id="transcript-label">Transkrip</p>
+              <p id="transcript-text"></p>
+              <div class="transcript-editor" id="transcript-editor" hidden>
+                <label for="transcript-input">Koreksi transkrip</label>
+                <textarea id="transcript-input" rows="3" maxlength="300"></textarea>
               </div>
-              <div class="ticket-stub"><div><span class="field-label">Perjalanan</span><strong>1 transit</strong></div></div>
             </div>
-            <figure class="sample">
-              <figcaption>Coba ucapkan</figcaption>
-              <blockquote>“Dari Dukuh Atas mau ke Bogor, transit di mana dan tarifnya berapa?”</blockquote>
-            </figure>
           </div>
-          <div class="scenario-field">
-            <label for="scenario">Contoh simulasi</label>
-            <select id="scenario">
-              <option value="route">Cari rute transit</option>
-              <option value="ticket">Pesan tiket KA Bandara</option>
-              <option value="both">Pesan tiket dan cari rute</option>
-            </select>
+
+          <div class="voice-controls">
+            <div class="journey-bar">
+              <div class="scenario-field">
+                <label for="scenario" class="field-label">Layanan</label>
+                <select id="scenario">
+                  <option value="route">Tanya rute transit</option>
+                  <option value="ticket">Pesan tiket KA Bandara</option>
+                  <option value="both">Tanya rute dan pesan tiket</option>
+                </select>
+              </div>
+              <div class="journey-example">
+                <p class="field-label">Contoh ucapan</p>
+                <p id="current-example">“Dari Dukuh Atas mau ke Bogor, transit di mana dan tarifnya berapa?”</p>
+              </div>
+              <button class="button button--primary voice-button" id="voice-action" type="button">
+                <svg id="mic-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                  <rect x="9" y="2.5" width="6" height="12" rx="3"></rect><path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1M12 18v3.5m-4 0h8"></path>
+                </svg>
+                <span id="voice-action-text">Mulai panggilan</span>
+              </button>
+            </div>
+            <div class="voice-level" id="voice-level" hidden>
+              <label for="kiosk-meter">Level mikrofon</label>
+              <meter id="kiosk-meter" min="0" max="1" value="0"></meter>
+            </div>
+            <div class="call-options" id="call-options" hidden>
+              <button class="button" id="edit-transcript" type="button">Edit teks</button>
+              <button class="button" id="retry-voice" type="button">Ucapkan ulang</button>
+            </div>
+            <p class="message" id="voice-error" role="alert" hidden></p>
+            <button class="text-button" type="button" id="demo-without-mic" hidden>Coba tanpa mikrofon</button>
+            <button class="text-button end-button" type="button" id="end-call" hidden>Akhiri sesi</button>
           </div>
-          <dl class="metrics">
-            <div><dt>Latency</dt><dd title="Tersedia saat ASR lokal terhubung">Belum terhubung</dd></div>
-            <div><dt>RTF</dt><dd title="Tersedia saat ASR lokal terhubung">Belum terhubung</dd></div>
-          </dl>
+        </section>
+
+        <section class="result-panel" aria-labelledby="result-heading" hidden>
+          <div class="result-top">
+            <h2 id="result-heading">Panduan perjalanan</h2>
+          </div>
+          <section class="spoken-reply" id="reply" aria-labelledby="reply-heading" hidden>
+            <h3 id="reply-heading">Jawaban TransitVoice</h3>
+            <p id="reply-text" role="status"></p>
+            <div class="reply-controls">
+              <button class="button" type="button" id="play-reply" hidden aria-describedby="reply-audio-status">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 9v6h4l5 4V5L7 9H3Zm13-1.5a6 6 0 0 1 0 9m3-12a10 10 0 0 1 0 15"/>
+                </svg>
+                <span>Dengarkan jawaban</span>
+              </button>
+              <span id="reply-audio-status" role="status">Menunggu integrasi Piper.</span>
+            </div>
+            <audio id="reply-audio" preload="none" hidden></audio>
+          </section>
+          <div id="result-content"></div>
+        </section>
         </div>
-      </section>
-    </main>
+        <section class="bookings" id="tickets-view" aria-labelledby="tickets-heading" hidden>
+          <div class="bookings-header">
+            <div>
+              <h1 id="tickets-heading" tabindex="-1">Tiket saya</h1>
+              <p class="bookings-note" id="tickets-note">Tiket simulasi tersimpan di browser ini.</p>
+            </div>
+            <a class="button" id="book-another" href="#layanan" data-book-ticket hidden>Pesan tiket lagi</a>
+          </div>
+          <div class="bookings-empty" id="tickets-empty">
+            <svg class="empty-ticket-icon" width="52" height="40" viewBox="0 0 52 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 8h36a3 3 0 0 1 3 3v5a4 4 0 0 0 0 8v5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-5a4 4 0 0 0 0-8v-5a3 3 0 0 1 3-3Z"></path>
+              <path d="M34 9v22" stroke-dasharray="2 4"></path>
+              <path d="M13 17h13m-13 6h9"></path>
+            </svg>
+            <h2>Belum ada tiket</h2>
+            <p>Tiket KA Bandara akan muncul di sini setelah kamu mengonfirmasi pembayaran simulasi.</p>
+            <a class="button button--primary" href="#layanan" data-book-ticket>Pesan tiket KA Bandara</a>
+          </div>
+          <div class="bookings-list" id="tickets-list"></div>
+          <p class="message" id="ticket-storage-message" role="status" hidden></p>
+        </section>
+      </main>
+
+      <footer class="station-footer">
+        <p id="voice-footnote">Audio tetap di browser.</p>
+        <details class="system-details">
+          <summary>Status sistem</summary>
+          <dl class="metrics">
+            <div><dt>Latency ASR</dt><dd>Belum terhubung</dd></div>
+            <div><dt>RTF</dt><dd>Belum terhubung</dd></div>
+          </dl>
+        </details>
+      </footer>
+    </div>
     <script type="module" src="/src/kiosk/main.js"></script>
   </body>
 </html>
