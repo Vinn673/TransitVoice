@@ -44,7 +44,7 @@ const states = {
   listening: ['Mendengarkan', 'Silakan bicara', 'Tekan Selesai bicara saat ucapanmu sudah lengkap.', 'Selesai bicara'],
   review: ['Konfirmasi', 'Sudah benar?', 'Periksa transkrip sebelum melanjutkan.', 'Konfirmasi & lanjut'],
   editing: ['Konfirmasi', 'Koreksi ucapanmu', 'Ubah kata yang belum sesuai, lalu konfirmasi.', 'Konfirmasi & lanjut'],
-  processing: ['Memproses', 'Menyiapkan jawaban', 'Transkripsi selesai. TransitVoice sedang mencari jawaban.', 'Menyiapkan jawaban…'],
+  processing: ['Memproses', 'Menyiapkan jawaban', 'Transkripsi selesai. RailTalk sedang mencari jawaban.', 'Menyiapkan jawaban…'],
   result: ['Selesai', 'Ini hasilnya', 'Periksa jawaban atau lanjutkan dengan pertanyaan berikutnya.', 'Tanya lagi'],
 };
 
@@ -75,7 +75,7 @@ const checkout = createCheckout({
 
 // Hapus riwayat yang ditinggalkan versi kiosk sebelumnya.
 try {
-  localStorage.removeItem('transitvoice-tickets-v1');
+  localStorage.removeItem('railtalk-tickets-v1');
 } catch {
   // Browser dapat memblokir penyimpanan lokal.
 }
@@ -230,7 +230,7 @@ function renderTicket(data, mode = 'result') {
     const figure = node('figure', null, 'ticket-qr');
     const canvas = node('canvas');
     canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', 'QR checkout simulasi TransitVoice');
+    canvas.setAttribute('aria-label', 'QR checkout simulasi RailTalk');
     figure.append(canvas, node('figcaption', 'QR simulasi'));
     stub.append(figure);
     const checkoutButton = node('button', 'Saya sudah bayar', 'button button--primary');
@@ -241,7 +241,7 @@ function renderTicket(data, mode = 'result') {
     });
     const checkoutBar = node('div', null, 'ticket-checkout');
     checkoutBar.append(checkoutButton, node('p', 'Konfirmasi pembayaran simulasi.'));
-    void QRCode.toCanvas(canvas, `TransitVoice - SIMULASI - ${data.from} - ${data.to} - ${data.departure}`, {
+    void QRCode.toCanvas(canvas, `RailTalk - SIMULASI - ${data.from} - ${data.to} - ${data.departure}`, {
       width: 112,
       margin: 2,
     }).then(() => main.append(checkoutBar))

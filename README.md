@@ -1,6 +1,6 @@
-# TransitVoice
+# RailTalk
 
-TransitVoice adalah prototipe kiosk suara desktop untuk hub Dukuh Atas dan BNI City. Kiosk memperagakan panduan rute KRL, MRT, dan LRT serta pemesanan tiket KA Bandara dengan QR simulasi. Frontend memakai HTML, CSS, JavaScript, dan Vite.
+RailTalk adalah prototipe kiosk suara desktop untuk hub Dukuh Atas dan BNI City. Kiosk memperagakan panduan rute KRL, MRT, dan LRT serta pemesanan tiket KA Bandara dengan QR simulasi. Frontend memakai HTML, CSS, JavaScript, dan Vite.
 
 ## Jalankan di laptop
 

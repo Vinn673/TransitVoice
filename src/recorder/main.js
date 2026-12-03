@@ -15,7 +15,7 @@ const playback = byId('playback');
 const download = byId('download');
 const retry = byId('retry');
 const message = byId('rec-error');
-const storageKey = 'transitvoice-recordings-v1';
+const storageKey = 'railtalk-recordings-v1';
 
 let finished = new Set();
 try {

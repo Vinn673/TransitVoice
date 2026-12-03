@@ -9,7 +9,7 @@ export function microphoneMessage(error) {
     case 'AbortError':
       return 'Mikrofon tidak bisa dibuka. Tutup aplikasi lain yang memakai mikrofon, lalu coba lagi.';
     case 'NotSupportedError':
-      return 'Perekaman butuh browser yang mendukung mikrofon. Buka TransitVoice melalui localhost.';
+      return 'Perekaman butuh browser yang mendukung mikrofon. Buka RailTalk melalui localhost.';
     default:
       return 'Mikrofon bermasalah. Periksa perangkat input, lalu coba lagi.';
   }

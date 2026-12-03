@@ -14,19 +14,19 @@ HTML, CSS, dan JavaScript dengan Vite untuk frontend kiosk. Integrasi kiosk dire
 
 ## Users
 
-Pengguna utama TransitVoice adalah calon penumpang KA Bandara dan pengguna transit KRL, MRT, atau LRT di hub Dukuh Atas dan BNI City yang belum terbiasa dengan rute atau perpindahan antarmoda. Mereka perlu mencoba pemesanan tiket KA Bandara atau mencari rute, tarif simulasi, dan titik transit dengan mengucapkan pertanyaan dalam bahasa Indonesia.
+Pengguna utama RailTalk adalah calon penumpang KA Bandara dan pengguna transit KRL, MRT, atau LRT di hub Dukuh Atas dan BNI City yang belum terbiasa dengan rute atau perpindahan antarmoda. Mereka perlu mencoba pemesanan tiket KA Bandara atau mencari rute, tarif simulasi, dan titik transit dengan mengucapkan pertanyaan dalam bahasa Indonesia.
 
 Lima anggota tim merekam kalimat dataset dengan HP masing-masing dan menyerahkan rekamannya kepada Orang 4 untuk validasi dan eksperimen.
 
 ## Product Purpose
 
-TransitVoice adalah prototipe kiosk suara untuk membantu pengguna mencari informasi perjalanan dan mencoba pemesanan tiket KA Bandara. Pengguna dapat melihat aplikasi menangkap ucapan mereka sebelum kalimat selesai, kemudian membaca ringkasan tiket simulasi atau panduan rute yang sesuai.
+RailTalk adalah prototipe kiosk suara untuk membantu pengguna mencari informasi perjalanan dan mencoba pemesanan tiket KA Bandara. Pengguna dapat melihat aplikasi menangkap ucapan mereka sebelum kalimat selesai, kemudian membaca ringkasan tiket simulasi atau panduan rute yang sesuai.
 
 Keberhasilan proyek ditunjukkan oleh aplikasi real-time yang bisa dijalankan dan Technical Report yang menggabungkan ketepatan pengenalan ucapan, responsivitas, serta pengalaman pengguna sasaran.
 
 ## Positioning
 
-TransitVoice menggabungkan transkripsi suara real-time dengan dua pekerjaan yang spesifik untuk hub Dukuh Atas dan BNI City, yaitu pemesanan tiket KA Bandara dalam simulasi dan pencarian rute transit antarmoda. Inferensi ASR berjalan secara lokal pada mesin demo.
+RailTalk menggabungkan transkripsi suara real-time dengan dua pekerjaan yang spesifik untuk hub Dukuh Atas dan BNI City, yaitu pemesanan tiket KA Bandara dalam simulasi dan pencarian rute transit antarmoda. Inferensi ASR berjalan secara lokal pada mesin demo.
 
 ## Operating Context
 
