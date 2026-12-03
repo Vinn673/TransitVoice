@@ -4,6 +4,8 @@ import QRCode from 'qrcode';
 import { microphoneMessage, openMicrophone } from '../shared/microphone.js';
 import { demoScenarios, findDemoReply } from '../services/mock-data.js';
 import { fetchReplyAudio, hasTtsEndpoint } from '../services/tts.js';
+import { IDLE_TIMEOUT_SECONDS, kioskOptions } from './config.js';
+import { createCheckout } from './checkout.js';
 
 const byId = (id) => document.getElementById(id);
 const status = byId('voice-status-text');
@@ -18,7 +20,8 @@ const actionText = byId('voice-action-text');
 const fallback = byId('demo-without-mic');
 const footnote = byId('voice-footnote');
 const errorBox = byId('voice-error');
-const scenario = byId('scenario');
+const serviceButtons = [...document.querySelectorAll('[data-service]')];
+const steps = [...document.querySelectorAll('[data-step]')];
 const resultContent = byId('result-content');
 const resultHeading = byId('result-heading');
 const resultPanel = resultHeading.closest('section');
@@ -33,37 +36,27 @@ const replyText = byId('reply-text');
 const replyAudio = byId('reply-audio');
 const audioStatus = byId('reply-audio-status');
 const playReply = byId('play-reply');
-const servicesView = byId('services-view');
-const ticketsView = byId('tickets-view');
-const ticketsHeading = byId('tickets-heading');
-const ticketsList = byId('tickets-list');
-const storageMessage = byId('ticket-storage-message');
-const ticketStorageKey = 'transitvoice-tickets-v1';
-const ticketFields = ['kind', 'from', 'to', 'detail', 'departure', 'total'];
-
-function readTickets() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(ticketStorageKey) ?? '[]');
-    return Array.isArray(saved) ? saved.filter((item) =>
-      item?.type === 'ticket' && ticketFields.every((key) => typeof item[key] === 'string')) : [];
-  } catch {
-    return [];
-  }
-}
-
-const savedTickets = readTickets();
+const paymentFailureToggle = byId('toggle-payment-failure');
 
 const states = {
-  ready: ['Siap', 'Mau ke mana hari ini?', 'Tanya rute, titik transit, dan tarif, atau coba pesan tiket KA Bandara lewat suara.', 'Mulai panggilan'],
+  ready: ['Siap', 'Mau ke mana hari ini?', 'Sebutkan tujuanmu untuk mencari rute, titik transit, dan tarif.', 'Mulai panggilan'],
   opening: ['Siap', 'Membuka mikrofon', 'Izinkan akses mikrofon di browser untuk mulai.', 'Membuka mikrofon…'],
   listening: ['Mendengarkan', 'Silakan bicara', 'Tekan Selesai bicara saat ucapanmu sudah lengkap.', 'Selesai bicara'],
   review: ['Konfirmasi', 'Sudah benar?', 'Periksa transkrip sebelum melanjutkan.', 'Konfirmasi & lanjut'],
   editing: ['Konfirmasi', 'Koreksi ucapanmu', 'Ubah kata yang belum sesuai, lalu konfirmasi.', 'Konfirmasi & lanjut'],
   processing: ['Memproses', 'Menyiapkan jawaban', 'Transkripsi selesai. TransitVoice sedang mencari jawaban.', 'Menyiapkan jawaban…'],
-  result: ['Dijawab', 'Ada lagi?', 'Kamu bisa melanjutkan dengan pertanyaan berikutnya atau mengakhiri sesi.', 'Tanya lagi'],
+  result: ['Selesai', 'Ini hasilnya', 'Periksa jawaban atau lanjutkan dengan pertanyaan berikutnya.', 'Tanya lagi'],
+};
+
+const servicePrompts = {
+  ticket: ['Pesan tiket KA Bandara', 'Sebutkan tujuan, jam berangkat, dan jumlah tiket.'],
+  both: ['Tanya rute dan pesan tiket', 'Sebutkan tujuan perjalanan, jam berangkat KA Bandara, dan jumlah tiket.'],
 };
 
 let phase = 'ready';
+let selectedService = 'route';
+let failPayment = kioskOptions.failPayment;
+let idleTimer;
 let microphone;
 let transcriptTimer;
 let resultTimer;
@@ -72,6 +65,59 @@ let shownWords = 0;
 let microphoneAttempt = 0;
 let audioRequest;
 let audioUrl;
+
+const checkout = createCheckout({
+  renderTicket,
+  resetSession,
+  updateStep,
+  failPayment: () => failPayment,
+});
+
+// Hapus riwayat yang ditinggalkan versi kiosk sebelumnya.
+try {
+  localStorage.removeItem('transitvoice-tickets-v1');
+} catch {
+  // Browser dapat memblokir penyimpanan lokal.
+}
+
+function updateStep(active) {
+  for (const step of steps) {
+    const number = Number(step.dataset.step);
+    step.hidden = kioskOptions.mode === 'uji' && number > 1;
+    if (number === active) step.setAttribute('aria-current', 'step');
+    else step.removeAttribute('aria-current');
+  }
+}
+
+function selectService(service) {
+  selectedService = service;
+  for (const button of serviceButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.service === service));
+  }
+}
+
+function armIdleTimer() {
+  window.clearTimeout(idleTimer);
+  if (kioskOptions.idleEnabled) idleTimer = window.setTimeout(resetSession, IDLE_TIMEOUT_SECONDS * 1000);
+}
+
+function resetSession() {
+  selectService('route');
+  resetDemo();
+  action.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
+audioStatus.hidden = !hasTtsEndpoint;
+byId('system-piper').textContent = hasTtsEndpoint ? 'Endpoint Piper dikonfigurasi.' : 'Menunggu integrasi Piper.';
+byId('system-mode').textContent = kioskOptions.mode === 'uji' ? 'Uji pengguna' : 'Demo';
+document.querySelector('.system-details').open = kioskOptions.debug;
+paymentFailureToggle.hidden = kioskOptions.mode === 'uji';
+paymentFailureToggle.setAttribute('aria-pressed', String(failPayment));
+paymentFailureToggle.addEventListener('click', () => {
+  failPayment = !failPayment;
+  paymentFailureToggle.setAttribute('aria-pressed', String(failPayment));
+});
 
 function stopReplyAudio() {
   audioRequest?.abort();
@@ -82,7 +128,7 @@ function stopReplyAudio() {
   if (audioUrl) URL.revokeObjectURL(audioUrl);
   audioUrl = undefined;
   playReply.hidden = true;
-  audioStatus.textContent = hasTtsEndpoint ? '' : 'Menunggu integrasi Piper.';
+  audioStatus.textContent = '';
 }
 
 async function playReplyAudio(text) {
@@ -117,22 +163,25 @@ function setPhase(next) {
   document.body.dataset.phase = next;
   const [label, title, description, buttonText] = states[next];
   if (status.textContent !== label) status.textContent = label;
-  const ticketOnly = scenario.value === 'ticket';
-  heading.textContent = ticketOnly && next === 'ready' ? 'Pesan tiket KA Bandara' : title;
-  copy.textContent = ticketOnly && next === 'ready' ? 'Sebutkan tujuan, jam berangkat, dan jumlah tiket.' : description;
-  actionText.textContent = ticketOnly && next === 'ready' ? 'Mulai bicara' : buttonText;
-  resultHeading.textContent = ticketOnly ? 'Tiket KA Bandara' : 'Panduan perjalanan';
+  const ready = next === 'ready';
+  const prompt = ready ? servicePrompts[selectedService] : undefined;
+  heading.textContent = prompt?.[0] ?? title;
+  copy.textContent = prompt?.[1] ?? description;
+  actionText.textContent = buttonText;
+  resultHeading.textContent = next === 'result' ? 'Hasil layanan' : 'Panduan perjalanan';
   resultPanel.hidden = next === 'ready';
   byId('mic-icon').toggleAttribute('hidden', !['ready', 'result'].includes(next));
   action.disabled = ['opening', 'processing'].includes(next);
-  scenario.disabled = ['opening', 'listening', 'review', 'editing', 'processing'].includes(next);
+  for (const button of serviceButtons) button.disabled = !ready;
   level.hidden = !(next === 'listening' && microphone);
   transcript.hidden = ['ready', 'opening'].includes(next);
   transcriptText.hidden = next === 'editing';
   transcriptLabel.hidden = next === 'editing';
+  transcriptLabel.textContent = next === 'listening' ? 'Transkrip parsial · Simulasi' : 'Transkrip final · Simulasi';
   editor.hidden = next !== 'editing';
   callOptions.hidden = next !== 'review';
   endCall.hidden = next === 'ready';
+  updateStep(['review', 'editing', 'processing', 'result'].includes(next) ? 1 : 0);
 }
 
 function node(tag, text, className) {
@@ -148,34 +197,17 @@ function labelled(label, value, element = 'strong') {
   return group;
 }
 
-function renderSavedTicket(data) {
-  const ticket = node('article', null, 'saved-ticket');
-  const header = node('header', null, 'saved-ticket-header');
-  header.append(node('h2', data.kind), node('span', 'Dikonfirmasi · Simulasi', 'booking-status'));
-  const route = node('div', null, 'saved-ticket-route');
-  const rail = node('span', null, 'saved-ticket-rail');
-  rail.setAttribute('aria-hidden', 'true');
-  route.append(labelled('Dari', data.from), rail, labelled('Ke', data.to));
-  const details = node('div', null, 'saved-ticket-details');
-  details.append(labelled('Berangkat', data.departure), labelled('Penumpang', data.detail), labelled('Total simulasi', data.total));
-  ticket.append(header, route, details);
-  return ticket;
-}
-
 function renderTicket(data, mode = 'result') {
-  const isExample = mode === 'example';
   const ticket = node('article', null, `ticket ticket--${data.type}`);
   const main = node('div', null, 'ticket-main');
   const route = node('div', null, 'ticket-route');
   const arrow = node('span', '→', 'ticket-arrow');
   arrow.setAttribute('aria-hidden', 'true');
   route.append(labelled('Dari', data.from), arrow, labelled('Ke', data.to));
-  main.append(node('p', `${isExample ? 'Contoh ' : ''}${data.kind}`, 'ticket-kind'), route);
+  main.append(node('p', data.kind, 'ticket-kind'), route);
   const stub = node('div', null, 'ticket-stub');
 
-  if (isExample) {
-    stub.append(labelled(data.type === 'route' ? 'Perjalanan' : 'Penumpang', data.detail));
-  } else if (data.type === 'route') {
+  if (data.type === 'route') {
     const steps = node('ol', null, 'route-steps');
     steps.setAttribute('role', 'list');
     for (const [stop, instruction] of data.stops) {
@@ -190,31 +222,25 @@ function renderTicket(data, mode = 'result') {
     const details = node('div', null, 'ticket-details');
     details.append(labelled('Berangkat', data.departure), labelled('Pesanan', data.detail), labelled('Total simulasi', data.total));
     main.append(details);
+    if (mode === 'summary') {
+      stub.append(node('strong', 'Simulasi'));
+      ticket.append(main, stub);
+      return ticket;
+    }
     const figure = node('figure', null, 'ticket-qr');
     const canvas = node('canvas');
     canvas.setAttribute('role', 'img');
     canvas.setAttribute('aria-label', 'QR checkout simulasi TransitVoice');
     figure.append(canvas, node('figcaption', 'QR simulasi'));
     stub.append(figure);
-    const checkout = node('button', 'Saya sudah bayar', 'button button--primary');
-    checkout.type = 'button';
-    let saved = false;
-    checkout.addEventListener('click', () => {
-      if (!saved) {
-        saved = true;
-        savedTickets.unshift(data);
-        try {
-          localStorage.setItem(ticketStorageKey, JSON.stringify(savedTickets));
-        } catch {
-          storageMessage.textContent = 'Penyimpanan browser tidak tersedia. Tiket bisa dilihat selama halaman ini terbuka.';
-          storageMessage.hidden = false;
-        }
-        checkout.textContent = 'Lihat tiket';
-      }
-      window.location.hash = 'tiket-saya';
+    const checkoutButton = node('button', 'Saya sudah bayar', 'button button--primary');
+    checkoutButton.type = 'button';
+    checkoutButton.addEventListener('click', () => {
+      stopReplyAudio();
+      checkout.startPayment(data);
     });
     const checkoutBar = node('div', null, 'ticket-checkout');
-    checkoutBar.append(checkout, node('p', 'Konfirmasi pembayaran simulasi.'));
+    checkoutBar.append(checkoutButton, node('p', 'Konfirmasi pembayaran simulasi.'));
     void QRCode.toCanvas(canvas, `TransitVoice - SIMULASI - ${data.from} - ${data.to} - ${data.departure}`, {
       width: 112,
       margin: 2,
@@ -227,35 +253,11 @@ function renderTicket(data, mode = 'result') {
 }
 
 function renderExample() {
-  const demo = demoScenarios[scenario.value];
+  const demo = demoScenarios[selectedService];
   currentExample.textContent = `“${demo.text}”`;
   const sample = node('figure', null, 'sample');
   sample.append(node('figcaption', 'Coba ucapkan'), node('blockquote', `“${demo.text}”`));
-  resultContent.replaceChildren(sample, renderTicket(demo.example, 'example'));
-}
-
-function showCurrentView(moveFocus = false) {
-  const showTickets = window.location.hash === '#tiket-saya';
-  if (showTickets && phase !== 'ready' && phase !== 'result') resetDemo();
-  if (showTickets && phase === 'result') {
-    stopReplyAudio();
-    playReply.hidden = !hasTtsEndpoint;
-  }
-  servicesView.hidden = showTickets;
-  ticketsView.hidden = !showTickets;
-  document.body.dataset.view = showTickets ? 'tickets' : 'services';
-  byId('nav-services').ariaCurrent = showTickets ? null : 'page';
-  byId('nav-tickets').ariaCurrent = showTickets ? 'page' : null;
-  if (showTickets) {
-    const count = savedTickets.length;
-    byId('tickets-empty').hidden = count > 0;
-    byId('book-another').hidden = count === 0;
-    byId('tickets-note').textContent = count
-      ? `${count} tiket simulasi tersimpan di browser ini.`
-      : 'Tiket simulasi tersimpan di browser ini.';
-    ticketsList.replaceChildren(...savedTickets.map(renderSavedTicket));
-  }
-  if (moveFocus) (showTickets ? ticketsHeading : action).focus();
+  resultContent.replaceChildren(sample);
 }
 
 function closeMicrophone() {
@@ -270,7 +272,7 @@ function showError(text) {
 }
 
 function startDemo() {
-  activeDemo = demoScenarios[scenario.value];
+  activeDemo = demoScenarios[selectedService];
   shownWords = 0;
   const words = activeDemo.text.split(' ');
   transcriptText.textContent = 'Menunggu transkrip simulasi…';
@@ -332,6 +334,12 @@ function confirmTranscript() {
   setPhase('processing');
   resultTimer = window.setTimeout(() => {
     const response = findDemoReply(question);
+    const ticket = response.results.find((item) => item.type === 'ticket');
+    if (ticket && kioskOptions.mode === 'uji') {
+      setPhase('result');
+      checkout.confirmForTest(ticket, response.results.filter((item) => item.type === 'route'));
+      return;
+    }
     resultContent.replaceChildren(...response.results.map((item) => renderTicket(item)));
     replyText.textContent = response.answer;
     reply.hidden = false;
@@ -347,13 +355,19 @@ function resetDemo() {
   window.clearTimeout(resultTimer);
   closeMicrophone();
   stopReplyAudio();
+  checkout.clear();
   reply.hidden = true;
+  replyText.textContent = '';
+  activeDemo = undefined;
+  shownWords = 0;
+  input.value = '';
   fallback.hidden = true;
   transcriptText.textContent = '';
   showError('');
   footnote.textContent = 'Audio tetap di browser.';
   renderExample();
   setPhase('ready');
+  armIdleTimer();
 }
 
 action.addEventListener('click', () => {
@@ -376,10 +390,7 @@ byId('retry-voice').addEventListener('click', () => {
   resetDemo();
   void startWithMic();
 });
-endCall.addEventListener('click', () => {
-  resetDemo();
-  action.focus();
-});
+endCall.addEventListener('click', resetSession);
 playReply.addEventListener('click', () => { void playReplyAudio(replyText.textContent); });
 replyAudio.addEventListener('ended', () => { audioStatus.textContent = ''; });
 
@@ -390,15 +401,25 @@ fallback.addEventListener('click', () => {
   startDemo();
 });
 
-scenario.addEventListener('change', resetDemo);
-for (const link of document.querySelectorAll('[data-book-ticket]')) {
-  link.addEventListener('click', () => {
-    scenario.value = 'ticket';
-    resetDemo();
+for (const button of serviceButtons) {
+  button.addEventListener('click', () => {
+    selectService(button.dataset.service);
+    renderExample();
+    setPhase('ready');
   });
 }
-window.addEventListener('pagehide', resetDemo);
-window.addEventListener('hashchange', () => showCurrentView(true));
+document.querySelector('.station-brand').addEventListener('click', (event) => {
+  event.preventDefault();
+  resetSession();
+});
+for (const event of ['pointerdown', 'pointermove', 'keydown', 'input', 'wheel']) {
+  document.addEventListener(event, armIdleTimer, { passive: true });
+}
+window.addEventListener('pagehide', () => {
+  resetDemo();
+  window.clearTimeout(idleTimer);
+});
+window.addEventListener('pageshow', armIdleTimer);
 renderExample();
 setPhase('ready');
-showCurrentView();
+armIdleTimer();
