@@ -1,0 +1,401 @@
+file,folder,speaker_id,sentence_id,jenis,kondisi,split,ground_truth,durasi_detik,perangkat_mic,gender,noise_type,snr_db,noise_offset_sec
+spk01_k01_station_snr15.wav,Dataset_Noise,spk01,K01,Tiket,station_snr15,uji,pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore,6.33,HP,P,station,15,76.18
+spk01_k01_station_snr5.wav,Dataset_Noise,spk01,K01,Tiket,station_snr5,uji,pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore,6.33,HP,P,station,5,76.18
+spk01_k01_babble_snr15.wav,Dataset_Noise,spk01,K01,Tiket,babble_snr15,uji,pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore,6.33,HP,P,babble,15,261.01
+spk01_k01_babble_snr5.wav,Dataset_Noise,spk01,K01,Tiket,babble_snr5,uji,pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore,6.33,HP,P,babble,5,261.01
+spk01_k03_station_snr15.wav,Dataset_Noise,spk01,K03,Tiket,station_snr15,uji,tolong pesankan tiga tiket kereta bandara dari bni city jam sembilan malam,6.51,HP,P,station,15,558.58
+spk01_k03_station_snr5.wav,Dataset_Noise,spk01,K03,Tiket,station_snr5,uji,tolong pesankan tiga tiket kereta bandara dari bni city jam sembilan malam,6.51,HP,P,station,5,558.58
+spk01_k03_babble_snr15.wav,Dataset_Noise,spk01,K03,Tiket,babble_snr15,uji,tolong pesankan tiga tiket kereta bandara dari bni city jam sembilan malam,6.51,HP,P,babble,15,147.93
+spk01_k03_babble_snr5.wav,Dataset_Noise,spk01,K03,Tiket,babble_snr5,uji,tolong pesankan tiga tiket kereta bandara dari bni city jam sembilan malam,6.51,HP,P,babble,5,147.93
+spk01_k04_station_snr15.wav,Dataset_Noise,spk01,K04,Tiket,station_snr15,uji,ada kereta bandara dari bni city ke soekarno hatta yang berangkat setelah jam dua siang tidak,7.36,HP,P,station,15,369.15
+spk01_k04_station_snr5.wav,Dataset_Noise,spk01,K04,Tiket,station_snr5,uji,ada kereta bandara dari bni city ke soekarno hatta yang berangkat setelah jam dua siang tidak,7.36,HP,P,station,5,369.15
+spk01_k04_babble_snr15.wav,Dataset_Noise,spk01,K04,Tiket,babble_snr15,uji,ada kereta bandara dari bni city ke soekarno hatta yang berangkat setelah jam dua siang tidak,7.36,HP,P,babble,15,288.67
+spk01_k04_babble_snr5.wav,Dataset_Noise,spk01,K04,Tiket,babble_snr5,uji,ada kereta bandara dari bni city ke soekarno hatta yang berangkat setelah jam dua siang tidak,7.36,HP,P,babble,5,288.67
+spk01_k05_station_snr15.wav,Dataset_Noise,spk01,K05,Tiket,station_snr15,uji,beli empat tiket kereta bandara ke soekarno hatta untuk keberangkatan jam tujuh malam,5.74,HP,P,station,15,73.41
+spk01_k05_station_snr5.wav,Dataset_Noise,spk01,K05,Tiket,station_snr5,uji,beli empat tiket kereta bandara ke soekarno hatta untuk keberangkatan jam tujuh malam,5.74,HP,P,station,5,73.41
+spk01_k05_babble_snr15.wav,Dataset_Noise,spk01,K05,Tiket,babble_snr15,uji,beli empat tiket kereta bandara ke soekarno hatta untuk keberangkatan jam tujuh malam,5.74,HP,P,babble,15,235.6
+spk01_k05_babble_snr5.wav,Dataset_Noise,spk01,K05,Tiket,babble_snr5,uji,beli empat tiket kereta bandara ke soekarno hatta untuk keberangkatan jam tujuh malam,5.74,HP,P,babble,5,235.6
+spk01_k07_station_snr15.wav,Dataset_Noise,spk01,K07,Tiket,station_snr15,uji,pesan dua tiket kereta bandara dari bni city jam sebelas siang dan bayar pakai qris,7.02,HP,P,station,15,171.82
+spk01_k07_station_snr5.wav,Dataset_Noise,spk01,K07,Tiket,station_snr5,uji,pesan dua tiket kereta bandara dari bni city jam sebelas siang dan bayar pakai qris,7.02,HP,P,station,5,171.82
+spk01_k07_babble_snr15.wav,Dataset_Noise,spk01,K07,Tiket,babble_snr15,uji,pesan dua tiket kereta bandara dari bni city jam sebelas siang dan bayar pakai qris,7.02,HP,P,babble,15,31.7
+spk01_k07_babble_snr5.wav,Dataset_Noise,spk01,K07,Tiket,babble_snr5,uji,pesan dua tiket kereta bandara dari bni city jam sebelas siang dan bayar pakai qris,7.02,HP,P,babble,5,31.7
+spk01_k08_station_snr15.wav,Dataset_Noise,spk01,K08,Tiket,station_snr15,uji,kereta bandara paling pagi dari bni city ke soekarno hatta jam berapa mau pesan satu tiket,7.02,HP,P,station,15,449.0
+spk01_k08_station_snr5.wav,Dataset_Noise,spk01,K08,Tiket,station_snr5,uji,kereta bandara paling pagi dari bni city ke soekarno hatta jam berapa mau pesan satu tiket,7.02,HP,P,station,5,449.0
+spk01_k08_babble_snr15.wav,Dataset_Noise,spk01,K08,Tiket,babble_snr15,uji,kereta bandara paling pagi dari bni city ke soekarno hatta jam berapa mau pesan satu tiket,7.02,HP,P,babble,15,328.35
+spk01_k08_babble_snr5.wav,Dataset_Noise,spk01,K08,Tiket,babble_snr5,uji,kereta bandara paling pagi dari bni city ke soekarno hatta jam berapa mau pesan satu tiket,7.02,HP,P,babble,5,328.35
+spk01_k09_station_snr15.wav,Dataset_Noise,spk01,K09,Tiket,station_snr15,uji,pesan tiga tiket kereta bandara dari bni city ke soekarno hatta jam sembilan pagi,5.91,HP,P,station,15,628.3
+spk01_k09_station_snr5.wav,Dataset_Noise,spk01,K09,Tiket,station_snr5,uji,pesan tiga tiket kereta bandara dari bni city ke soekarno hatta jam sembilan pagi,5.91,HP,P,station,5,628.3
+spk01_k09_babble_snr15.wav,Dataset_Noise,spk01,K09,Tiket,babble_snr15,uji,pesan tiga tiket kereta bandara dari bni city ke soekarno hatta jam sembilan pagi,5.91,HP,P,babble,15,257.01
+spk01_k09_babble_snr5.wav,Dataset_Noise,spk01,K09,Tiket,babble_snr5,uji,pesan tiga tiket kereta bandara dari bni city ke soekarno hatta jam sembilan pagi,5.91,HP,P,babble,5,257.01
+spk01_k10_station_snr15.wav,Dataset_Noise,spk01,K10,Tiket,station_snr15,uji,tolong booking dua tiket kereta bandara dari bni city jam tiga sore,5.99,HP,P,station,15,612.63
+spk01_k10_station_snr5.wav,Dataset_Noise,spk01,K10,Tiket,station_snr5,uji,tolong booking dua tiket kereta bandara dari bni city jam tiga sore,5.99,HP,P,station,5,612.63
+spk01_k10_babble_snr15.wav,Dataset_Noise,spk01,K10,Tiket,babble_snr15,uji,tolong booking dua tiket kereta bandara dari bni city jam tiga sore,5.99,HP,P,babble,15,265.36
+spk01_k10_babble_snr5.wav,Dataset_Noise,spk01,K10,Tiket,babble_snr5,uji,tolong booking dua tiket kereta bandara dari bni city jam tiga sore,5.99,HP,P,babble,5,265.36
+spk01_k11_station_snr15.wav,Dataset_Noise,spk01,K11,Rute,station_snr15,uji,dari dukuh atas mau ke bogor naik krl transit di mana dan tarifnya berapa,6.42,HP,P,station,15,438.01
+spk01_k11_station_snr5.wav,Dataset_Noise,spk01,K11,Rute,station_snr5,uji,dari dukuh atas mau ke bogor naik krl transit di mana dan tarifnya berapa,6.42,HP,P,station,5,438.01
+spk01_k11_babble_snr15.wav,Dataset_Noise,spk01,K11,Rute,babble_snr15,uji,dari dukuh atas mau ke bogor naik krl transit di mana dan tarifnya berapa,6.42,HP,P,babble,15,43.19
+spk01_k11_babble_snr5.wav,Dataset_Noise,spk01,K11,Rute,babble_snr5,uji,dari dukuh atas mau ke bogor naik krl transit di mana dan tarifnya berapa,6.42,HP,P,babble,5,43.19
+spk01_k12_station_snr15.wav,Dataset_Noise,spk01,K12,Rute,station_snr15,uji,kalau mau ke bekasi dari dukuh atas naik lrt atau krl yang lebih cepat,6.68,HP,P,station,15,716.46
+spk01_k12_station_snr5.wav,Dataset_Noise,spk01,K12,Rute,station_snr5,uji,kalau mau ke bekasi dari dukuh atas naik lrt atau krl yang lebih cepat,6.68,HP,P,station,5,716.46
+spk01_k12_babble_snr15.wav,Dataset_Noise,spk01,K12,Rute,babble_snr15,uji,kalau mau ke bekasi dari dukuh atas naik lrt atau krl yang lebih cepat,6.68,HP,P,babble,15,151.73
+spk01_k12_babble_snr5.wav,Dataset_Noise,spk01,K12,Rute,babble_snr5,uji,kalau mau ke bekasi dari dukuh atas naik lrt atau krl yang lebih cepat,6.68,HP,P,babble,5,151.73
+spk01_k14_station_snr15.wav,Dataset_Noise,spk01,K14,Rute,station_snr15,uji,saya mau ke stasiun halim dari dukuh atas naik lrt jabodebek tarifnya berapa,6.85,HP,P,station,15,426.81
+spk01_k14_station_snr5.wav,Dataset_Noise,spk01,K14,Rute,station_snr5,uji,saya mau ke stasiun halim dari dukuh atas naik lrt jabodebek tarifnya berapa,6.85,HP,P,station,5,426.81
+spk01_k14_babble_snr15.wav,Dataset_Noise,spk01,K14,Rute,babble_snr15,uji,saya mau ke stasiun halim dari dukuh atas naik lrt jabodebek tarifnya berapa,6.85,HP,P,babble,15,124.86
+spk01_k14_babble_snr5.wav,Dataset_Noise,spk01,K14,Rute,babble_snr5,uji,saya mau ke stasiun halim dari dukuh atas naik lrt jabodebek tarifnya berapa,6.85,HP,P,babble,5,124.86
+spk01_k15_station_snr15.wav,Dataset_Noise,spk01,K15,Rute,station_snr15,uji,dari dukuh atas ke grand indonesia naik mrt turun di stasiun mana,6.25,HP,P,station,15,155.83
+spk01_k15_station_snr5.wav,Dataset_Noise,spk01,K15,Rute,station_snr5,uji,dari dukuh atas ke grand indonesia naik mrt turun di stasiun mana,6.25,HP,P,station,5,155.83
+spk01_k15_babble_snr15.wav,Dataset_Noise,spk01,K15,Rute,babble_snr15,uji,dari dukuh atas ke grand indonesia naik mrt turun di stasiun mana,6.25,HP,P,babble,15,312.62
+spk01_k15_babble_snr5.wav,Dataset_Noise,spk01,K15,Rute,babble_snr5,uji,dari dukuh atas ke grand indonesia naik mrt turun di stasiun mana,6.25,HP,P,babble,5,312.62
+spk01_k16_station_snr15.wav,Dataset_Noise,spk01,K16,Rute,station_snr15,uji,mau ke stasiun sudirman dari bni city jalan kaki atau naik krl,5.57,HP,P,station,15,667.69
+spk01_k16_station_snr5.wav,Dataset_Noise,spk01,K16,Rute,station_snr5,uji,mau ke stasiun sudirman dari bni city jalan kaki atau naik krl,5.57,HP,P,station,5,667.69
+spk01_k16_babble_snr15.wav,Dataset_Noise,spk01,K16,Rute,babble_snr15,uji,mau ke stasiun sudirman dari bni city jalan kaki atau naik krl,5.57,HP,P,babble,15,217.63
+spk01_k16_babble_snr5.wav,Dataset_Noise,spk01,K16,Rute,babble_snr5,uji,mau ke stasiun sudirman dari bni city jalan kaki atau naik krl,5.57,HP,P,babble,5,217.63
+spk01_k17_station_snr15.wav,Dataset_Noise,spk01,K17,Rute,station_snr15,uji,dari dukuh atas ke tangerang naik krl harus transit di stasiun mana,5.23,HP,P,station,15,343.92
+spk01_k17_station_snr5.wav,Dataset_Noise,spk01,K17,Rute,station_snr5,uji,dari dukuh atas ke tangerang naik krl harus transit di stasiun mana,5.23,HP,P,station,5,343.92
+spk01_k17_babble_snr15.wav,Dataset_Noise,spk01,K17,Rute,babble_snr15,uji,dari dukuh atas ke tangerang naik krl harus transit di stasiun mana,5.23,HP,P,babble,15,278.38
+spk01_k17_babble_snr5.wav,Dataset_Noise,spk01,K17,Rute,babble_snr5,uji,dari dukuh atas ke tangerang naik krl harus transit di stasiun mana,5.23,HP,P,babble,5,278.38
+spk01_k18_station_snr15.wav,Dataset_Noise,spk01,K18,Rute,station_snr15,uji,tarif lrt dari dukuh atas ke harjamukti berapa dan berapa lama perjalanannya,6.59,HP,P,station,15,465.4
+spk01_k18_station_snr5.wav,Dataset_Noise,spk01,K18,Rute,station_snr5,uji,tarif lrt dari dukuh atas ke harjamukti berapa dan berapa lama perjalanannya,6.59,HP,P,station,5,465.4
+spk01_k18_babble_snr15.wav,Dataset_Noise,spk01,K18,Rute,babble_snr15,uji,tarif lrt dari dukuh atas ke harjamukti berapa dan berapa lama perjalanannya,6.59,HP,P,babble,15,149.42
+spk01_k18_babble_snr5.wav,Dataset_Noise,spk01,K18,Rute,babble_snr5,uji,tarif lrt dari dukuh atas ke harjamukti berapa dan berapa lama perjalanannya,6.59,HP,P,babble,5,149.42
+spk01_k20_station_snr15.wav,Dataset_Noise,spk01,K20,Rute,station_snr15,uji,mau transfer dari mrt dukuh atas ke lrt jabodebek jalan kakinya berapa menit,7.1,HP,P,station,15,384.13
+spk01_k20_station_snr5.wav,Dataset_Noise,spk01,K20,Rute,station_snr5,uji,mau transfer dari mrt dukuh atas ke lrt jabodebek jalan kakinya berapa menit,7.1,HP,P,station,5,384.13
+spk01_k20_babble_snr15.wav,Dataset_Noise,spk01,K20,Rute,babble_snr15,uji,mau transfer dari mrt dukuh atas ke lrt jabodebek jalan kakinya berapa menit,7.1,HP,P,babble,15,76.46
+spk01_k20_babble_snr5.wav,Dataset_Noise,spk01,K20,Rute,babble_snr5,uji,mau transfer dari mrt dukuh atas ke lrt jabodebek jalan kakinya berapa menit,7.1,HP,P,babble,5,76.46
+spk01_k21_station_snr15.wav,Dataset_Noise,spk01,K21,Panjang,station_snr15,uji,saya mau pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore dan setelah itu tanya kereta bandara terakhir dari bandara ke bni city jam berapa,11.63,HP,P,station,15,78.15
+spk01_k21_station_snr5.wav,Dataset_Noise,spk01,K21,Panjang,station_snr5,uji,saya mau pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore dan setelah itu tanya kereta bandara terakhir dari bandara ke bni city jam berapa,11.63,HP,P,station,5,78.15
+spk01_k21_babble_snr15.wav,Dataset_Noise,spk01,K21,Panjang,babble_snr15,uji,saya mau pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore dan setelah itu tanya kereta bandara terakhir dari bandara ke bni city jam berapa,11.63,HP,P,babble,15,184.09
+spk01_k21_babble_snr5.wav,Dataset_Noise,spk01,K21,Panjang,babble_snr5,uji,saya mau pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore dan setelah itu tanya kereta bandara terakhir dari bandara ke bni city jam berapa,11.63,HP,P,babble,5,184.09
+spk01_k22_station_snr15.wav,Dataset_Noise,spk01,K22,Panjang,station_snr15,uji,tolong carikan rute dari dukuh atas ke blok m naik mrt dan sekalian tanya tarifnya lalu pesan satu tiket kereta bandara untuk jam delapan malam,10.09,HP,P,station,15,754.5
+spk01_k22_station_snr5.wav,Dataset_Noise,spk01,K22,Panjang,station_snr5,uji,tolong carikan rute dari dukuh atas ke blok m naik mrt dan sekalian tanya tarifnya lalu pesan satu tiket kereta bandara untuk jam delapan malam,10.09,HP,P,station,5,754.5
+spk01_k22_babble_snr15.wav,Dataset_Noise,spk01,K22,Panjang,babble_snr15,uji,tolong carikan rute dari dukuh atas ke blok m naik mrt dan sekalian tanya tarifnya lalu pesan satu tiket kereta bandara untuk jam delapan malam,10.09,HP,P,babble,15,21.28
+spk01_k22_babble_snr5.wav,Dataset_Noise,spk01,K22,Panjang,babble_snr5,uji,tolong carikan rute dari dukuh atas ke blok m naik mrt dan sekalian tanya tarifnya lalu pesan satu tiket kereta bandara untuk jam delapan malam,10.09,HP,P,babble,5,21.28
+spk01_k24_station_snr15.wav,Dataset_Noise,spk01,K24,Panjang,station_snr15,uji,kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke depok naik krl transitnya di mana tolong jelaskan sekalian,9.58,HP,P,station,15,729.79
+spk01_k24_station_snr5.wav,Dataset_Noise,spk01,K24,Panjang,station_snr5,uji,kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke depok naik krl transitnya di mana tolong jelaskan sekalian,9.58,HP,P,station,5,729.79
+spk01_k24_babble_snr15.wav,Dataset_Noise,spk01,K24,Panjang,babble_snr15,uji,kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke depok naik krl transitnya di mana tolong jelaskan sekalian,9.58,HP,P,babble,15,276.43
+spk01_k24_babble_snr5.wav,Dataset_Noise,spk01,K24,Panjang,babble_snr5,uji,kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke depok naik krl transitnya di mana tolong jelaskan sekalian,9.58,HP,P,babble,5,276.43
+spk01_k25_station_snr15.wav,Dataset_Noise,spk01,K25,Panjang,station_snr15,uji,saya baru turun dari mrt di dukuh atas mau beli tiket kereta bandara dua orang jam enam sore terus tanya juga kalau mau ke stasiun manggarai naik krl tarifnya berapa,12.05,HP,P,station,15,234.64
+spk01_k25_station_snr5.wav,Dataset_Noise,spk01,K25,Panjang,station_snr5,uji,saya baru turun dari mrt di dukuh atas mau beli tiket kereta bandara dua orang jam enam sore terus tanya juga kalau mau ke stasiun manggarai naik krl tarifnya berapa,12.05,HP,P,station,5,234.64
+spk01_k25_babble_snr15.wav,Dataset_Noise,spk01,K25,Panjang,babble_snr15,uji,saya baru turun dari mrt di dukuh atas mau beli tiket kereta bandara dua orang jam enam sore terus tanya juga kalau mau ke stasiun manggarai naik krl tarifnya berapa,12.05,HP,P,babble,15,209.41
+spk01_k25_babble_snr5.wav,Dataset_Noise,spk01,K25,Panjang,babble_snr5,uji,saya baru turun dari mrt di dukuh atas mau beli tiket kereta bandara dua orang jam enam sore terus tanya juga kalau mau ke stasiun manggarai naik krl tarifnya berapa,12.05,HP,P,babble,5,209.41
+spk02_k01_station_snr15.wav,Dataset_Noise,spk02,K01,Tiket,station_snr15,uji,pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore,7.27,HP,L,station,15,140.87
+spk02_k01_station_snr5.wav,Dataset_Noise,spk02,K01,Tiket,station_snr5,uji,pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore,7.27,HP,L,station,5,140.87
+spk02_k01_babble_snr15.wav,Dataset_Noise,spk02,K01,Tiket,babble_snr15,uji,pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore,7.27,HP,L,babble,15,254.95
+spk02_k01_babble_snr5.wav,Dataset_Noise,spk02,K01,Tiket,babble_snr5,uji,pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore,7.27,HP,L,babble,5,254.95
+spk02_k03_station_snr15.wav,Dataset_Noise,spk02,K03,Tiket,station_snr15,uji,tolong pesankan tiga tiket kereta bandara dari bni city jam sembilan malam,5.9,HP,L,station,15,598.22
+spk02_k03_station_snr5.wav,Dataset_Noise,spk02,K03,Tiket,station_snr5,uji,tolong pesankan tiga tiket kereta bandara dari bni city jam sembilan malam,5.9,HP,L,station,5,598.22
+spk02_k03_babble_snr15.wav,Dataset_Noise,spk02,K03,Tiket,babble_snr15,uji,tolong pesankan tiga tiket kereta bandara dari bni city jam sembilan malam,5.9,HP,L,babble,15,119.71
+spk02_k03_babble_snr5.wav,Dataset_Noise,spk02,K03,Tiket,babble_snr5,uji,tolong pesankan tiga tiket kereta bandara dari bni city jam sembilan malam,5.9,HP,L,babble,5,119.71
+spk02_k04_station_snr15.wav,Dataset_Noise,spk02,K04,Tiket,station_snr15,uji,ada kereta bandara dari bni city ke soekarno hatta yang berangkat setelah jam dua siang tidak,7.3,HP,L,station,15,57.91
+spk02_k04_station_snr5.wav,Dataset_Noise,spk02,K04,Tiket,station_snr5,uji,ada kereta bandara dari bni city ke soekarno hatta yang berangkat setelah jam dua siang tidak,7.3,HP,L,station,5,57.91
+spk02_k04_babble_snr15.wav,Dataset_Noise,spk02,K04,Tiket,babble_snr15,uji,ada kereta bandara dari bni city ke soekarno hatta yang berangkat setelah jam dua siang tidak,7.3,HP,L,babble,15,326.42
+spk02_k04_babble_snr5.wav,Dataset_Noise,spk02,K04,Tiket,babble_snr5,uji,ada kereta bandara dari bni city ke soekarno hatta yang berangkat setelah jam dua siang tidak,7.3,HP,L,babble,5,326.42
+spk02_k05_station_snr15.wav,Dataset_Noise,spk02,K05,Tiket,station_snr15,uji,beli empat tiket kereta bandara ke soekarno hatta untuk keberangkatan jam tujuh malam,6.02,HP,L,station,15,380.54
+spk02_k05_station_snr5.wav,Dataset_Noise,spk02,K05,Tiket,station_snr5,uji,beli empat tiket kereta bandara ke soekarno hatta untuk keberangkatan jam tujuh malam,6.02,HP,L,station,5,380.54
+spk02_k05_babble_snr15.wav,Dataset_Noise,spk02,K05,Tiket,babble_snr15,uji,beli empat tiket kereta bandara ke soekarno hatta untuk keberangkatan jam tujuh malam,6.02,HP,L,babble,15,301.47
+spk02_k05_babble_snr5.wav,Dataset_Noise,spk02,K05,Tiket,babble_snr5,uji,beli empat tiket kereta bandara ke soekarno hatta untuk keberangkatan jam tujuh malam,6.02,HP,L,babble,5,301.47
+spk02_k07_station_snr15.wav,Dataset_Noise,spk02,K07,Tiket,station_snr15,uji,pesan dua tiket kereta bandara dari bni city jam sebelas siang dan bayar pakai qris,7.03,HP,L,station,15,578.15
+spk02_k07_station_snr5.wav,Dataset_Noise,spk02,K07,Tiket,station_snr5,uji,pesan dua tiket kereta bandara dari bni city jam sebelas siang dan bayar pakai qris,7.03,HP,L,station,5,578.15
+spk02_k07_babble_snr15.wav,Dataset_Noise,spk02,K07,Tiket,babble_snr15,uji,pesan dua tiket kereta bandara dari bni city jam sebelas siang dan bayar pakai qris,7.03,HP,L,babble,15,261.96
+spk02_k07_babble_snr5.wav,Dataset_Noise,spk02,K07,Tiket,babble_snr5,uji,pesan dua tiket kereta bandara dari bni city jam sebelas siang dan bayar pakai qris,7.03,HP,L,babble,5,261.96
+spk02_k08_station_snr15.wav,Dataset_Noise,spk02,K08,Tiket,station_snr15,uji,kereta bandara paling pagi dari bni city ke soekarno hatta jam berapa mau pesan satu tiket,7.39,HP,L,station,15,647.79
+spk02_k08_station_snr5.wav,Dataset_Noise,spk02,K08,Tiket,station_snr5,uji,kereta bandara paling pagi dari bni city ke soekarno hatta jam berapa mau pesan satu tiket,7.39,HP,L,station,5,647.79
+spk02_k08_babble_snr15.wav,Dataset_Noise,spk02,K08,Tiket,babble_snr15,uji,kereta bandara paling pagi dari bni city ke soekarno hatta jam berapa mau pesan satu tiket,7.39,HP,L,babble,15,65.43
+spk02_k08_babble_snr5.wav,Dataset_Noise,spk02,K08,Tiket,babble_snr5,uji,kereta bandara paling pagi dari bni city ke soekarno hatta jam berapa mau pesan satu tiket,7.39,HP,L,babble,5,65.43
+spk02_k09_station_snr15.wav,Dataset_Noise,spk02,K09,Tiket,station_snr15,uji,pesan tiga tiket kereta bandara dari bni city ke soekarno hatta jam sembilan pagi,6.98,HP,L,station,15,310.37
+spk02_k09_station_snr5.wav,Dataset_Noise,spk02,K09,Tiket,station_snr5,uji,pesan tiga tiket kereta bandara dari bni city ke soekarno hatta jam sembilan pagi,6.98,HP,L,station,5,310.37
+spk02_k09_babble_snr15.wav,Dataset_Noise,spk02,K09,Tiket,babble_snr15,uji,pesan tiga tiket kereta bandara dari bni city ke soekarno hatta jam sembilan pagi,6.98,HP,L,babble,15,157.09
+spk02_k09_babble_snr5.wav,Dataset_Noise,spk02,K09,Tiket,babble_snr5,uji,pesan tiga tiket kereta bandara dari bni city ke soekarno hatta jam sembilan pagi,6.98,HP,L,babble,5,157.09
+spk02_k10_station_snr15.wav,Dataset_Noise,spk02,K10,Tiket,station_snr15,uji,tolong booking dua tiket kereta bandara dari bni city jam tiga sore,6.58,HP,L,station,15,424.76
+spk02_k10_station_snr5.wav,Dataset_Noise,spk02,K10,Tiket,station_snr5,uji,tolong booking dua tiket kereta bandara dari bni city jam tiga sore,6.58,HP,L,station,5,424.76
+spk02_k10_babble_snr15.wav,Dataset_Noise,spk02,K10,Tiket,babble_snr15,uji,tolong booking dua tiket kereta bandara dari bni city jam tiga sore,6.58,HP,L,babble,15,14.76
+spk02_k10_babble_snr5.wav,Dataset_Noise,spk02,K10,Tiket,babble_snr5,uji,tolong booking dua tiket kereta bandara dari bni city jam tiga sore,6.58,HP,L,babble,5,14.76
+spk02_k11_station_snr15.wav,Dataset_Noise,spk02,K11,Rute,station_snr15,uji,dari dukuh atas mau ke bogor naik krl transit di mana dan tarifnya berapa,6.82,HP,L,station,15,466.25
+spk02_k11_station_snr5.wav,Dataset_Noise,spk02,K11,Rute,station_snr5,uji,dari dukuh atas mau ke bogor naik krl transit di mana dan tarifnya berapa,6.82,HP,L,station,5,466.25
+spk02_k11_babble_snr15.wav,Dataset_Noise,spk02,K11,Rute,babble_snr15,uji,dari dukuh atas mau ke bogor naik krl transit di mana dan tarifnya berapa,6.82,HP,L,babble,15,51.96
+spk02_k11_babble_snr5.wav,Dataset_Noise,spk02,K11,Rute,babble_snr5,uji,dari dukuh atas mau ke bogor naik krl transit di mana dan tarifnya berapa,6.82,HP,L,babble,5,51.96
+spk02_k12_station_snr15.wav,Dataset_Noise,spk02,K12,Rute,station_snr15,uji,kalau mau ke bekasi dari dukuh atas naik lrt atau krl yang lebih cepat,6.62,HP,L,station,15,634.28
+spk02_k12_station_snr5.wav,Dataset_Noise,spk02,K12,Rute,station_snr5,uji,kalau mau ke bekasi dari dukuh atas naik lrt atau krl yang lebih cepat,6.62,HP,L,station,5,634.28
+spk02_k12_babble_snr15.wav,Dataset_Noise,spk02,K12,Rute,babble_snr15,uji,kalau mau ke bekasi dari dukuh atas naik lrt atau krl yang lebih cepat,6.62,HP,L,babble,15,230.15
+spk02_k12_babble_snr5.wav,Dataset_Noise,spk02,K12,Rute,babble_snr5,uji,kalau mau ke bekasi dari dukuh atas naik lrt atau krl yang lebih cepat,6.62,HP,L,babble,5,230.15
+spk02_k14_station_snr15.wav,Dataset_Noise,spk02,K14,Rute,station_snr15,uji,saya mau ke stasiun halim dari dukuh atas naik lrt jabodebek tarifnya berapa,7.58,HP,L,station,15,786.25
+spk02_k14_station_snr5.wav,Dataset_Noise,spk02,K14,Rute,station_snr5,uji,saya mau ke stasiun halim dari dukuh atas naik lrt jabodebek tarifnya berapa,7.58,HP,L,station,5,786.25
+spk02_k14_babble_snr15.wav,Dataset_Noise,spk02,K14,Rute,babble_snr15,uji,saya mau ke stasiun halim dari dukuh atas naik lrt jabodebek tarifnya berapa,7.58,HP,L,babble,15,250.23
+spk02_k14_babble_snr5.wav,Dataset_Noise,spk02,K14,Rute,babble_snr5,uji,saya mau ke stasiun halim dari dukuh atas naik lrt jabodebek tarifnya berapa,7.58,HP,L,babble,5,250.23
+spk02_k15_station_snr15.wav,Dataset_Noise,spk02,K15,Rute,station_snr15,uji,dari dukuh atas ke grand indonesia naik mrt turun di stasiun mana,5.5,HP,L,station,15,313.25
+spk02_k15_station_snr5.wav,Dataset_Noise,spk02,K15,Rute,station_snr5,uji,dari dukuh atas ke grand indonesia naik mrt turun di stasiun mana,5.5,HP,L,station,5,313.25
+spk02_k15_babble_snr15.wav,Dataset_Noise,spk02,K15,Rute,babble_snr15,uji,dari dukuh atas ke grand indonesia naik mrt turun di stasiun mana,5.5,HP,L,babble,15,327.09
+spk02_k15_babble_snr5.wav,Dataset_Noise,spk02,K15,Rute,babble_snr5,uji,dari dukuh atas ke grand indonesia naik mrt turun di stasiun mana,5.5,HP,L,babble,5,327.09
+spk02_k16_station_snr15.wav,Dataset_Noise,spk02,K16,Rute,station_snr15,uji,mau ke stasiun sudirman dari bni city jalan kaki atau naik krl,5.86,HP,L,station,15,350.87
+spk02_k16_station_snr5.wav,Dataset_Noise,spk02,K16,Rute,station_snr5,uji,mau ke stasiun sudirman dari bni city jalan kaki atau naik krl,5.86,HP,L,station,5,350.87
+spk02_k16_babble_snr15.wav,Dataset_Noise,spk02,K16,Rute,babble_snr15,uji,mau ke stasiun sudirman dari bni city jalan kaki atau naik krl,5.86,HP,L,babble,15,110.04
+spk02_k16_babble_snr5.wav,Dataset_Noise,spk02,K16,Rute,babble_snr5,uji,mau ke stasiun sudirman dari bni city jalan kaki atau naik krl,5.86,HP,L,babble,5,110.04
+spk02_k17_station_snr15.wav,Dataset_Noise,spk02,K17,Rute,station_snr15,uji,dari dukuh atas ke tangerang naik krl harus transit di stasiun mana,5.54,HP,L,station,15,773.61
+spk02_k17_station_snr5.wav,Dataset_Noise,spk02,K17,Rute,station_snr5,uji,dari dukuh atas ke tangerang naik krl harus transit di stasiun mana,5.54,HP,L,station,5,773.61
+spk02_k17_babble_snr15.wav,Dataset_Noise,spk02,K17,Rute,babble_snr15,uji,dari dukuh atas ke tangerang naik krl harus transit di stasiun mana,5.54,HP,L,babble,15,125.23
+spk02_k17_babble_snr5.wav,Dataset_Noise,spk02,K17,Rute,babble_snr5,uji,dari dukuh atas ke tangerang naik krl harus transit di stasiun mana,5.54,HP,L,babble,5,125.23
+spk02_k18_station_snr15.wav,Dataset_Noise,spk02,K18,Rute,station_snr15,uji,tarif lrt dari dukuh atas ke harjamukti berapa dan berapa lama perjalanannya,7.39,HP,L,station,15,65.08
+spk02_k18_station_snr5.wav,Dataset_Noise,spk02,K18,Rute,station_snr5,uji,tarif lrt dari dukuh atas ke harjamukti berapa dan berapa lama perjalanannya,7.39,HP,L,station,5,65.08
+spk02_k18_babble_snr15.wav,Dataset_Noise,spk02,K18,Rute,babble_snr15,uji,tarif lrt dari dukuh atas ke harjamukti berapa dan berapa lama perjalanannya,7.39,HP,L,babble,15,157.86
+spk02_k18_babble_snr5.wav,Dataset_Noise,spk02,K18,Rute,babble_snr5,uji,tarif lrt dari dukuh atas ke harjamukti berapa dan berapa lama perjalanannya,7.39,HP,L,babble,5,157.86
+spk02_k20_station_snr15.wav,Dataset_Noise,spk02,K20,Rute,station_snr15,uji,mau transfer dari mrt dukuh atas ke lrt jabodebek jalan kakinya berapa menit,7.51,HP,L,station,15,678.2
+spk02_k20_station_snr5.wav,Dataset_Noise,spk02,K20,Rute,station_snr5,uji,mau transfer dari mrt dukuh atas ke lrt jabodebek jalan kakinya berapa menit,7.51,HP,L,station,5,678.2
+spk02_k20_babble_snr15.wav,Dataset_Noise,spk02,K20,Rute,babble_snr15,uji,mau transfer dari mrt dukuh atas ke lrt jabodebek jalan kakinya berapa menit,7.51,HP,L,babble,15,63.67
+spk02_k20_babble_snr5.wav,Dataset_Noise,spk02,K20,Rute,babble_snr5,uji,mau transfer dari mrt dukuh atas ke lrt jabodebek jalan kakinya berapa menit,7.51,HP,L,babble,5,63.67
+spk02_k21_station_snr15.wav,Dataset_Noise,spk02,K21,Panjang,station_snr15,uji,saya mau pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore dan setelah itu tanya kereta bandara terakhir dari bandara ke bni city jam berapa,16.06,HP,L,station,15,390.63
+spk02_k21_station_snr5.wav,Dataset_Noise,spk02,K21,Panjang,station_snr5,uji,saya mau pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore dan setelah itu tanya kereta bandara terakhir dari bandara ke bni city jam berapa,16.06,HP,L,station,5,390.63
+spk02_k21_babble_snr15.wav,Dataset_Noise,spk02,K21,Panjang,babble_snr15,uji,saya mau pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore dan setelah itu tanya kereta bandara terakhir dari bandara ke bni city jam berapa,16.06,HP,L,babble,15,42.55
+spk02_k21_babble_snr5.wav,Dataset_Noise,spk02,K21,Panjang,babble_snr5,uji,saya mau pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore dan setelah itu tanya kereta bandara terakhir dari bandara ke bni city jam berapa,16.06,HP,L,babble,5,42.55
+spk02_k22_station_snr15.wav,Dataset_Noise,spk02,K22,Panjang,station_snr15,uji,tolong carikan rute dari dukuh atas ke blok m naik mrt dan sekalian tanya tarifnya lalu pesan satu tiket kereta bandara untuk jam delapan malam,11.86,HP,L,station,15,582.14
+spk02_k22_station_snr5.wav,Dataset_Noise,spk02,K22,Panjang,station_snr5,uji,tolong carikan rute dari dukuh atas ke blok m naik mrt dan sekalian tanya tarifnya lalu pesan satu tiket kereta bandara untuk jam delapan malam,11.86,HP,L,station,5,582.14
+spk02_k22_babble_snr15.wav,Dataset_Noise,spk02,K22,Panjang,babble_snr15,uji,tolong carikan rute dari dukuh atas ke blok m naik mrt dan sekalian tanya tarifnya lalu pesan satu tiket kereta bandara untuk jam delapan malam,11.86,HP,L,babble,15,157.8
+spk02_k22_babble_snr5.wav,Dataset_Noise,spk02,K22,Panjang,babble_snr5,uji,tolong carikan rute dari dukuh atas ke blok m naik mrt dan sekalian tanya tarifnya lalu pesan satu tiket kereta bandara untuk jam delapan malam,11.86,HP,L,babble,5,157.8
+spk02_k24_station_snr15.wav,Dataset_Noise,spk02,K24,Panjang,station_snr15,uji,kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke depok naik krl transitnya di mana tolong jelaskan sekalian,12.43,HP,L,station,15,279.82
+spk02_k24_station_snr5.wav,Dataset_Noise,spk02,K24,Panjang,station_snr5,uji,kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke depok naik krl transitnya di mana tolong jelaskan sekalian,12.43,HP,L,station,5,279.82
+spk02_k24_babble_snr15.wav,Dataset_Noise,spk02,K24,Panjang,babble_snr15,uji,kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke depok naik krl transitnya di mana tolong jelaskan sekalian,12.43,HP,L,babble,15,75.14
+spk02_k24_babble_snr5.wav,Dataset_Noise,spk02,K24,Panjang,babble_snr5,uji,kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke depok naik krl transitnya di mana tolong jelaskan sekalian,12.43,HP,L,babble,5,75.14
+spk02_k25_station_snr15.wav,Dataset_Noise,spk02,K25,Panjang,station_snr15,uji,saya baru turun dari mrt di dukuh atas mau beli tiket kereta bandara dua orang jam enam sore terus tanya juga kalau mau ke stasiun manggarai naik krl tarifnya berapa,14.3,HP,L,station,15,477.32
+spk02_k25_station_snr5.wav,Dataset_Noise,spk02,K25,Panjang,station_snr5,uji,saya baru turun dari mrt di dukuh atas mau beli tiket kereta bandara dua orang jam enam sore terus tanya juga kalau mau ke stasiun manggarai naik krl tarifnya berapa,14.3,HP,L,station,5,477.32
+spk02_k25_babble_snr15.wav,Dataset_Noise,spk02,K25,Panjang,babble_snr15,uji,saya baru turun dari mrt di dukuh atas mau beli tiket kereta bandara dua orang jam enam sore terus tanya juga kalau mau ke stasiun manggarai naik krl tarifnya berapa,14.3,HP,L,babble,15,220.55
+spk02_k25_babble_snr5.wav,Dataset_Noise,spk02,K25,Panjang,babble_snr5,uji,saya baru turun dari mrt di dukuh atas mau beli tiket kereta bandara dua orang jam enam sore terus tanya juga kalau mau ke stasiun manggarai naik krl tarifnya berapa,14.3,HP,L,babble,5,220.55
+spk03_k01_station_snr15.wav,Dataset_Noise,spk03,K01,Tiket,station_snr15,uji,pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore,7.55,HP,L,station,15,801.43
+spk03_k01_station_snr5.wav,Dataset_Noise,spk03,K01,Tiket,station_snr5,uji,pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore,7.55,HP,L,station,5,801.43
+spk03_k01_babble_snr15.wav,Dataset_Noise,spk03,K01,Tiket,babble_snr15,uji,pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore,7.55,HP,L,babble,15,146.89
+spk03_k01_babble_snr5.wav,Dataset_Noise,spk03,K01,Tiket,babble_snr5,uji,pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore,7.55,HP,L,babble,5,146.89
+spk03_k03_station_snr15.wav,Dataset_Noise,spk03,K03,Tiket,station_snr15,uji,tolong pesankan tiga tiket kereta bandara dari bni city jam sembilan malam,7.81,HP,L,station,15,136.91
+spk03_k03_station_snr5.wav,Dataset_Noise,spk03,K03,Tiket,station_snr5,uji,tolong pesankan tiga tiket kereta bandara dari bni city jam sembilan malam,7.81,HP,L,station,5,136.91
+spk03_k03_babble_snr15.wav,Dataset_Noise,spk03,K03,Tiket,babble_snr15,uji,tolong pesankan tiga tiket kereta bandara dari bni city jam sembilan malam,7.81,HP,L,babble,15,279.58
+spk03_k03_babble_snr5.wav,Dataset_Noise,spk03,K03,Tiket,babble_snr5,uji,tolong pesankan tiga tiket kereta bandara dari bni city jam sembilan malam,7.81,HP,L,babble,5,279.58
+spk03_k04_station_snr15.wav,Dataset_Noise,spk03,K04,Tiket,station_snr15,uji,ada kereta bandara dari bni city ke soekarno hatta yang berangkat setelah jam dua siang tidak,7.55,HP,L,station,15,536.75
+spk03_k04_station_snr5.wav,Dataset_Noise,spk03,K04,Tiket,station_snr5,uji,ada kereta bandara dari bni city ke soekarno hatta yang berangkat setelah jam dua siang tidak,7.55,HP,L,station,5,536.75
+spk03_k04_babble_snr15.wav,Dataset_Noise,spk03,K04,Tiket,babble_snr15,uji,ada kereta bandara dari bni city ke soekarno hatta yang berangkat setelah jam dua siang tidak,7.55,HP,L,babble,15,235.3
+spk03_k04_babble_snr5.wav,Dataset_Noise,spk03,K04,Tiket,babble_snr5,uji,ada kereta bandara dari bni city ke soekarno hatta yang berangkat setelah jam dua siang tidak,7.55,HP,L,babble,5,235.3
+spk03_k05_station_snr15.wav,Dataset_Noise,spk03,K05,Tiket,station_snr15,uji,beli empat tiket kereta bandara ke soekarno hatta untuk keberangkatan jam tujuh malam,6.34,HP,L,station,15,82.99
+spk03_k05_station_snr5.wav,Dataset_Noise,spk03,K05,Tiket,station_snr5,uji,beli empat tiket kereta bandara ke soekarno hatta untuk keberangkatan jam tujuh malam,6.34,HP,L,station,5,82.99
+spk03_k05_babble_snr15.wav,Dataset_Noise,spk03,K05,Tiket,babble_snr15,uji,beli empat tiket kereta bandara ke soekarno hatta untuk keberangkatan jam tujuh malam,6.34,HP,L,babble,15,105.34
+spk03_k05_babble_snr5.wav,Dataset_Noise,spk03,K05,Tiket,babble_snr5,uji,beli empat tiket kereta bandara ke soekarno hatta untuk keberangkatan jam tujuh malam,6.34,HP,L,babble,5,105.34
+spk03_k07_station_snr15.wav,Dataset_Noise,spk03,K07,Tiket,station_snr15,uji,pesan dua tiket kereta bandara dari bni city jam sebelas siang dan bayar pakai qris,7.36,HP,L,station,15,654.59
+spk03_k07_station_snr5.wav,Dataset_Noise,spk03,K07,Tiket,station_snr5,uji,pesan dua tiket kereta bandara dari bni city jam sebelas siang dan bayar pakai qris,7.36,HP,L,station,5,654.59
+spk03_k07_babble_snr15.wav,Dataset_Noise,spk03,K07,Tiket,babble_snr15,uji,pesan dua tiket kereta bandara dari bni city jam sebelas siang dan bayar pakai qris,7.36,HP,L,babble,15,279.82
+spk03_k07_babble_snr5.wav,Dataset_Noise,spk03,K07,Tiket,babble_snr5,uji,pesan dua tiket kereta bandara dari bni city jam sebelas siang dan bayar pakai qris,7.36,HP,L,babble,5,279.82
+spk03_k08_station_snr15.wav,Dataset_Noise,spk03,K08,Tiket,station_snr15,uji,kereta bandara paling pagi dari bni city ke soekarno hatta jam berapa mau pesan satu tiket,7.7,HP,L,station,15,370.87
+spk03_k08_station_snr5.wav,Dataset_Noise,spk03,K08,Tiket,station_snr5,uji,kereta bandara paling pagi dari bni city ke soekarno hatta jam berapa mau pesan satu tiket,7.7,HP,L,station,5,370.87
+spk03_k08_babble_snr15.wav,Dataset_Noise,spk03,K08,Tiket,babble_snr15,uji,kereta bandara paling pagi dari bni city ke soekarno hatta jam berapa mau pesan satu tiket,7.7,HP,L,babble,15,270.3
+spk03_k08_babble_snr5.wav,Dataset_Noise,spk03,K08,Tiket,babble_snr5,uji,kereta bandara paling pagi dari bni city ke soekarno hatta jam berapa mau pesan satu tiket,7.7,HP,L,babble,5,270.3
+spk03_k09_station_snr15.wav,Dataset_Noise,spk03,K09,Tiket,station_snr15,uji,pesan tiga tiket kereta bandara dari bni city ke soekarno hatta jam sembilan pagi,7.19,HP,L,station,15,717.69
+spk03_k09_station_snr5.wav,Dataset_Noise,spk03,K09,Tiket,station_snr5,uji,pesan tiga tiket kereta bandara dari bni city ke soekarno hatta jam sembilan pagi,7.19,HP,L,station,5,717.69
+spk03_k09_babble_snr15.wav,Dataset_Noise,spk03,K09,Tiket,babble_snr15,uji,pesan tiga tiket kereta bandara dari bni city ke soekarno hatta jam sembilan pagi,7.19,HP,L,babble,15,130.34
+spk03_k09_babble_snr5.wav,Dataset_Noise,spk03,K09,Tiket,babble_snr5,uji,pesan tiga tiket kereta bandara dari bni city ke soekarno hatta jam sembilan pagi,7.19,HP,L,babble,5,130.34
+spk03_k10_station_snr15.wav,Dataset_Noise,spk03,K10,Tiket,station_snr15,uji,tolong booking dua tiket kereta bandara dari bni city jam tiga sore,6.23,HP,L,station,15,766.64
+spk03_k10_station_snr5.wav,Dataset_Noise,spk03,K10,Tiket,station_snr5,uji,tolong booking dua tiket kereta bandara dari bni city jam tiga sore,6.23,HP,L,station,5,766.64
+spk03_k10_babble_snr15.wav,Dataset_Noise,spk03,K10,Tiket,babble_snr15,uji,tolong booking dua tiket kereta bandara dari bni city jam tiga sore,6.23,HP,L,babble,15,97.27
+spk03_k10_babble_snr5.wav,Dataset_Noise,spk03,K10,Tiket,babble_snr5,uji,tolong booking dua tiket kereta bandara dari bni city jam tiga sore,6.23,HP,L,babble,5,97.27
+spk03_k11_station_snr15.wav,Dataset_Noise,spk03,K11,Rute,station_snr15,uji,dari dukuh atas mau ke bogor naik krl transit di mana dan tarifnya berapa,7.42,HP,L,station,15,204.21
+spk03_k11_station_snr5.wav,Dataset_Noise,spk03,K11,Rute,station_snr5,uji,dari dukuh atas mau ke bogor naik krl transit di mana dan tarifnya berapa,7.42,HP,L,station,5,204.21
+spk03_k11_babble_snr15.wav,Dataset_Noise,spk03,K11,Rute,babble_snr15,uji,dari dukuh atas mau ke bogor naik krl transit di mana dan tarifnya berapa,7.42,HP,L,babble,15,229.42
+spk03_k11_babble_snr5.wav,Dataset_Noise,spk03,K11,Rute,babble_snr5,uji,dari dukuh atas mau ke bogor naik krl transit di mana dan tarifnya berapa,7.42,HP,L,babble,5,229.42
+spk03_k12_station_snr15.wav,Dataset_Noise,spk03,K12,Rute,station_snr15,uji,kalau mau ke bekasi dari dukuh atas naik lrt atau krl yang lebih cepat,7.0,HP,L,station,15,543.07
+spk03_k12_station_snr5.wav,Dataset_Noise,spk03,K12,Rute,station_snr5,uji,kalau mau ke bekasi dari dukuh atas naik lrt atau krl yang lebih cepat,7.0,HP,L,station,5,543.07
+spk03_k12_babble_snr15.wav,Dataset_Noise,spk03,K12,Rute,babble_snr15,uji,kalau mau ke bekasi dari dukuh atas naik lrt atau krl yang lebih cepat,7.0,HP,L,babble,15,47.04
+spk03_k12_babble_snr5.wav,Dataset_Noise,spk03,K12,Rute,babble_snr5,uji,kalau mau ke bekasi dari dukuh atas naik lrt atau krl yang lebih cepat,7.0,HP,L,babble,5,47.04
+spk03_k14_station_snr15.wav,Dataset_Noise,spk03,K14,Rute,station_snr15,uji,saya mau ke stasiun halim dari dukuh atas naik lrt jabodebek tarifnya berapa,6.06,HP,L,station,15,710.99
+spk03_k14_station_snr5.wav,Dataset_Noise,spk03,K14,Rute,station_snr5,uji,saya mau ke stasiun halim dari dukuh atas naik lrt jabodebek tarifnya berapa,6.06,HP,L,station,5,710.99
+spk03_k14_babble_snr15.wav,Dataset_Noise,spk03,K14,Rute,babble_snr15,uji,saya mau ke stasiun halim dari dukuh atas naik lrt jabodebek tarifnya berapa,6.06,HP,L,babble,15,67.47
+spk03_k14_babble_snr5.wav,Dataset_Noise,spk03,K14,Rute,babble_snr5,uji,saya mau ke stasiun halim dari dukuh atas naik lrt jabodebek tarifnya berapa,6.06,HP,L,babble,5,67.47
+spk03_k15_station_snr15.wav,Dataset_Noise,spk03,K15,Rute,station_snr15,uji,dari dukuh atas ke grand indonesia naik mrt turun di stasiun mana,5.18,HP,L,station,15,687.93
+spk03_k15_station_snr5.wav,Dataset_Noise,spk03,K15,Rute,station_snr5,uji,dari dukuh atas ke grand indonesia naik mrt turun di stasiun mana,5.18,HP,L,station,5,687.93
+spk03_k15_babble_snr15.wav,Dataset_Noise,spk03,K15,Rute,babble_snr15,uji,dari dukuh atas ke grand indonesia naik mrt turun di stasiun mana,5.18,HP,L,babble,15,2.49
+spk03_k15_babble_snr5.wav,Dataset_Noise,spk03,K15,Rute,babble_snr5,uji,dari dukuh atas ke grand indonesia naik mrt turun di stasiun mana,5.18,HP,L,babble,5,2.49
+spk03_k16_station_snr15.wav,Dataset_Noise,spk03,K16,Rute,station_snr15,uji,mau ke stasiun sudirman dari bni city jalan kaki atau naik krl,5.46,HP,L,station,15,680.82
+spk03_k16_station_snr5.wav,Dataset_Noise,spk03,K16,Rute,station_snr5,uji,mau ke stasiun sudirman dari bni city jalan kaki atau naik krl,5.46,HP,L,station,5,680.82
+spk03_k16_babble_snr15.wav,Dataset_Noise,spk03,K16,Rute,babble_snr15,uji,mau ke stasiun sudirman dari bni city jalan kaki atau naik krl,5.46,HP,L,babble,15,266.07
+spk03_k16_babble_snr5.wav,Dataset_Noise,spk03,K16,Rute,babble_snr5,uji,mau ke stasiun sudirman dari bni city jalan kaki atau naik krl,5.46,HP,L,babble,5,266.07
+spk03_k17_station_snr15.wav,Dataset_Noise,spk03,K17,Rute,station_snr15,uji,dari dukuh atas ke tangerang naik krl harus transit di stasiun mana,4.99,HP,L,station,15,667.11
+spk03_k17_station_snr5.wav,Dataset_Noise,spk03,K17,Rute,station_snr5,uji,dari dukuh atas ke tangerang naik krl harus transit di stasiun mana,4.99,HP,L,station,5,667.11
+spk03_k17_babble_snr15.wav,Dataset_Noise,spk03,K17,Rute,babble_snr15,uji,dari dukuh atas ke tangerang naik krl harus transit di stasiun mana,4.99,HP,L,babble,15,225.11
+spk03_k17_babble_snr5.wav,Dataset_Noise,spk03,K17,Rute,babble_snr5,uji,dari dukuh atas ke tangerang naik krl harus transit di stasiun mana,4.99,HP,L,babble,5,225.11
+spk03_k18_station_snr15.wav,Dataset_Noise,spk03,K18,Rute,station_snr15,uji,tarif lrt dari dukuh atas ke harjamukti berapa dan berapa lama perjalanannya,6.46,HP,L,station,15,402.43
+spk03_k18_station_snr5.wav,Dataset_Noise,spk03,K18,Rute,station_snr5,uji,tarif lrt dari dukuh atas ke harjamukti berapa dan berapa lama perjalanannya,6.46,HP,L,station,5,402.43
+spk03_k18_babble_snr15.wav,Dataset_Noise,spk03,K18,Rute,babble_snr15,uji,tarif lrt dari dukuh atas ke harjamukti berapa dan berapa lama perjalanannya,6.46,HP,L,babble,15,237.72
+spk03_k18_babble_snr5.wav,Dataset_Noise,spk03,K18,Rute,babble_snr5,uji,tarif lrt dari dukuh atas ke harjamukti berapa dan berapa lama perjalanannya,6.46,HP,L,babble,5,237.72
+spk03_k20_station_snr15.wav,Dataset_Noise,spk03,K20,Rute,station_snr15,uji,mau transfer dari mrt dukuh atas ke lrt jabodebek jalan kakinya berapa menit,6.51,HP,L,station,15,236.48
+spk03_k20_station_snr5.wav,Dataset_Noise,spk03,K20,Rute,station_snr5,uji,mau transfer dari mrt dukuh atas ke lrt jabodebek jalan kakinya berapa menit,6.51,HP,L,station,5,236.48
+spk03_k20_babble_snr15.wav,Dataset_Noise,spk03,K20,Rute,babble_snr15,uji,mau transfer dari mrt dukuh atas ke lrt jabodebek jalan kakinya berapa menit,6.51,HP,L,babble,15,263.16
+spk03_k20_babble_snr5.wav,Dataset_Noise,spk03,K20,Rute,babble_snr5,uji,mau transfer dari mrt dukuh atas ke lrt jabodebek jalan kakinya berapa menit,6.51,HP,L,babble,5,263.16
+spk03_k21_station_snr15.wav,Dataset_Noise,spk03,K21,Panjang,station_snr15,uji,saya mau pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore dan setelah itu tanya kereta bandara terakhir dari bandara ke bni city jam berapa,12.84,HP,L,station,15,470.64
+spk03_k21_station_snr5.wav,Dataset_Noise,spk03,K21,Panjang,station_snr5,uji,saya mau pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore dan setelah itu tanya kereta bandara terakhir dari bandara ke bni city jam berapa,12.84,HP,L,station,5,470.64
+spk03_k21_babble_snr15.wav,Dataset_Noise,spk03,K21,Panjang,babble_snr15,uji,saya mau pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore dan setelah itu tanya kereta bandara terakhir dari bandara ke bni city jam berapa,12.84,HP,L,babble,15,151.78
+spk03_k21_babble_snr5.wav,Dataset_Noise,spk03,K21,Panjang,babble_snr5,uji,saya mau pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore dan setelah itu tanya kereta bandara terakhir dari bandara ke bni city jam berapa,12.84,HP,L,babble,5,151.78
+spk03_k22_station_snr15.wav,Dataset_Noise,spk03,K22,Panjang,station_snr15,uji,tolong carikan rute dari dukuh atas ke blok m naik mrt dan sekalian tanya tarifnya lalu pesan satu tiket kereta bandara untuk jam delapan malam,12.07,HP,L,station,15,428.65
+spk03_k22_station_snr5.wav,Dataset_Noise,spk03,K22,Panjang,station_snr5,uji,tolong carikan rute dari dukuh atas ke blok m naik mrt dan sekalian tanya tarifnya lalu pesan satu tiket kereta bandara untuk jam delapan malam,12.07,HP,L,station,5,428.65
+spk03_k22_babble_snr15.wav,Dataset_Noise,spk03,K22,Panjang,babble_snr15,uji,tolong carikan rute dari dukuh atas ke blok m naik mrt dan sekalian tanya tarifnya lalu pesan satu tiket kereta bandara untuk jam delapan malam,12.07,HP,L,babble,15,188.54
+spk03_k22_babble_snr5.wav,Dataset_Noise,spk03,K22,Panjang,babble_snr5,uji,tolong carikan rute dari dukuh atas ke blok m naik mrt dan sekalian tanya tarifnya lalu pesan satu tiket kereta bandara untuk jam delapan malam,12.07,HP,L,babble,5,188.54
+spk03_k24_station_snr15.wav,Dataset_Noise,spk03,K24,Panjang,station_snr15,uji,kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke depok naik krl transitnya di mana tolong jelaskan sekalian,11.63,HP,L,station,15,31.61
+spk03_k24_station_snr5.wav,Dataset_Noise,spk03,K24,Panjang,station_snr5,uji,kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke depok naik krl transitnya di mana tolong jelaskan sekalian,11.63,HP,L,station,5,31.61
+spk03_k24_babble_snr15.wav,Dataset_Noise,spk03,K24,Panjang,babble_snr15,uji,kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke depok naik krl transitnya di mana tolong jelaskan sekalian,11.63,HP,L,babble,15,46.41
+spk03_k24_babble_snr5.wav,Dataset_Noise,spk03,K24,Panjang,babble_snr5,uji,kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke depok naik krl transitnya di mana tolong jelaskan sekalian,11.63,HP,L,babble,5,46.41
+spk03_k25_station_snr15.wav,Dataset_Noise,spk03,K25,Panjang,station_snr15,uji,saya baru turun dari mrt di dukuh atas mau beli tiket kereta bandara dua orang jam enam sore terus tanya juga kalau mau ke stasiun manggarai naik krl tarifnya berapa,13.97,HP,L,station,15,207.65
+spk03_k25_station_snr5.wav,Dataset_Noise,spk03,K25,Panjang,station_snr5,uji,saya baru turun dari mrt di dukuh atas mau beli tiket kereta bandara dua orang jam enam sore terus tanya juga kalau mau ke stasiun manggarai naik krl tarifnya berapa,13.97,HP,L,station,5,207.65
+spk03_k25_babble_snr15.wav,Dataset_Noise,spk03,K25,Panjang,babble_snr15,uji,saya baru turun dari mrt di dukuh atas mau beli tiket kereta bandara dua orang jam enam sore terus tanya juga kalau mau ke stasiun manggarai naik krl tarifnya berapa,13.97,HP,L,babble,15,37.75
+spk03_k25_babble_snr5.wav,Dataset_Noise,spk03,K25,Panjang,babble_snr5,uji,saya baru turun dari mrt di dukuh atas mau beli tiket kereta bandara dua orang jam enam sore terus tanya juga kalau mau ke stasiun manggarai naik krl tarifnya berapa,13.97,HP,L,babble,5,37.75
+spk04_k01_station_snr15.wav,Dataset_Noise,spk04,K01,Tiket,station_snr15,uji,pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore,10.87,HP,P,station,15,373.23
+spk04_k01_station_snr5.wav,Dataset_Noise,spk04,K01,Tiket,station_snr5,uji,pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore,10.87,HP,P,station,5,373.23
+spk04_k01_babble_snr15.wav,Dataset_Noise,spk04,K01,Tiket,babble_snr15,uji,pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore,10.87,HP,P,babble,15,222.38
+spk04_k01_babble_snr5.wav,Dataset_Noise,spk04,K01,Tiket,babble_snr5,uji,pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore,10.87,HP,P,babble,5,222.38
+spk04_k03_station_snr15.wav,Dataset_Noise,spk04,K03,Tiket,station_snr15,uji,tolong pesankan tiga tiket kereta bandara dari bni city jam sembilan malam,10.7,HP,P,station,15,555.71
+spk04_k03_station_snr5.wav,Dataset_Noise,spk04,K03,Tiket,station_snr5,uji,tolong pesankan tiga tiket kereta bandara dari bni city jam sembilan malam,10.7,HP,P,station,5,555.71
+spk04_k03_babble_snr15.wav,Dataset_Noise,spk04,K03,Tiket,babble_snr15,uji,tolong pesankan tiga tiket kereta bandara dari bni city jam sembilan malam,10.7,HP,P,babble,15,156.81
+spk04_k03_babble_snr5.wav,Dataset_Noise,spk04,K03,Tiket,babble_snr5,uji,tolong pesankan tiga tiket kereta bandara dari bni city jam sembilan malam,10.7,HP,P,babble,5,156.81
+spk04_k04_station_snr15.wav,Dataset_Noise,spk04,K04,Tiket,station_snr15,uji,ada kereta bandara dari bni city ke soekarno hatta yang berangkat setelah jam dua siang tidak,11.14,HP,P,station,15,725.73
+spk04_k04_station_snr5.wav,Dataset_Noise,spk04,K04,Tiket,station_snr5,uji,ada kereta bandara dari bni city ke soekarno hatta yang berangkat setelah jam dua siang tidak,11.14,HP,P,station,5,725.73
+spk04_k04_babble_snr15.wav,Dataset_Noise,spk04,K04,Tiket,babble_snr15,uji,ada kereta bandara dari bni city ke soekarno hatta yang berangkat setelah jam dua siang tidak,11.14,HP,P,babble,15,187.91
+spk04_k04_babble_snr5.wav,Dataset_Noise,spk04,K04,Tiket,babble_snr5,uji,ada kereta bandara dari bni city ke soekarno hatta yang berangkat setelah jam dua siang tidak,11.14,HP,P,babble,5,187.91
+spk04_k05_station_snr15.wav,Dataset_Noise,spk04,K05,Tiket,station_snr15,uji,beli empat tiket kereta bandara ke soekarno hatta untuk keberangkatan jam tujuh malam,9.67,HP,P,station,15,67.33
+spk04_k05_station_snr5.wav,Dataset_Noise,spk04,K05,Tiket,station_snr5,uji,beli empat tiket kereta bandara ke soekarno hatta untuk keberangkatan jam tujuh malam,9.67,HP,P,station,5,67.33
+spk04_k05_babble_snr15.wav,Dataset_Noise,spk04,K05,Tiket,babble_snr15,uji,beli empat tiket kereta bandara ke soekarno hatta untuk keberangkatan jam tujuh malam,9.67,HP,P,babble,15,255.43
+spk04_k05_babble_snr5.wav,Dataset_Noise,spk04,K05,Tiket,babble_snr5,uji,beli empat tiket kereta bandara ke soekarno hatta untuk keberangkatan jam tujuh malam,9.67,HP,P,babble,5,255.43
+spk04_k07_station_snr15.wav,Dataset_Noise,spk04,K07,Tiket,station_snr15,uji,pesan dua tiket kereta bandara dari bni city jam sebelas siang dan bayar pakai qris,11.26,HP,P,station,15,487.61
+spk04_k07_station_snr5.wav,Dataset_Noise,spk04,K07,Tiket,station_snr5,uji,pesan dua tiket kereta bandara dari bni city jam sebelas siang dan bayar pakai qris,11.26,HP,P,station,5,487.61
+spk04_k07_babble_snr15.wav,Dataset_Noise,spk04,K07,Tiket,babble_snr15,uji,pesan dua tiket kereta bandara dari bni city jam sebelas siang dan bayar pakai qris,11.26,HP,P,babble,15,210.93
+spk04_k07_babble_snr5.wav,Dataset_Noise,spk04,K07,Tiket,babble_snr5,uji,pesan dua tiket kereta bandara dari bni city jam sebelas siang dan bayar pakai qris,11.26,HP,P,babble,5,210.93
+spk04_k08_station_snr15.wav,Dataset_Noise,spk04,K08,Tiket,station_snr15,uji,kereta bandara paling pagi dari bni city ke soekarno hatta jam berapa mau pesan satu tiket,11.54,HP,P,station,15,479.62
+spk04_k08_station_snr5.wav,Dataset_Noise,spk04,K08,Tiket,station_snr5,uji,kereta bandara paling pagi dari bni city ke soekarno hatta jam berapa mau pesan satu tiket,11.54,HP,P,station,5,479.62
+spk04_k08_babble_snr15.wav,Dataset_Noise,spk04,K08,Tiket,babble_snr15,uji,kereta bandara paling pagi dari bni city ke soekarno hatta jam berapa mau pesan satu tiket,11.54,HP,P,babble,15,183.8
+spk04_k08_babble_snr5.wav,Dataset_Noise,spk04,K08,Tiket,babble_snr5,uji,kereta bandara paling pagi dari bni city ke soekarno hatta jam berapa mau pesan satu tiket,11.54,HP,P,babble,5,183.8
+spk04_k09_station_snr15.wav,Dataset_Noise,spk04,K09,Tiket,station_snr15,uji,pesan tiga tiket kereta bandara dari bni city ke soekarno hatta jam sembilan pagi,10.82,HP,P,station,15,76.89
+spk04_k09_station_snr5.wav,Dataset_Noise,spk04,K09,Tiket,station_snr5,uji,pesan tiga tiket kereta bandara dari bni city ke soekarno hatta jam sembilan pagi,10.82,HP,P,station,5,76.89
+spk04_k09_babble_snr15.wav,Dataset_Noise,spk04,K09,Tiket,babble_snr15,uji,pesan tiga tiket kereta bandara dari bni city ke soekarno hatta jam sembilan pagi,10.82,HP,P,babble,15,186.08
+spk04_k09_babble_snr5.wav,Dataset_Noise,spk04,K09,Tiket,babble_snr5,uji,pesan tiga tiket kereta bandara dari bni city ke soekarno hatta jam sembilan pagi,10.82,HP,P,babble,5,186.08
+spk04_k10_station_snr15.wav,Dataset_Noise,spk04,K10,Tiket,station_snr15,uji,tolong booking dua tiket kereta bandara dari bni city jam tiga sore,8.86,HP,P,station,15,676.47
+spk04_k10_station_snr5.wav,Dataset_Noise,spk04,K10,Tiket,station_snr5,uji,tolong booking dua tiket kereta bandara dari bni city jam tiga sore,8.86,HP,P,station,5,676.47
+spk04_k10_babble_snr15.wav,Dataset_Noise,spk04,K10,Tiket,babble_snr15,uji,tolong booking dua tiket kereta bandara dari bni city jam tiga sore,8.86,HP,P,babble,15,101.74
+spk04_k10_babble_snr5.wav,Dataset_Noise,spk04,K10,Tiket,babble_snr5,uji,tolong booking dua tiket kereta bandara dari bni city jam tiga sore,8.86,HP,P,babble,5,101.74
+spk04_k11_station_snr15.wav,Dataset_Noise,spk04,K11,Rute,station_snr15,uji,dari dukuh atas mau ke bogor naik krl transit di mana dan tarifnya berapa,9.74,HP,P,station,15,512.48
+spk04_k11_station_snr5.wav,Dataset_Noise,spk04,K11,Rute,station_snr5,uji,dari dukuh atas mau ke bogor naik krl transit di mana dan tarifnya berapa,9.74,HP,P,station,5,512.48
+spk04_k11_babble_snr15.wav,Dataset_Noise,spk04,K11,Rute,babble_snr15,uji,dari dukuh atas mau ke bogor naik krl transit di mana dan tarifnya berapa,9.74,HP,P,babble,15,10.29
+spk04_k11_babble_snr5.wav,Dataset_Noise,spk04,K11,Rute,babble_snr5,uji,dari dukuh atas mau ke bogor naik krl transit di mana dan tarifnya berapa,9.74,HP,P,babble,5,10.29
+spk04_k12_station_snr15.wav,Dataset_Noise,spk04,K12,Rute,station_snr15,uji,kalau mau ke bekasi dari dukuh atas naik lrt atau krl yang lebih cepat,10.51,HP,P,station,15,295.15
+spk04_k12_station_snr5.wav,Dataset_Noise,spk04,K12,Rute,station_snr5,uji,kalau mau ke bekasi dari dukuh atas naik lrt atau krl yang lebih cepat,10.51,HP,P,station,5,295.15
+spk04_k12_babble_snr15.wav,Dataset_Noise,spk04,K12,Rute,babble_snr15,uji,kalau mau ke bekasi dari dukuh atas naik lrt atau krl yang lebih cepat,10.51,HP,P,babble,15,145.45
+spk04_k12_babble_snr5.wav,Dataset_Noise,spk04,K12,Rute,babble_snr5,uji,kalau mau ke bekasi dari dukuh atas naik lrt atau krl yang lebih cepat,10.51,HP,P,babble,5,145.45
+spk04_k14_station_snr15.wav,Dataset_Noise,spk04,K14,Rute,station_snr15,uji,saya mau ke stasiun halim dari dukuh atas naik lrt jabodebek tarifnya berapa,11.78,HP,P,station,15,833.44
+spk04_k14_station_snr5.wav,Dataset_Noise,spk04,K14,Rute,station_snr5,uji,saya mau ke stasiun halim dari dukuh atas naik lrt jabodebek tarifnya berapa,11.78,HP,P,station,5,833.44
+spk04_k14_babble_snr15.wav,Dataset_Noise,spk04,K14,Rute,babble_snr15,uji,saya mau ke stasiun halim dari dukuh atas naik lrt jabodebek tarifnya berapa,11.78,HP,P,babble,15,71.2
+spk04_k14_babble_snr5.wav,Dataset_Noise,spk04,K14,Rute,babble_snr5,uji,saya mau ke stasiun halim dari dukuh atas naik lrt jabodebek tarifnya berapa,11.78,HP,P,babble,5,71.2
+spk04_k15_station_snr15.wav,Dataset_Noise,spk04,K15,Rute,station_snr15,uji,dari dukuh atas ke grand indonesia naik mrt turun di stasiun mana,9.98,HP,P,station,15,235.03
+spk04_k15_station_snr5.wav,Dataset_Noise,spk04,K15,Rute,station_snr5,uji,dari dukuh atas ke grand indonesia naik mrt turun di stasiun mana,9.98,HP,P,station,5,235.03
+spk04_k15_babble_snr15.wav,Dataset_Noise,spk04,K15,Rute,babble_snr15,uji,dari dukuh atas ke grand indonesia naik mrt turun di stasiun mana,9.98,HP,P,babble,15,136.28
+spk04_k15_babble_snr5.wav,Dataset_Noise,spk04,K15,Rute,babble_snr5,uji,dari dukuh atas ke grand indonesia naik mrt turun di stasiun mana,9.98,HP,P,babble,5,136.28
+spk04_k16_station_snr15.wav,Dataset_Noise,spk04,K16,Rute,station_snr15,uji,mau ke stasiun sudirman dari bni city jalan kaki atau naik krl,10.22,HP,P,station,15,843.41
+spk04_k16_station_snr5.wav,Dataset_Noise,spk04,K16,Rute,station_snr5,uji,mau ke stasiun sudirman dari bni city jalan kaki atau naik krl,10.22,HP,P,station,5,843.41
+spk04_k16_babble_snr15.wav,Dataset_Noise,spk04,K16,Rute,babble_snr15,uji,mau ke stasiun sudirman dari bni city jalan kaki atau naik krl,10.22,HP,P,babble,15,284.48
+spk04_k16_babble_snr5.wav,Dataset_Noise,spk04,K16,Rute,babble_snr5,uji,mau ke stasiun sudirman dari bni city jalan kaki atau naik krl,10.22,HP,P,babble,5,284.48
+spk04_k17_station_snr15.wav,Dataset_Noise,spk04,K17,Rute,station_snr15,uji,dari dukuh atas ke tangerang naik krl harus transit di stasiun mana,9.14,HP,P,station,15,29.51
+spk04_k17_station_snr5.wav,Dataset_Noise,spk04,K17,Rute,station_snr5,uji,dari dukuh atas ke tangerang naik krl harus transit di stasiun mana,9.14,HP,P,station,5,29.51
+spk04_k17_babble_snr15.wav,Dataset_Noise,spk04,K17,Rute,babble_snr15,uji,dari dukuh atas ke tangerang naik krl harus transit di stasiun mana,9.14,HP,P,babble,15,78.24
+spk04_k17_babble_snr5.wav,Dataset_Noise,spk04,K17,Rute,babble_snr5,uji,dari dukuh atas ke tangerang naik krl harus transit di stasiun mana,9.14,HP,P,babble,5,78.24
+spk04_k18_station_snr15.wav,Dataset_Noise,spk04,K18,Rute,station_snr15,uji,tarif lrt dari dukuh atas ke harjamukti berapa dan berapa lama perjalanannya,10.9,HP,P,station,15,697.57
+spk04_k18_station_snr5.wav,Dataset_Noise,spk04,K18,Rute,station_snr5,uji,tarif lrt dari dukuh atas ke harjamukti berapa dan berapa lama perjalanannya,10.9,HP,P,station,5,697.57
+spk04_k18_babble_snr15.wav,Dataset_Noise,spk04,K18,Rute,babble_snr15,uji,tarif lrt dari dukuh atas ke harjamukti berapa dan berapa lama perjalanannya,10.9,HP,P,babble,15,19.4
+spk04_k18_babble_snr5.wav,Dataset_Noise,spk04,K18,Rute,babble_snr5,uji,tarif lrt dari dukuh atas ke harjamukti berapa dan berapa lama perjalanannya,10.9,HP,P,babble,5,19.4
+spk04_k20_station_snr15.wav,Dataset_Noise,spk04,K20,Rute,station_snr15,uji,mau transfer dari mrt dukuh atas ke lrt jabodebek jalan kakinya berapa menit,10.99,HP,P,station,15,726.35
+spk04_k20_station_snr5.wav,Dataset_Noise,spk04,K20,Rute,station_snr5,uji,mau transfer dari mrt dukuh atas ke lrt jabodebek jalan kakinya berapa menit,10.99,HP,P,station,5,726.35
+spk04_k20_babble_snr15.wav,Dataset_Noise,spk04,K20,Rute,babble_snr15,uji,mau transfer dari mrt dukuh atas ke lrt jabodebek jalan kakinya berapa menit,10.99,HP,P,babble,15,93.58
+spk04_k20_babble_snr5.wav,Dataset_Noise,spk04,K20,Rute,babble_snr5,uji,mau transfer dari mrt dukuh atas ke lrt jabodebek jalan kakinya berapa menit,10.99,HP,P,babble,5,93.58
+spk04_k21_station_snr15.wav,Dataset_Noise,spk04,K21,Panjang,station_snr15,uji,saya mau pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore dan setelah itu tanya kereta bandara terakhir dari bandara ke bni city jam berapa,25.18,HP,P,station,15,765.95
+spk04_k21_station_snr5.wav,Dataset_Noise,spk04,K21,Panjang,station_snr5,uji,saya mau pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore dan setelah itu tanya kereta bandara terakhir dari bandara ke bni city jam berapa,25.18,HP,P,station,5,765.95
+spk04_k21_babble_snr15.wav,Dataset_Noise,spk04,K21,Panjang,babble_snr15,uji,saya mau pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore dan setelah itu tanya kereta bandara terakhir dari bandara ke bni city jam berapa,25.18,HP,P,babble,15,93.48
+spk04_k21_babble_snr5.wav,Dataset_Noise,spk04,K21,Panjang,babble_snr5,uji,saya mau pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore dan setelah itu tanya kereta bandara terakhir dari bandara ke bni city jam berapa,25.18,HP,P,babble,5,93.48
+spk04_k22_station_snr15.wav,Dataset_Noise,spk04,K22,Panjang,station_snr15,uji,tolong carikan rute dari dukuh atas ke blok m naik mrt dan sekalian tanya tarifnya lalu pesan satu tiket kereta bandara untuk jam delapan malam,20.35,HP,P,station,15,364.61
+spk04_k22_station_snr5.wav,Dataset_Noise,spk04,K22,Panjang,station_snr5,uji,tolong carikan rute dari dukuh atas ke blok m naik mrt dan sekalian tanya tarifnya lalu pesan satu tiket kereta bandara untuk jam delapan malam,20.35,HP,P,station,5,364.61
+spk04_k22_babble_snr15.wav,Dataset_Noise,spk04,K22,Panjang,babble_snr15,uji,tolong carikan rute dari dukuh atas ke blok m naik mrt dan sekalian tanya tarifnya lalu pesan satu tiket kereta bandara untuk jam delapan malam,20.35,HP,P,babble,15,213.95
+spk04_k22_babble_snr5.wav,Dataset_Noise,spk04,K22,Panjang,babble_snr5,uji,tolong carikan rute dari dukuh atas ke blok m naik mrt dan sekalian tanya tarifnya lalu pesan satu tiket kereta bandara untuk jam delapan malam,20.35,HP,P,babble,5,213.95
+spk04_k24_station_snr15.wav,Dataset_Noise,spk04,K24,Panjang,station_snr15,uji,kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke depok naik krl transitnya di mana tolong jelaskan sekalian,17.3,HP,P,station,15,106.4
+spk04_k24_station_snr5.wav,Dataset_Noise,spk04,K24,Panjang,station_snr5,uji,kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke depok naik krl transitnya di mana tolong jelaskan sekalian,17.3,HP,P,station,5,106.4
+spk04_k24_babble_snr15.wav,Dataset_Noise,spk04,K24,Panjang,babble_snr15,uji,kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke depok naik krl transitnya di mana tolong jelaskan sekalian,17.3,HP,P,babble,15,181.74
+spk04_k24_babble_snr5.wav,Dataset_Noise,spk04,K24,Panjang,babble_snr5,uji,kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke depok naik krl transitnya di mana tolong jelaskan sekalian,17.3,HP,P,babble,5,181.74
+spk04_k25_station_snr15.wav,Dataset_Noise,spk04,K25,Panjang,station_snr15,uji,saya baru turun dari mrt di dukuh atas mau beli tiket kereta bandara dua orang jam enam sore terus tanya juga kalau mau ke stasiun manggarai naik krl tarifnya berapa,20.74,HP,P,station,15,423.77
+spk04_k25_station_snr5.wav,Dataset_Noise,spk04,K25,Panjang,station_snr5,uji,saya baru turun dari mrt di dukuh atas mau beli tiket kereta bandara dua orang jam enam sore terus tanya juga kalau mau ke stasiun manggarai naik krl tarifnya berapa,20.74,HP,P,station,5,423.77
+spk04_k25_babble_snr15.wav,Dataset_Noise,spk04,K25,Panjang,babble_snr15,uji,saya baru turun dari mrt di dukuh atas mau beli tiket kereta bandara dua orang jam enam sore terus tanya juga kalau mau ke stasiun manggarai naik krl tarifnya berapa,20.74,HP,P,babble,15,253.07
+spk04_k25_babble_snr5.wav,Dataset_Noise,spk04,K25,Panjang,babble_snr5,uji,saya baru turun dari mrt di dukuh atas mau beli tiket kereta bandara dua orang jam enam sore terus tanya juga kalau mau ke stasiun manggarai naik krl tarifnya berapa,20.74,HP,P,babble,5,253.07
+spk05_k01_station_snr15.wav,Dataset_Noise,spk05,K01,Tiket,station_snr15,uji,pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore,10.92,HP,L,station,15,845.63
+spk05_k01_station_snr5.wav,Dataset_Noise,spk05,K01,Tiket,station_snr5,uji,pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore,10.92,HP,L,station,5,845.63
+spk05_k01_babble_snr15.wav,Dataset_Noise,spk05,K01,Tiket,babble_snr15,uji,pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore,10.92,HP,L,babble,15,220.98
+spk05_k01_babble_snr5.wav,Dataset_Noise,spk05,K01,Tiket,babble_snr5,uji,pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore,10.92,HP,L,babble,5,220.98
+spk05_k03_station_snr15.wav,Dataset_Noise,spk05,K03,Tiket,station_snr15,uji,tolong pesankan tiga tiket kereta bandara dari bni city jam sembilan malam,10.88,HP,L,station,15,347.39
+spk05_k03_station_snr5.wav,Dataset_Noise,spk05,K03,Tiket,station_snr5,uji,tolong pesankan tiga tiket kereta bandara dari bni city jam sembilan malam,10.88,HP,L,station,5,347.39
+spk05_k03_babble_snr15.wav,Dataset_Noise,spk05,K03,Tiket,babble_snr15,uji,tolong pesankan tiga tiket kereta bandara dari bni city jam sembilan malam,10.88,HP,L,babble,15,135.2
+spk05_k03_babble_snr5.wav,Dataset_Noise,spk05,K03,Tiket,babble_snr5,uji,tolong pesankan tiga tiket kereta bandara dari bni city jam sembilan malam,10.88,HP,L,babble,5,135.2
+spk05_k04_station_snr15.wav,Dataset_Noise,spk05,K04,Tiket,station_snr15,uji,ada kereta bandara dari bni city ke soekarno hatta yang berangkat setelah jam dua siang tidak,11.97,HP,L,station,15,354.38
+spk05_k04_station_snr5.wav,Dataset_Noise,spk05,K04,Tiket,station_snr5,uji,ada kereta bandara dari bni city ke soekarno hatta yang berangkat setelah jam dua siang tidak,11.97,HP,L,station,5,354.38
+spk05_k04_babble_snr15.wav,Dataset_Noise,spk05,K04,Tiket,babble_snr15,uji,ada kereta bandara dari bni city ke soekarno hatta yang berangkat setelah jam dua siang tidak,11.97,HP,L,babble,15,269.93
+spk05_k04_babble_snr5.wav,Dataset_Noise,spk05,K04,Tiket,babble_snr5,uji,ada kereta bandara dari bni city ke soekarno hatta yang berangkat setelah jam dua siang tidak,11.97,HP,L,babble,5,269.93
+spk05_k05_station_snr15.wav,Dataset_Noise,spk05,K05,Tiket,station_snr15,uji,beli empat tiket kereta bandara ke soekarno hatta untuk keberangkatan jam tujuh malam,11.88,HP,L,station,15,272.38
+spk05_k05_station_snr5.wav,Dataset_Noise,spk05,K05,Tiket,station_snr5,uji,beli empat tiket kereta bandara ke soekarno hatta untuk keberangkatan jam tujuh malam,11.88,HP,L,station,5,272.38
+spk05_k05_babble_snr15.wav,Dataset_Noise,spk05,K05,Tiket,babble_snr15,uji,beli empat tiket kereta bandara ke soekarno hatta untuk keberangkatan jam tujuh malam,11.88,HP,L,babble,15,55.38
+spk05_k05_babble_snr5.wav,Dataset_Noise,spk05,K05,Tiket,babble_snr5,uji,beli empat tiket kereta bandara ke soekarno hatta untuk keberangkatan jam tujuh malam,11.88,HP,L,babble,5,55.38
+spk05_k07_station_snr15.wav,Dataset_Noise,spk05,K07,Tiket,station_snr15,uji,pesan dua tiket kereta bandara dari bni city jam sebelas siang dan bayar pakai qris,14.34,HP,L,station,15,282.65
+spk05_k07_station_snr5.wav,Dataset_Noise,spk05,K07,Tiket,station_snr5,uji,pesan dua tiket kereta bandara dari bni city jam sebelas siang dan bayar pakai qris,14.34,HP,L,station,5,282.65
+spk05_k07_babble_snr15.wav,Dataset_Noise,spk05,K07,Tiket,babble_snr15,uji,pesan dua tiket kereta bandara dari bni city jam sebelas siang dan bayar pakai qris,14.34,HP,L,babble,15,7.48
+spk05_k07_babble_snr5.wav,Dataset_Noise,spk05,K07,Tiket,babble_snr5,uji,pesan dua tiket kereta bandara dari bni city jam sebelas siang dan bayar pakai qris,14.34,HP,L,babble,5,7.48
+spk05_k08_station_snr15.wav,Dataset_Noise,spk05,K08,Tiket,station_snr15,uji,kereta bandara paling pagi dari bni city ke soekarno hatta jam berapa mau pesan satu tiket,13.67,HP,L,station,15,89.82
+spk05_k08_station_snr5.wav,Dataset_Noise,spk05,K08,Tiket,station_snr5,uji,kereta bandara paling pagi dari bni city ke soekarno hatta jam berapa mau pesan satu tiket,13.67,HP,L,station,5,89.82
+spk05_k08_babble_snr15.wav,Dataset_Noise,spk05,K08,Tiket,babble_snr15,uji,kereta bandara paling pagi dari bni city ke soekarno hatta jam berapa mau pesan satu tiket,13.67,HP,L,babble,15,29.71
+spk05_k08_babble_snr5.wav,Dataset_Noise,spk05,K08,Tiket,babble_snr5,uji,kereta bandara paling pagi dari bni city ke soekarno hatta jam berapa mau pesan satu tiket,13.67,HP,L,babble,5,29.71
+spk05_k09_station_snr15.wav,Dataset_Noise,spk05,K09,Tiket,station_snr15,uji,pesan tiga tiket kereta bandara dari bni city ke soekarno hatta jam sembilan pagi,11.46,HP,L,station,15,654.59
+spk05_k09_station_snr5.wav,Dataset_Noise,spk05,K09,Tiket,station_snr5,uji,pesan tiga tiket kereta bandara dari bni city ke soekarno hatta jam sembilan pagi,11.46,HP,L,station,5,654.59
+spk05_k09_babble_snr15.wav,Dataset_Noise,spk05,K09,Tiket,babble_snr15,uji,pesan tiga tiket kereta bandara dari bni city ke soekarno hatta jam sembilan pagi,11.46,HP,L,babble,15,239.91
+spk05_k09_babble_snr5.wav,Dataset_Noise,spk05,K09,Tiket,babble_snr5,uji,pesan tiga tiket kereta bandara dari bni city ke soekarno hatta jam sembilan pagi,11.46,HP,L,babble,5,239.91
+spk05_k10_station_snr15.wav,Dataset_Noise,spk05,K10,Tiket,station_snr15,uji,tolong booking dua tiket kereta bandara dari bni city jam tiga sore,10.01,HP,L,station,15,592.15
+spk05_k10_station_snr5.wav,Dataset_Noise,spk05,K10,Tiket,station_snr5,uji,tolong booking dua tiket kereta bandara dari bni city jam tiga sore,10.01,HP,L,station,5,592.15
+spk05_k10_babble_snr15.wav,Dataset_Noise,spk05,K10,Tiket,babble_snr15,uji,tolong booking dua tiket kereta bandara dari bni city jam tiga sore,10.01,HP,L,babble,15,154.07
+spk05_k10_babble_snr5.wav,Dataset_Noise,spk05,K10,Tiket,babble_snr5,uji,tolong booking dua tiket kereta bandara dari bni city jam tiga sore,10.01,HP,L,babble,5,154.07
+spk05_k11_station_snr15.wav,Dataset_Noise,spk05,K11,Rute,station_snr15,uji,dari dukuh atas mau ke bogor naik krl transit di mana dan tarifnya berapa,9.9,HP,L,station,15,609.47
+spk05_k11_station_snr5.wav,Dataset_Noise,spk05,K11,Rute,station_snr5,uji,dari dukuh atas mau ke bogor naik krl transit di mana dan tarifnya berapa,9.9,HP,L,station,5,609.47
+spk05_k11_babble_snr15.wav,Dataset_Noise,spk05,K11,Rute,babble_snr15,uji,dari dukuh atas mau ke bogor naik krl transit di mana dan tarifnya berapa,9.9,HP,L,babble,15,53.81
+spk05_k11_babble_snr5.wav,Dataset_Noise,spk05,K11,Rute,babble_snr5,uji,dari dukuh atas mau ke bogor naik krl transit di mana dan tarifnya berapa,9.9,HP,L,babble,5,53.81
+spk05_k12_station_snr15.wav,Dataset_Noise,spk05,K12,Rute,station_snr15,uji,kalau mau ke bekasi dari dukuh atas naik lrt atau krl yang lebih cepat,10.3,HP,L,station,15,765.13
+spk05_k12_station_snr5.wav,Dataset_Noise,spk05,K12,Rute,station_snr5,uji,kalau mau ke bekasi dari dukuh atas naik lrt atau krl yang lebih cepat,10.3,HP,L,station,5,765.13
+spk05_k12_babble_snr15.wav,Dataset_Noise,spk05,K12,Rute,babble_snr15,uji,kalau mau ke bekasi dari dukuh atas naik lrt atau krl yang lebih cepat,10.3,HP,L,babble,15,166.98
+spk05_k12_babble_snr5.wav,Dataset_Noise,spk05,K12,Rute,babble_snr5,uji,kalau mau ke bekasi dari dukuh atas naik lrt atau krl yang lebih cepat,10.3,HP,L,babble,5,166.98
+spk05_k14_station_snr15.wav,Dataset_Noise,spk05,K14,Rute,station_snr15,uji,saya mau ke stasiun halim dari dukuh atas naik lrt jabodebek tarifnya berapa,10.88,HP,L,station,15,796.39
+spk05_k14_station_snr5.wav,Dataset_Noise,spk05,K14,Rute,station_snr5,uji,saya mau ke stasiun halim dari dukuh atas naik lrt jabodebek tarifnya berapa,10.88,HP,L,station,5,796.39
+spk05_k14_babble_snr15.wav,Dataset_Noise,spk05,K14,Rute,babble_snr15,uji,saya mau ke stasiun halim dari dukuh atas naik lrt jabodebek tarifnya berapa,10.88,HP,L,babble,15,50.67
+spk05_k14_babble_snr5.wav,Dataset_Noise,spk05,K14,Rute,babble_snr5,uji,saya mau ke stasiun halim dari dukuh atas naik lrt jabodebek tarifnya berapa,10.88,HP,L,babble,5,50.67
+spk05_k15_station_snr15.wav,Dataset_Noise,spk05,K15,Rute,station_snr15,uji,dari dukuh atas ke grand indonesia naik mrt turun di stasiun mana,8.43,HP,L,station,15,423.44
+spk05_k15_station_snr5.wav,Dataset_Noise,spk05,K15,Rute,station_snr5,uji,dari dukuh atas ke grand indonesia naik mrt turun di stasiun mana,8.43,HP,L,station,5,423.44
+spk05_k15_babble_snr15.wav,Dataset_Noise,spk05,K15,Rute,babble_snr15,uji,dari dukuh atas ke grand indonesia naik mrt turun di stasiun mana,8.43,HP,L,babble,15,233.37
+spk05_k15_babble_snr5.wav,Dataset_Noise,spk05,K15,Rute,babble_snr5,uji,dari dukuh atas ke grand indonesia naik mrt turun di stasiun mana,8.43,HP,L,babble,5,233.37
+spk05_k16_station_snr15.wav,Dataset_Noise,spk05,K16,Rute,station_snr15,uji,mau ke stasiun sudirman dari bni city jalan kaki atau naik krl,8.53,HP,L,station,15,421.94
+spk05_k16_station_snr5.wav,Dataset_Noise,spk05,K16,Rute,station_snr5,uji,mau ke stasiun sudirman dari bni city jalan kaki atau naik krl,8.53,HP,L,station,5,421.94
+spk05_k16_babble_snr15.wav,Dataset_Noise,spk05,K16,Rute,babble_snr15,uji,mau ke stasiun sudirman dari bni city jalan kaki atau naik krl,8.53,HP,L,babble,15,149.48
+spk05_k16_babble_snr5.wav,Dataset_Noise,spk05,K16,Rute,babble_snr5,uji,mau ke stasiun sudirman dari bni city jalan kaki atau naik krl,8.53,HP,L,babble,5,149.48
+spk05_k17_station_snr15.wav,Dataset_Noise,spk05,K17,Rute,station_snr15,uji,dari dukuh atas ke tangerang naik krl harus transit di stasiun mana,8.53,HP,L,station,15,141.5
+spk05_k17_station_snr5.wav,Dataset_Noise,spk05,K17,Rute,station_snr5,uji,dari dukuh atas ke tangerang naik krl harus transit di stasiun mana,8.53,HP,L,station,5,141.5
+spk05_k17_babble_snr15.wav,Dataset_Noise,spk05,K17,Rute,babble_snr15,uji,dari dukuh atas ke tangerang naik krl harus transit di stasiun mana,8.53,HP,L,babble,15,127.66
+spk05_k17_babble_snr5.wav,Dataset_Noise,spk05,K17,Rute,babble_snr5,uji,dari dukuh atas ke tangerang naik krl harus transit di stasiun mana,8.53,HP,L,babble,5,127.66
+spk05_k18_station_snr15.wav,Dataset_Noise,spk05,K18,Rute,station_snr15,uji,tarif lrt dari dukuh atas ke harjamukti berapa dan berapa lama perjalanannya,9.96,HP,L,station,15,202.93
+spk05_k18_station_snr5.wav,Dataset_Noise,spk05,K18,Rute,station_snr5,uji,tarif lrt dari dukuh atas ke harjamukti berapa dan berapa lama perjalanannya,9.96,HP,L,station,5,202.93
+spk05_k18_babble_snr15.wav,Dataset_Noise,spk05,K18,Rute,babble_snr15,uji,tarif lrt dari dukuh atas ke harjamukti berapa dan berapa lama perjalanannya,9.96,HP,L,babble,15,100.59
+spk05_k18_babble_snr5.wav,Dataset_Noise,spk05,K18,Rute,babble_snr5,uji,tarif lrt dari dukuh atas ke harjamukti berapa dan berapa lama perjalanannya,9.96,HP,L,babble,5,100.59
+spk05_k20_station_snr15.wav,Dataset_Noise,spk05,K20,Rute,station_snr15,uji,mau transfer dari mrt dukuh atas ke lrt jabodebek jalan kakinya berapa menit,11.35,HP,L,station,15,580.13
+spk05_k20_station_snr5.wav,Dataset_Noise,spk05,K20,Rute,station_snr5,uji,mau transfer dari mrt dukuh atas ke lrt jabodebek jalan kakinya berapa menit,11.35,HP,L,station,5,580.13
+spk05_k20_babble_snr15.wav,Dataset_Noise,spk05,K20,Rute,babble_snr15,uji,mau transfer dari mrt dukuh atas ke lrt jabodebek jalan kakinya berapa menit,11.35,HP,L,babble,15,209.4
+spk05_k20_babble_snr5.wav,Dataset_Noise,spk05,K20,Rute,babble_snr5,uji,mau transfer dari mrt dukuh atas ke lrt jabodebek jalan kakinya berapa menit,11.35,HP,L,babble,5,209.4
+spk05_k21_station_snr15.wav,Dataset_Noise,spk05,K21,Panjang,station_snr15,uji,saya mau pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore dan setelah itu tanya kereta bandara terakhir dari bandara ke bni city jam berapa,22.17,HP,L,station,15,508.65
+spk05_k21_station_snr5.wav,Dataset_Noise,spk05,K21,Panjang,station_snr5,uji,saya mau pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore dan setelah itu tanya kereta bandara terakhir dari bandara ke bni city jam berapa,22.17,HP,L,station,5,508.65
+spk05_k21_babble_snr15.wav,Dataset_Noise,spk05,K21,Panjang,babble_snr15,uji,saya mau pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore dan setelah itu tanya kereta bandara terakhir dari bandara ke bni city jam berapa,22.17,HP,L,babble,15,116.29
+spk05_k21_babble_snr5.wav,Dataset_Noise,spk05,K21,Panjang,babble_snr5,uji,saya mau pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore dan setelah itu tanya kereta bandara terakhir dari bandara ke bni city jam berapa,22.17,HP,L,babble,5,116.29
+spk05_k22_station_snr15.wav,Dataset_Noise,spk05,K22,Panjang,station_snr15,uji,tolong carikan rute dari dukuh atas ke blok m naik mrt dan sekalian tanya tarifnya lalu pesan satu tiket kereta bandara untuk jam delapan malam,16.0,HP,L,station,15,809.85
+spk05_k22_station_snr5.wav,Dataset_Noise,spk05,K22,Panjang,station_snr5,uji,tolong carikan rute dari dukuh atas ke blok m naik mrt dan sekalian tanya tarifnya lalu pesan satu tiket kereta bandara untuk jam delapan malam,16.0,HP,L,station,5,809.85
+spk05_k22_babble_snr15.wav,Dataset_Noise,spk05,K22,Panjang,babble_snr15,uji,tolong carikan rute dari dukuh atas ke blok m naik mrt dan sekalian tanya tarifnya lalu pesan satu tiket kereta bandara untuk jam delapan malam,16.0,HP,L,babble,15,28.71
+spk05_k22_babble_snr5.wav,Dataset_Noise,spk05,K22,Panjang,babble_snr5,uji,tolong carikan rute dari dukuh atas ke blok m naik mrt dan sekalian tanya tarifnya lalu pesan satu tiket kereta bandara untuk jam delapan malam,16.0,HP,L,babble,5,28.71
+spk05_k24_station_snr15.wav,Dataset_Noise,spk05,K24,Panjang,station_snr15,uji,kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke depok naik krl transitnya di mana tolong jelaskan sekalian,14.81,HP,L,station,15,289.51
+spk05_k24_station_snr5.wav,Dataset_Noise,spk05,K24,Panjang,station_snr5,uji,kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke depok naik krl transitnya di mana tolong jelaskan sekalian,14.81,HP,L,station,5,289.51
+spk05_k24_babble_snr15.wav,Dataset_Noise,spk05,K24,Panjang,babble_snr15,uji,kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke depok naik krl transitnya di mana tolong jelaskan sekalian,14.81,HP,L,babble,15,38.8
+spk05_k24_babble_snr5.wav,Dataset_Noise,spk05,K24,Panjang,babble_snr5,uji,kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke depok naik krl transitnya di mana tolong jelaskan sekalian,14.81,HP,L,babble,5,38.8
+spk05_k25_station_snr15.wav,Dataset_Noise,spk05,K25,Panjang,station_snr15,uji,saya baru turun dari mrt di dukuh atas mau beli tiket kereta bandara dua orang jam enam sore terus tanya juga kalau mau ke stasiun manggarai naik krl tarifnya berapa,18.79,HP,L,station,15,285.07
+spk05_k25_station_snr5.wav,Dataset_Noise,spk05,K25,Panjang,station_snr5,uji,saya baru turun dari mrt di dukuh atas mau beli tiket kereta bandara dua orang jam enam sore terus tanya juga kalau mau ke stasiun manggarai naik krl tarifnya berapa,18.79,HP,L,station,5,285.07
+spk05_k25_babble_snr15.wav,Dataset_Noise,spk05,K25,Panjang,babble_snr15,uji,saya baru turun dari mrt di dukuh atas mau beli tiket kereta bandara dua orang jam enam sore terus tanya juga kalau mau ke stasiun manggarai naik krl tarifnya berapa,18.79,HP,L,babble,15,312.4
+spk05_k25_babble_snr5.wav,Dataset_Noise,spk05,K25,Panjang,babble_snr5,uji,saya baru turun dari mrt di dukuh atas mau beli tiket kereta bandara dua orang jam enam sore terus tanya juga kalau mau ke stasiun manggarai naik krl tarifnya berapa,18.79,HP,L,babble,5,312.4
