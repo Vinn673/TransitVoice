@@ -8,11 +8,12 @@ from data_kereta import FOLDER
 from fuzzy_stasiun import correct_stations
 from intent_slot import analyze
 
+# belum pasti
+
 TUNING_SENTENCES = {"K02", "K06", "K13", "K19", "K23"}
 SLOT = ("asal", "tujuan", "jumlah", "jam")
 THRESHOLDS_TO_TRY = [None, 60, 65, 70, 75, 80, 85, 90, 95]
 FIXED_NOW = datetime(2026, 12, 4, 12, 0)
-
 
 def load_gold():
     data = json.loads((FOLDER / "04_gold_label.json").read_text(encoding="utf-8"))
