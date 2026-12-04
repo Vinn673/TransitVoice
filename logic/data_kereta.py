@@ -1,8 +1,3 @@
-"""Memuat knowledge base dan jaringan kereta, lalu menyiapkan kamus stasiun dan graf jalur.
-
-Dipakai bersama oleh fuzzy_stasiun.py, intent_slot.py, daftar_stasiun.py, dan tes/test_kalimat.py
-supaya data hanya dibaca sekali dan aturan nama stasiun ada di satu tempat.
-"""
 import json
 import re
 from collections import deque
@@ -10,99 +5,89 @@ from pathlib import Path
 
 FOLDER = Path(__file__).parent
 KB = json.loads((FOLDER / "01_knowledge_base.json").read_text(encoding="utf-8"))
-JARINGAN = json.loads((FOLDER / "02_jaringan_kereta.json").read_text(encoding="utf-8"))
+NETWORK = json.loads((FOLDER / "02_jaringan_kereta.json").read_text(encoding="utf-8"))
 
-# Singkatan yang ditulis huruf besar saat nama stasiun ditampilkan.
-SINGKATAN = {"bni", "hi", "mrt", "lrt", "krl", "tmii", "jis", "asean", "ui", "bca", "btn", "qris"}
-
-
-def ejaan_sederhana(teks):
-    """Huruf kecil, selain huruf dan angka jadi spasi, spasi dirapikan."""
-    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]", " ", teks.lower())).strip()
+ABBREVIATIONS = {"bni", "hi", "mrt", "lrt", "krl", "tmii", "jis", "asean", "ui", "bca", "btn", "qris"}
 
 
-# ---------- jalur dan graf ----------
-def daftar_jalur():
-    """(moda, daftar stasiun berurutan) per lin, termasuk cabang dan sambungan loop."""
-    for j in JARINGAN["jalur"]:
+def simple_spelling(text):
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]", " ", text.lower())).strip()
+
+
+def iter_lines():
+    for j in NETWORK["jalur"]:
         yield j["moda"], j["stasiun"]
         for c in j.get("cabang", []):
-            pangkal = next(s for s in j["stasiun"] if s["nama"] == c["dari"])
-            yield j["moda"], [pangkal, *c["stasiun"]]
+            junction = next(s for s in j["stasiun"] if s["nama"] == c["dari"])
+            yield j["moda"], [junction, *c["stasiun"]]
         for a, b in j.get("sambungan", []):
-            sa = next(s for s in j["stasiun"] if s["nama"] == a)
-            sb = next(s for s in j["stasiun"] if s["nama"] == b)
-            yield j["moda"], [sa, sb]
+            station_a = next(s for s in j["stasiun"] if s["nama"] == a)
+            station_b = next(s for s in j["stasiun"] if s["nama"] == b)
+            yield j["moda"], [station_a, station_b]
 
 
-# GRAF[moda][stasiun] = tetangga. Graf dipisah per moda karena nama yang sama
-# di moda berbeda (cawang KRL dan cawang LRT) adalah bangunan berbeda.
-GRAF, BERHENTI = {}, {}
-for _moda, _urutan in daftar_jalur():
-    _g = GRAF.setdefault(_moda, {})
-    for _s in _urutan:
-        BERHENTI[(_moda, _s["nama"])] = _s["berhenti"]
-    for _a, _b in zip(_urutan, _urutan[1:]):
+GRAPH, STOPS_AT = {}, {}
+for _mode, _order in iter_lines():
+    _g = GRAPH.setdefault(_mode, {})
+    for _s in _order:
+        STOPS_AT[(_mode, _s["nama"])] = _s["berhenti"]
+    for _a, _b in zip(_order, _order[1:]):
         _g.setdefault(_a["nama"], set()).add(_b["nama"])
         _g.setdefault(_b["nama"], set()).add(_a["nama"])
 
 
-def jumlah_stasiun(moda, naik, turun):
-    """Jumlah stasiun pemberhentian dari naik sampai turun (stasiun naik tidak dihitung)."""
-    g = GRAF.get(moda, {})
-    asal = {naik: None}
-    antre = deque([naik])
-    while antre:
-        x = antre.popleft()
-        if x == turun:
+def count_stations(mode, board, alight):
+    g = GRAPH.get(mode, {})
+    origin = {board: None}
+    queue = deque([board])
+    while queue:
+        x = queue.popleft()
+        if x == alight:
             break
         for y in g.get(x, ()):
-            if y not in asal:
-                asal[y] = x
-                antre.append(y)
-    if turun not in asal:
+            if y not in origin:
+                origin[y] = x
+                queue.append(y)
+    if alight not in origin:
         return None
-    n, x = 0, turun
-    while x != naik:
-        n += BERHENTI[(moda, x)]
-        x = asal[x]
+    n, x = 0, alight
+    while x != board:
+        n += STOPS_AT[(mode, x)]
+        x = origin[x]
     return n
 
 
-# ---------- kamus stasiun: alias -> nama baku ----------
-KAMUS = {}
-NAMA_TAMPIL = {}
+ALIAS_MAP = {}
+DISPLAY_NAMES = {}
 
 
-def _tambah(nama, alias=()):
-    for n in [nama, *alias]:
-        KAMUS.setdefault(n, nama)
-        KAMUS.setdefault(f"stasiun {n}", nama)
+def _add(name, alias=()):
+    for n in [name, *alias]:
+        ALIAS_MAP.setdefault(n, name)
+        ALIAS_MAP.setdefault(f"stasiun {n}", name)
 
 
-# Hub didaftarkan dulu supaya "dukuh atas" tetap berarti kawasan hub.
 HUB = set(KB["hub"]["alias"])
 for _n in KB["hub"]["alias"]:
-    _tambah(_n)
-for _moda, _urutan in daftar_jalur():
-    for _s in _urutan:
-        _peta = ejaan_sederhana(_s["nama_peta"])
+    _add(_n)
+for _mode, _order in iter_lines():
+    for _s in _order:
+        _map_name = simple_spelling(_s["nama_peta"])
         _alias = list(_s.get("alias", []))
-        if not re.search(r"\d", _peta):
-            _alias.append(_peta)
-        _tambah(_s["nama"], _alias)
-        if _s["nama"] not in NAMA_TAMPIL and _peta == _s["nama"]:
-            NAMA_TAMPIL[_s["nama"]] = _s["nama_peta"]
+        if not re.search(r"\d", _map_name):
+            _alias.append(_map_name)
+        _add(_s["nama"], _alias)
+        if _s["nama"] not in DISPLAY_NAMES and _map_name == _s["nama"]:
+            DISPLAY_NAMES[_s["nama"]] = _s["nama_peta"]
 
 
-def nama_tampil(nama):
-    """Nama untuk layar kiosk, misalnya 'bni city' -> 'BNI City', 'blok m' -> 'Blok M'."""
-    if not nama:
-        return nama
-    if nama in NAMA_TAMPIL:
-        return NAMA_TAMPIL[nama]
-    kata = nama.split()
-    return " ".join(k.upper() if k in SINGKATAN else k.capitalize() for k in kata)
+def display_name(name):
+    if not name:
+        return name
+    if name in DISPLAY_NAMES:
+        return DISPLAY_NAMES[name]
+    words = name.split()
+    return " ".join(k.upper() if k in ABBREVIATIONS else k.capitalize() for k in words)
 
 
-ALIAS_URUT = sorted(KAMUS, key=len, reverse=True)
+ALIASES_BY_LENGTH = sorted(ALIAS_MAP, key=len, reverse=True)
