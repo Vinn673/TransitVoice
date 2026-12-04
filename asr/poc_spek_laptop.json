@@ -1,0 +1,17 @@
+{
+  "os": "Windows 11 (10.0.26300)",
+  "machine": "AMD64",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+  "cpu_logical_cores": 12,
+  "python": "3.12.4",
+  "model": "small",
+  "device": "cpu",
+  "compute_type": "int8",
+  "cpu_threads_used": "default",
+  "beam_size": 1,
+  "cpu_physical_cores": 10,
+  "ram_gb": 15.6,
+  "charger_plugged": true,
+  "faster_whisper": "1.2.1",
+  "ctranslate2": "4.9.1"
+}
