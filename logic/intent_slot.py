@@ -2,8 +2,8 @@ import re
 import sys
 from datetime import datetime
 
-from data_kereta import ALIASES_BY_LENGTH, FOLDER, HUB, ALIAS_MAP, KB, display_name
-from fuzzy_stasiun import DEFAULT_THRESHOLD, correct_stations
+from .data_kereta import ALIASES_BY_LENGTH, FOLDER, HUB, ALIAS_MAP, KB, display_name
+from .fuzzy_stasiun import DEFAULT_THRESHOLD, correct_stations
 
 DIGIT_WORDS = ["nol", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh",
               "delapan", "sembilan", "sepuluh", "sebelas"]

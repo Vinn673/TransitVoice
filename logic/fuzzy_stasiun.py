@@ -1,6 +1,6 @@
 from rapidfuzz import fuzz, process
 
-from data_kereta import ALIAS_MAP
+from .data_kereta import ALIAS_MAP
 
 DEFAULT_THRESHOLD = 80
 MIN_LENGTH = 5

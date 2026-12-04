@@ -1,12 +1,9 @@
 import json
 import sys
 from datetime import datetime
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-from data_kereta import FOLDER, GRAPH, ALIAS_MAP, KB, count_stations
-from intent_slot import NORMALIZER_SOURCE, respond
+from ..data_kereta import FOLDER, GRAPH, ALIAS_MAP, KB, count_stations
+from ..intent_slot import NORMALIZER_SOURCE, respond
 
 SENTENCES = json.loads((FOLDER / "03_kalimat.json").read_text(encoding="utf-8"))["kalimat"]
 FIXED_NOW = datetime(2026, 12, 4, 12, 0)

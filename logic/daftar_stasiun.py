@@ -1,6 +1,6 @@
 import argparse
 
-from data_kereta import NETWORK, display_name
+from .data_kereta import NETWORK, display_name
 
 SERVICE_TERMS = ["Kereta Bandara", "KA Bandara", "KRL", "MRT", "LRT Jabodebek", "QRIS", "Dukuh Atas"]
 SPECIAL_SPELLING = {"soekarno hatta": "Soekarno-Hatta"}
@@ -70,6 +70,6 @@ if __name__ == "__main__":
     print(f"\n{len(p.split(', '))} nama, {len(p)} karakter, perkiraan {estimate_tokens(p)} token "
           f"(batas Whisper sekitar 223; cek angka pasti dengan tokenizer model).")
     if a.save:
-        from data_kereta import FOLDER
+        from .data_kereta import FOLDER
         (FOLDER / "05_daftar_stasiun.txt").write_text(p + "\n", encoding="utf-8")
         print("Tersimpan di 05_daftar_stasiun.txt")

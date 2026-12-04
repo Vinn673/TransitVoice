@@ -4,9 +4,9 @@ import json
 import re
 from datetime import datetime
 
-from data_kereta import FOLDER
-from fuzzy_stasiun import correct_stations
-from intent_slot import analyze
+from .data_kereta import FOLDER
+from .fuzzy_stasiun import correct_stations
+from .intent_slot import analyze
 
 # belum pasti
 
@@ -91,7 +91,7 @@ def main():
         if not a.transcripts:
             print("\nBelum ada transkrip ASR. Minta CSV transkrip rekaman K02, K06, K13, K19, K23 "
                   "(semua speaker) ke Orang 1 atau Orang 4, lalu jalankan:\n"
-                  "  python tuning_fuzzy.py --transcripts <file.csv>")
+                  "  python -m logic.tuning_fuzzy --transcripts <file.csv>")
             return
 
     pairs, rejected = read_transcripts(a.transcripts)
