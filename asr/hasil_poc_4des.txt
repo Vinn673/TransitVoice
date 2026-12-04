@@ -1,0 +1,143 @@
+HASIL PoC ASR + TTS -- TransitVoice / RailTalk (O1: ASR Engineer)
+Tanggal run: Jumat, 4 Des 2026
+Skrip: asr/poc_whisper_rtf.py, asr/uji_piper_tts.py
+
+======================================================================
+1. LINGKUNGAN
+======================================================================
+OS               : Windows 11 (10.0.26300), AMD64
+CPU              : 12th Gen Intel(R) Core(TM) i5-1235U
+Core             : 10 fisik / 12 logis
+RAM              : 15.6 GB
+Charger          : terpasang
+Python           : 3.12.4
+faster-whisper   : 1.2.1
+ctranslate2      : 4.9.1
+piper-tts        : 1.8.0
+av (PyAV)        : harus < 19 (av 19.0.2 tidak cocok dengan faster-whisper 1.2.1:
+                   TypeError open() got an unexpected keyword argument 'metadata_errors')
+Model ASR        : faster-whisper small, device cpu, compute_type int8
+Model TTS        : Piper id_ID-news_tts-medium
+Data uji         : 6 rekaman spk01 (format .mp4): k01/k11/k21/k25 normal,
+                   k01/k21 cepat. Hanya 1 pembicara, 1 kali jalan per konfigurasi.
+Waktu load model : 109.55 s pada run pertama (termasuk download), 2.6-5.0 s setelahnya.
+
+======================================================================
+2. RTF FASTER-WHISPER PER RUN (RTF = waktu proses / durasi audio)
+======================================================================
+Catatan: generator transcribe() dihabiskan di dalam timer. Ada warm-up sebelum
+pengukuran. Run B sampai E dijalankan beruntun tanpa jeda pendinginan.
+
+Run A: beam 5, thread default (disertai simulasi streaming)
+  file               durasi   proses    RTF
+  spk01_k01_normal    6.3 s    2.84 s   0.449
+  spk01_k11_normal    6.4 s    5.74 s   0.894
+  spk01_k21_normal   11.6 s    5.53 s   0.475
+  spk01_k25_normal   12.1 s    7.73 s   0.641
+  spk01_k01_cepat     5.1 s    6.22 s   1.231
+  spk01_k21_cepat     9.2 s    7.04 s   0.770
+  Ringkasan: rata-rata 0.743 | min 0.449 | max 1.231
+
+Run B: beam 1, thread default
+  spk01_k01_normal    6.3 s    4.82 s   0.761
+  spk01_k11_normal    6.4 s    3.30 s   0.514
+  spk01_k21_normal   11.6 s    6.24 s   0.537
+  spk01_k25_normal   12.1 s    5.82 s   0.483
+  spk01_k01_cepat     5.1 s    5.11 s   1.011
+  spk01_k21_cepat     9.2 s    4.47 s   0.489
+  Ringkasan: rata-rata 0.632 | min 0.483 | max 1.011
+
+Run C: beam 1, 8 thread
+  spk01_k01_normal    6.3 s    6.24 s   0.986
+  spk01_k11_normal    6.4 s    5.49 s   0.856
+  spk01_k21_normal   11.6 s    5.90 s   0.507
+  spk01_k25_normal   12.1 s    5.88 s   0.488
+  spk01_k01_cepat     5.1 s    4.87 s   0.963
+  spk01_k21_cepat     9.2 s    5.81 s   0.635
+  Ringkasan: rata-rata 0.739 | min 0.488 | max 0.986
+
+Run D: beam 5, 8 thread
+  spk01_k01_normal    6.3 s    6.53 s   1.031
+  spk01_k11_normal    6.4 s    5.86 s   0.913
+  spk01_k21_normal   11.6 s    7.43 s   0.639
+  spk01_k25_normal   12.1 s   10.71 s   0.889
+  spk01_k01_cepat     5.1 s    5.77 s   1.141
+  spk01_k21_cepat     9.2 s    6.33 s   0.692
+  Ringkasan: rata-rata 0.884 | min 0.639 | max 1.141
+
+Run E: beam 1, thread default, dengan initial_prompt (pratinjau, lihat bagian 4)
+  spk01_k01_normal    6.3 s    4.71 s   0.743
+  spk01_k11_normal    6.4 s    4.38 s   0.682
+  spk01_k21_normal   11.6 s    5.24 s   0.451
+  spk01_k25_normal   12.1 s    6.03 s   0.501
+  spk01_k01_cepat     5.1 s    4.53 s   0.896
+  spk01_k21_cepat     9.2 s    4.53 s   0.495
+  Ringkasan: rata-rata 0.628 | min 0.451 | max 0.896
+
+======================================================================
+3. SIMULASI STREAMING (Run A: sliding window tiap 1.0 s, beam 5)
+======================================================================
+  file               rata2 waktu/step   first partial   finalisasi   kuat real-time
+  spk01_k01_normal        4.04 s           6.4 s          4.80 s         tidak
+  spk01_k11_normal        4.48 s           5.66 s         5.27 s         tidak
+  spk01_k21_normal        6.91 s           4.18 s         6.55 s         tidak
+  spk01_k25_normal        5.73 s           6.14 s         7.46 s         tidak
+  spk01_k01_cepat         6.07 s           6.76 s         7.26 s         tidak
+  spk01_k21_cepat         6.69 s           7.07 s         7.92 s         tidak
+  Hasil: 0 dari 6 file kuat menyusul real-time dengan interval 1.0 s.
+  first partial dihitung dari awal audio (termasuk jeda hening di awal rekaman).
+  Simulasi ini kasar: buffer ditranskrip ulang penuh di tiap step.
+
+======================================================================
+4. PRATINJAU initial_prompt (Run E vs Run B, sama-sama beam 1)
+======================================================================
+Prompt yang dipakai: daftar nama tempat/stasiun dan istilah (BNI City, Soekarno-Hatta,
+Dukuh Atas, Manggarai, Halim, Harjamukti, Lebak Bulus, Blok M, Sudirman, Grand
+Indonesia, Serpong, Bekasi, Bogor, Depok, Tangerang, Kereta Bandara, KRL, MRT,
+LRT Jabodebek, QRIS).
+PERHATIAN: daftar ini disusun dari nama-nama di kalimat uji, sehingga BOCOR terhadap
+data evaluasi. Hasil di bawah hanya pratinjau (batas atas yang optimistis), BUKAN hasil
+E3a. E3a resmi harus memakai daftar nama stasiun resmi dari knowledge base O3.
+
+  "BNI City" terbaca benar : tanpa prompt 0 dari 4 file  ->  dengan prompt 4 dari 4
+                             (tanpa prompt: "BNICT", "bayan istri", dst.)
+  "Dukuh Atas"             : tanpa prompt salah di k11 ("duku atas")  ->  benar 2 dari 2
+  "Manggarai"              : tanpa prompt "Maggarei"                  ->  benar
+  "Soekarno-Hatta"         : tanpa prompt 0 dari 4  ->  dengan prompt 1 dari 4
+                             (sisanya "Kesukarno-Hatta", "Kesukarno-Hatta" menempel "ke")
+  Kerusakan baru dengan prompt:
+    - k21_cepat: "Jemsetengah, 5 Soaree ... Jamberapak" (sebelumnya terbaca benar)
+    - k21_normal: "setengah lima" menjadi "Jam 1.5 sore"
+    - kata ditulis berhuruf kapital di tiap kata ("Transit Dimana")
+  Kecepatan: Run E (rata2 RTF 0.628) tidak lebih lambat dari Run B (0.632).
+
+======================================================================
+5. PIPER TTS (id_ID-news_tts-medium)
+======================================================================
+Load voice: 1.91 s
+  [1] audio 6.3 s | sintesis 0.38 s | RTF 0.061
+  [2] audio 6.2 s | sintesis 0.31 s | RTF 0.050
+  [3] audio 4.5 s | sintesis 0.23 s | RTF 0.052
+  [4] audio 4.0 s | sintesis 0.20 s | RTF 0.050
+  [5] audio 5.5 s | sintesis 0.30 s | RTF 0.055
+Teks uji yang perlu diperbaiki: "LRT Jabodetabek" -> "LRT Jabodebek"; "silahkan" -> "silakan".
+
+======================================================================
+6. KESIMPULAN SEMENTARA
+======================================================================
+- RTF faster-whisper small int8 pada i5-1235U berkisar 0.45 sampai 1.23. Ucapan pendek
+  dan cepat (k01_cepat) selalu mendekati atau melewati 1.0 di semua run. Ucapan 9-12 detik
+  stabil di 0.45-0.9.
+- Angka antar run tidak stabil (file sama: 2.84 s sampai 6.53 s). Dugaan: CPU throttling
+  karena run beruntun [belum diverifikasi]. Perbedaan antar konfigurasi (beam, thread)
+  lebih kecil dari variasi antar run, jadi tidak ada konfigurasi yang terbukti lebih baik.
+- Pilihan sementara untuk aplikasi: model small int8, beam 1, thread default. Bukti
+  statistiknya lemah (6 file, 1 pembicara, 1 kali jalan).
+- Partial streaming tiap 1 detik tidak layak pada CPU ini. Rencana: finalisasi berbasis VAD
+  dan partial yang lebih jarang; bahas dengan tim karena memengaruhi UI dan definisi
+  "real-time" di laporan.
+- Nama stasiun sering salah dengar tanpa prompt; initial_prompt (E3a) dan RapidFuzz (O3)
+  perlu dievaluasi dengan daftar resmi.
+- Teks hasil Whisper memuat digit ("2 orang", "1.5 sore") dan variasi ejaan ("dimana"
+  vs "di mana"); Text Normalizer O4 harus menanganinya.
+- Piper berjalan jauh lebih cepat dari ASR (RTF sekitar 0.05).
