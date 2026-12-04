@@ -11,12 +11,12 @@ Karena itu urutan ditulis terbalik: kelompok 4 di depan, kelompok 1 paling belak
 supaya yang terpotong lebih dulu adalah nama yang paling jauh dari hub.
 
 Pemakaian:
-    python prompt_stasiun.py                  # cetak prompt dan perkiraan jumlah token
-    python prompt_stasiun.py --simpan         # tulis juga ke 05_prompt_stasiun.txt
-    python prompt_stasiun.py --maks-token 150
+    python daftar_stasiun.py                  # cetak prompt dan perkiraan jumlah token
+    python daftar_stasiun.py --simpan         # tulis juga ke 05_daftar_stasiun.txt
+    python daftar_stasiun.py --maks-token 150
 
 Di kode Orang 1:
-    from prompt_stasiun import buat_prompt
+    from daftar_stasiun import buat_prompt
     model.transcribe(audio, language="id", initial_prompt=buat_prompt())
 """
 import argparse
@@ -95,5 +95,5 @@ if __name__ == "__main__":
           f"(batas Whisper sekitar 223; cek angka pasti dengan tokenizer model).")
     if a.simpan:
         from data_kereta import FOLDER
-        (FOLDER / "05_prompt_stasiun.txt").write_text(p + "\n", encoding="utf-8")
-        print("Tersimpan di 05_prompt_stasiun.txt")
+        (FOLDER / "05_daftar_stasiun.txt").write_text(p + "\n", encoding="utf-8")
+        print("Tersimpan di 05_daftar_stasiun.txt")

@@ -10,11 +10,11 @@ Modul ini mengubah transkrip ASR menjadi intent, slot, dan jawaban untuk kiosk. 
 | `02_jaringan_kereta.json` | 15 jalur dan 184 titik stasiun dari Peta Jaringan KA Perkotaan Jakarta (JakLingko 2023) |
 | `03_kalimat.json` | 25 kalimat dataset, split tuning/uji, dan daftar kalimat cepat |
 | `04_gold_label.json` | Label intent dan slot untuk 25 kalimat (**draf**, perlu disepakati dengan Orang 4) |
-| `05_prompt_stasiun.txt` | Daftar nama stasiun resmi untuk `initial_prompt` Whisper (E3a) |
+| `05_daftar_stasiun.txt` | Daftar nama stasiun resmi untuk `initial_prompt` Whisper (E3a) |
 | `data_kereta.py` | Memuat data, kamus nama stasiun, dan graf jalur |
 | `fuzzy_stasiun.py` | Koreksi nama stasiun yang salah dengar dengan RapidFuzz |
 | `intent_slot.py` | Fungsi utama `jawab(teks)` |
-| `prompt_stasiun.py` | Membuat `05_prompt_stasiun.txt` dari data peta |
+| `daftar_stasiun.py` | Membuat `05_daftar_stasiun.txt` dari data peta |
 | `tuning_fuzzy.py` | Tuning ambang fuzzy dengan 5 kalimat tuning, dan fungsi intent/slot accuracy |
 | `tes/test_kalimat.py` | Cek kelengkapan data untuk 25 kalimat dan cek rute terhadap peta |
 
@@ -50,7 +50,7 @@ hasil = jawab(transkrip_final)            # dict, siap di-json-kan
 Untuk E3a, pakai prompt dari daftar resmi, bukan dari kalimat uji:
 
 ```python
-from prompt_stasiun import buat_prompt
+from daftar_stasiun import buat_prompt
 model.transcribe(audio, language="id", initial_prompt=buat_prompt())
 ```
 
@@ -95,7 +95,7 @@ python tes/test_kalimat.py                 # cek 25 kalimat
 python tes/test_kalimat.py --cek           # cek jumlah stasiun rute terhadap peta
 python fuzzy_stasiun.py "dari bnict ke sukarno hata"
 python intent_slot.py "Pesan 2 tiket kereta bandara jam 16.30"
-python prompt_stasiun.py --simpan
+python daftar_stasiun.py --simpan
 python tuning_fuzzy.py --transkrip transkrip_tuning.csv
 ```
 

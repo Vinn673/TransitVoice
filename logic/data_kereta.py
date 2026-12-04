@@ -1,6 +1,6 @@
 """Memuat knowledge base dan jaringan kereta, lalu menyiapkan kamus stasiun dan graf jalur.
 
-Dipakai bersama oleh fuzzy_stasiun.py, intent_slot.py, prompt_stasiun.py, dan tes/test_kalimat.py
+Dipakai bersama oleh fuzzy_stasiun.py, intent_slot.py, daftar_stasiun.py, dan tes/test_kalimat.py
 supaya data hanya dibaca sekali dan aturan nama stasiun ada di satu tempat.
 """
 import json
