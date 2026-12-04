@@ -1,0 +1,371 @@
+import re
+import sys
+from datetime import datetime
+
+from data_kereta import ALIASES_BY_LENGTH, FOLDER, HUB, ALIAS_MAP, KB, display_name
+from fuzzy_stasiun import DEFAULT_THRESHOLD, correct_stations
+
+DIGIT_WORDS = ["nol", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh",
+              "delapan", "sembilan", "sepuluh", "sebelas"]
+
+
+def number_to_words(n):
+    n = int(n)
+    if n < 12:
+        return DIGIT_WORDS[n]
+    if n < 20:
+        return f"{DIGIT_WORDS[n - 10]} belas"
+    if n < 100:
+        p, s = divmod(n, 10)
+        return f"{DIGIT_WORDS[p]} puluh" + (f" {number_to_words(s)}" if s else "")
+    if n < 200:
+        return "seratus" + (f" {number_to_words(n - 100)}" if n > 100 else "")
+    if n < 1000:
+        p, s = divmod(n, 100)
+        return f"{DIGIT_WORDS[p]} ratus" + (f" {number_to_words(s)}" if s else "")
+    if n < 2000:
+        return "seribu" + (f" {number_to_words(n - 1000)}" if n > 1000 else "")
+    p, s = divmod(n, 1000)
+    return f"{number_to_words(p)} ribu" + (f" {number_to_words(s)}" if s else "")
+
+
+def _fallback_normalize(text):
+    t = re.sub(r"[^a-z0-9\s]", " ", text.lower())
+    t = re.sub(r"\b\d+\b", lambda m: number_to_words(int(m.group())), t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def _load_normalizer():
+    for folder in (FOLDER.parent, FOLDER.parent.parent / "TV-dataset-evaluasi"):
+        if (folder / "normalizer.py").exists():
+            sys.path.insert(0, str(folder))
+            from normalizer import normalize_text
+            return normalize_text, str(folder / "normalizer.py")
+    return _fallback_normalize, "cadangan internal (normalizer.py Orang 4 tidak ditemukan)"
+
+
+normalize_text, NORMALIZER_SOURCE = _load_normalizer()
+
+NUMBER_WORDS = {"satu": 1, "dua": 2, "tiga": 3, "empat": 4, "lima": 5, "enam": 6, "tujuh": 7,
+         "delapan": 8, "sembilan": 9, "sepuluh": 10, "sebelas": 11, "dua belas": 12}
+MODES = {"mrt", "lrt", "krl", "jabodebek"}
+BOOKING_WORDS = {"pesan", "pesankan", "beli", "booking"}
+ROUTE_WORDS = {"rute", "transit", "transitnya", "tarif", "tarifnya", "naik", "turun", "lama", "transfer"}
+CLAUSE_SEPARATORS = ["dan setelah itu", "lalu", "terus", "dan kalau"]
+MODE_LABELS = {"mrt": "MRT", "lrt": "LRT", "krl": "KRL", "ka_bandara": "KA Bandara", "jalan kaki": "jalan kaki"}
+SCHEDULE = KB["jadwal_ka_bandara"]
+
+
+def normalize(text, threshold=DEFAULT_THRESHOLD):
+    t = normalize_text(text)
+    t, corrections = correct_stations(t, threshold)
+    return t.replace("kereta bandara", "kereta_bandara"), corrections
+
+
+def split_clauses(t):
+    pattern = "|".join(re.escape(p) for p in CLAUSE_SEPARATORS)
+    return [b.strip() for b in re.split(rf"\b(?:{pattern})\b", t) if b.strip()]
+
+
+def find_stations(t):
+    result, padded = [], f" {t} "
+    for alias in ALIASES_BY_LENGTH:
+        while f" {alias} " in padded:
+            i = padded.index(f" {alias} ")
+            before = [w for w in padded[:i].split() if w not in MODES and w != "#"]
+            words = before[-1] if before else ""
+            role = {"dari": "asal", "ke": "tujuan", "di": "lokasi"}.get(words, "lain")
+            result.append((i, ALIAS_MAP[alias], role))
+            padded = padded[:i] + " #" * len(alias.split()) + " " + padded[i + len(alias) + 2:]
+    return [(n, p) for _, n, p in sorted(result)]
+
+
+def find_time(t):
+    if "paling pagi" in t or "pertama" in t.split():
+        return "paling_pagi"
+    if "terakhir" in t.split() or "paling malam" in t:
+        return "terakhir"
+    m = re.search(r"jam (setengah )?(dua belas|\w+)(?: (pagi|siang|sore|malam))?", t)
+    if not m or m.group(2) not in NUMBER_WORDS:
+        return None
+    time, minute = NUMBER_WORDS[m.group(2)], 0
+    if m.group(1):
+        time, minute = time - 1, 30
+    period = m.group(3)
+    if period == "pagi" and time == 12:
+        time = 0
+    elif period == "siang" and time < 11:
+        time += 12
+    elif period in ("sore", "malam") and time < 12 and not (period == "malam" and time < 6):
+        time += 12
+    elif period is None and time < 5:
+        time += 12
+    return f"{time:02d}:{minute:02d}"
+
+
+def find_count(t):
+    for words, n in sorted(NUMBER_WORDS.items(), key=lambda x: -len(x[0])):
+        if re.search(rf"\b{words} (tiket|orang)\b", t):
+            return n
+    return 1 if re.search(r"\btiket\b", t) else None
+
+
+def detect_intent(t, stations):
+    words = set(t.split())
+    if words & BOOKING_WORDS and "tiket" in words:
+        return "pesan_tiket"
+    if "kereta_bandara" in words and ("berapa" in words or "ada" in words):
+        return "tanya_jadwal"
+    if words & ROUTE_WORDS or words & MODES or stations:
+        return "tanya_rute"
+    return None
+
+
+def match_faq(t, intent):
+    skip = {"tanya_rute": {"F04"}, "tanya_jadwal": {"F05"}, "pesan_tiket": {"F05"}}.get(intent, set())
+    return [f["id"] for f in KB["faq"]
+            if f["id"] not in skip and any(re.search(rf"\b{k}\b", t) for k in f["kata_kunci"])]
+
+
+def next_airport_train(time, after=False, now=None):
+    trips = SCHEDULE["perjalanan"]
+    if time == "paling_pagi":
+        return trips[0]
+    if time == "terakhir":
+        return trips[-1]
+    if time is None:
+        time, after = (now or datetime.now()).strftime("%H:%M"), True
+    for k in trips:
+        if k["berangkat"] > time or (k["berangkat"] == time and not after):
+            return k
+    return None
+
+
+def in_hub(name):
+    return name in HUB or name in {"dukuh atas", "bni city", "sudirman", "dukuh atas bni"}
+
+
+def find_routes(origin, destination, mode, t):
+    if "transfer" in t.split() and {"mrt", "lrt"} <= set(t.split()):
+        return [r for r in KB["rute"] if r["id"] == "R17"]
+    if not destination:
+        return []
+    matches = [r for r in KB["rute"]
+             if (r["tujuan"] == destination or destination in r.get("alias_tujuan", []))
+             and (r["asal"] == origin or (in_hub(origin) and in_hub(r["asal"])))]
+    if mode:
+        selected = [r for r in matches if set(r["moda"]) & mode]
+        matches = selected or matches
+    return matches
+
+
+def rupiah(n):
+    return "Gratis" if n == 0 else "Rp" + f"{n:,}".replace(",", ".")
+
+
+def rupiah_words(n):
+    return "gratis" if n == 0 else f"{number_to_words(n)} rupiah"
+
+
+def time_label(hhmm):
+    return hhmm.replace(":", ".")
+
+
+def time_words(hhmm):
+    time, minute = map(int, hhmm.split(":"))
+    period = "pagi" if time < 11 else "siang" if time < 15 else "sore" if time < 19 else "malam"
+    hour12 = time % 12 or 12
+    if minute == 0:
+        return f"pukul {number_to_words(hour12)} {period}"
+    if minute == 30:
+        return f"pukul setengah {number_to_words(hour12 % 12 + 1)} {period}"
+    return f"pukul {number_to_words(hour12)} lewat {number_to_words(minute)} {period}"
+
+
+def direction_label(direction):
+    return " atau ".join(display_name(a) for a in direction.split(" atau "))
+
+
+def total_duration(r):
+    walk = r["jalan_kaki_menit"] if r["moda"] != ["jalan kaki"] else 0
+    return r["durasi_menit"] + walk
+
+
+def route_item(r):
+    steps = r["langkah"]
+    if r["moda"] == ["jalan kaki"]:
+        stops = [[display_name(r["asal"]), f"Jalan kaki sekitar {r['jalan_kaki_menit']} menit"],
+                 [display_name(r["tujuan"]), "Sampai di tujuan"]]
+        detail = "Jalan kaki"
+    else:
+        stops = []
+        for i, l in enumerate(steps):
+            mode = MODE_LABELS[l["moda"]]
+            instruction = (f"Naik {mode} arah {direction_label(l['arah'])}" if i == 0
+                         else f"Pindah ke {mode} arah {direction_label(l['arah'])}")
+            if i == 0 and r["jalan_kaki_menit"]:
+                instruction = f"Jalan kaki {r['jalan_kaki_menit']} menit ke sini, lalu {instruction[0].lower()}{instruction[1:]}"
+            stops.append([display_name(l["naik"]), instruction])
+        stops.append([display_name(steps[-1]["turun"]), "Turun di tujuan"])
+        detail = f"{len(r['transit'])} transit" if r["transit"] else "Langsung"
+    return {
+        "type": "route",
+        "kind": "Rute " + " + ".join(MODE_LABELS[m] for m in r["moda"]) if r["moda"] != ["jalan kaki"] else "Jalan kaki",
+        "from": display_name(r["asal"]),
+        "to": display_name(r["tujuan"]),
+        "detail": detail,
+        "stops": stops,
+        "fare": rupiah(r["tarif"]),
+        "id": r["id"],
+        "durasi": f"±{total_duration(r)} menit",
+    }
+
+
+def route_sentence(r, spoken_destination=None):
+    if r["moda"] == ["jalan kaki"]:
+        return r["catatan"]
+    parts = []
+    for i, l in enumerate(r["langkah"]):
+        mode = MODE_LABELS[l["moda"]]
+        if i == 0:
+            parts.append(f"naik {mode} dari {display_name(l['naik'])} arah {direction_label(l['arah'])}")
+        else:
+            parts.append(f"transit di {display_name(l['naik'])} lalu pindah ke {mode} arah {direction_label(l['arah'])}")
+    parts.append(f"turun di {display_name(r['langkah'][-1]['turun'])}")
+    start = (f"jalan kaki sekitar {number_to_words(r['jalan_kaki_menit'])} menit ke Stasiun "
+            f"{display_name(r['langkah'][0]['naik'])}, lalu ") if r["jalan_kaki_menit"] else ""
+    text = (f"Untuk ke {display_name(r['tujuan'])}, {start}{', '.join(parts)}. "
+            f"Perkiraan waktu {number_to_words(total_duration(r))} menit, tarif simulasi {rupiah_words(r['tarif'])}.")
+    if spoken_destination and spoken_destination != r["tujuan"]:
+        text += " " + r["catatan"]
+    return text
+
+
+def ticket_item(k, origin, count):
+    return {
+        "type": "ticket",
+        "kind": "Tiket KA Bandara",
+        "from": display_name(origin),
+        "to": display_name(SCHEDULE["tujuan"]),
+        "detail": f"{count} penumpang",
+        "departure": time_label(k["berangkat"]),
+        "total": rupiah(count * SCHEDULE["tarif_per_orang"]),
+        "kode": k["kode"],
+        "tiba": time_label(k["tiba"]),
+    }
+
+
+def schedule_item(k):
+    return {
+        "type": "route",
+        "kind": "Jadwal KA Bandara",
+        "from": display_name(SCHEDULE["asal"]),
+        "to": display_name(SCHEDULE["tujuan"]),
+        "detail": "Langsung",
+        "stops": [[display_name(SCHEDULE["asal"]), f"Berangkat {time_label(k['berangkat'])} ({k['kode']})"],
+                  [display_name(SCHEDULE["tujuan"]), f"Tiba {time_label(k['tiba'])}"]],
+        "fare": rupiah(SCHEDULE["tarif_per_orang"]),
+        "kode": k["kode"],
+    }
+
+
+def process_clause(t, context, now=None):
+    found = find_stations(t)
+    intent = detect_intent(t, found)
+    origin = next((n for n, p in found if p in ("asal", "lokasi")), None)
+    destination = next((n for n, p in found if p == "tujuan"), None)
+    words = t.split()
+    slot = {"asal": origin, "tujuan": destination, "jumlah": None, "jam": None}
+    sentences, item = [], []
+
+    if intent in ("pesan_tiket", "tanya_jadwal"):
+        time = find_time(t)
+        slot["jam"] = time
+        if intent == "pesan_tiket":
+            slot["jumlah"] = find_count(t)
+        if origin == SCHEDULE["tujuan"]:
+            sentences.append("Maaf, jadwal kereta bandara dari Soekarno Hatta belum ada di data simulasi kiosk.")
+        else:
+            k = next_airport_train(time, after="setelah" in words, now=now)
+            if k and time and ":" in time and k["berangkat"] != time and "setelah" not in words:
+                sentences.append(f"Tidak ada keberangkatan tepat {time_words(time)}, "
+                               f"jadi saya pilih kereta berikutnya {time_words(k['berangkat'])}.")
+            if not k:
+                last = SCHEDULE["perjalanan"][-1]
+                sentences.append(f"Tidak ada kereta bandara setelah {time_words(time)}. "
+                               f"Kereta terakhir berangkat {time_words(last['berangkat'])}.")
+            elif intent == "tanya_jadwal":
+                sentences.append(f"Kereta bandara dari {display_name(SCHEDULE['asal'])} berangkat {time_words(k['berangkat'])} "
+                               f"dan tiba di Soekarno Hatta {time_words(k['tiba'])}. "
+                               f"Tarif simulasi {rupiah_words(SCHEDULE['tarif_per_orang'])} per orang.")
+                item.append(schedule_item(k))
+            else:
+                n = slot["jumlah"] or 1
+                if n > SCHEDULE["maks_tiket_per_transaksi"]:
+                    sentences.append(f"Maaf, satu transaksi paling banyak {number_to_words(SCHEDULE['maks_tiket_per_transaksi'])} tiket.")
+                elif n > k["kursi_tersedia"]:
+                    sentences.append(f"Maaf, kursi kereta {time_words(k['berangkat'])} tinggal {number_to_words(k['kursi_tersedia'])}.")
+                else:
+                    sentences.append(f"Ringkasan simulasi {number_to_words(n)} tiket KA Bandara dari {display_name(SCHEDULE['asal'])} "
+                                   f"ke Soekarno Hatta, berangkat {time_words(k['berangkat'])}. "
+                                   f"Total {rupiah_words(n * SCHEDULE['tarif_per_orang'])}. Kode QR simulasi ada di layar.")
+                    item.append(ticket_item(k, SCHEDULE["asal"], n))
+        if "qris" in words:
+            slot["bayar"] = "qris"
+
+    elif intent == "tanya_rute":
+        slot["asal"] = origin or context.get("asal")
+        mode = set(words) & {"mrt", "lrt", "krl"}
+        routes = find_routes(slot["asal"] or KB["hub"]["nama"], destination, mode, t)
+        if routes:
+            for r in routes:
+                sentences.append(route_sentence(r, destination))
+                item.append(route_item(r))
+            if len(routes) > 1 and "cepat" in words:
+                fastest = min(routes, key=total_duration)
+                sentences.append(f"Yang lebih cepat adalah {route_item(fastest)['kind']}, "
+                               f"sekitar {number_to_words(total_duration(fastest))} menit.")
+        elif destination:
+            sentences.append(f"Maaf, rute ke {display_name(destination)} belum ada di data simulasi kiosk.")
+        else:
+            sentences.append("Maaf, stasiun tujuannya belum tertangkap. Coba sebutkan nama stasiun tujuan.")
+
+    context["asal"] = slot["asal"] or context.get("asal")
+    frame = {"klausa": t, "intent": intent, "slot": slot, "faq": match_faq(t, intent)}
+    return frame, sentences, item
+
+
+def analyze(text, threshold=DEFAULT_THRESHOLD, now=None):
+    return respond(text, threshold, now)["nlu"]
+
+
+def respond(text, threshold=DEFAULT_THRESHOLD, now=None):
+    t, corrections = normalize(text, threshold)
+    context, frames, sentences, results = {}, [], [], []
+    for clause in split_clauses(t):
+        frame, k, item = process_clause(clause, context, now)
+        frames.append(frame)
+        sentences += k
+        results += item
+    answered = {"F07"} if any(r.get("id") == "R17" for r in results) else set()
+    used_faqs = []
+    for f in frames:
+        for fid in f["faq"]:
+            if fid not in used_faqs and fid not in answered:
+                used_faqs.append(fid)
+    sentences += [f["jawaban"] for f in KB["faq"] if f["id"] in used_faqs]
+    if not sentences:
+        sentences = ["Maaf, saya belum mengerti permintaannya. Coba sebutkan stasiun tujuan "
+                   "atau jam keberangkatan kereta bandara."]
+    return {
+        "answer": " ".join(sentences),
+        "results": results,
+        "nlu": {"teks_normal": t.replace("kereta_bandara", "kereta bandara"),
+                "koreksi": corrections, "frames": frames},
+    }
+
+
+if __name__ == "__main__":
+    import json
+    text = " ".join(sys.argv[1:]) or "Dari Dukuh Atas mau ke Bogor naik KRL, transit di mana dan tarifnya berapa?"
+    print(json.dumps(respond(text), ensure_ascii=False, indent=2))
