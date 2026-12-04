@@ -17,7 +17,7 @@
       "nama": "KRL Lin Bogor (Jakarta Kota - Nambo/Bogor)",
       "warna_peta": "merah",
       "stasiun": [
-        {"kode": "B01", "nama": "jakarta kota", "nama_peta": "Jakarta Kota", "berhenti": true, "alias": ["kota"]},
+        {"kode": "B01", "nama": "jakarta kota", "nama_peta": "Jakarta Kota", "berhenti": true},
         {"kode": "B02", "nama": "jayakarta", "nama_peta": "Jayakarta", "berhenti": true},
         {"kode": "B03", "nama": "mangga besar", "nama_peta": "Mangga Besar", "berhenti": true},
         {"kode": "B04", "nama": "sawah besar", "nama_peta": "Sawah Besar", "berhenti": true},
@@ -155,7 +155,7 @@
       "nama": "KRL Lin Tanjung Priok (Jakarta Kota - Tanjung Priok)",
       "warna_peta": "merah muda",
       "stasiun": [
-        {"kode": "TP01", "nama": "jakarta kota", "nama_peta": "Jakarta Kota", "berhenti": true, "alias": ["kota"]},
+        {"kode": "TP01", "nama": "jakarta kota", "nama_peta": "Jakarta Kota", "berhenti": true},
         {"kode": "TP02", "nama": "kampung bandan", "nama_peta": "Kampung Bandan", "berhenti": true},
         {"kode": "TP03", "nama": "ancol", "nama_peta": "Ancol", "berhenti": true},
         {"kode": "TP04", "nama": "jis", "nama_peta": "JIS", "berhenti": true, "alias": ["jakarta international stadium"]},

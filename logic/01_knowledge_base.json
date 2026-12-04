@@ -5,8 +5,8 @@
     "tanggal": "2026-12-04",
     "penanggung_jawab": "Orang 3 (Logic dan Data)",
     "peringatan": "DATA SIMULASI. Jadwal, tarif, durasi, dan ketersediaan kursi di file ini dibuat untuk keperluan proyek dan BUKAN data resmi KAI, KAI Bandara, KAI Commuter, MRT Jakarta, atau LRT Jabodebek.",
-    "sumber_stasiun": "Semua stasiun (KRL, MRT, LRT Jabodebek, LRT Jakarta, KA Bandara, Kalayang, KA Lokal) ada di jaringan_kereta.json, dibaca dari Peta Jaringan KA Perkotaan Jakarta (JakLingko 2023, me/image.png). Nama stasiun di rute memakai nama baku dari file itu.",
-    "aturan_teks": "Semua nama dan alias huruf kecil tanpa tanda baca, tanpa tanda hubung, tanpa angka (aturan 2.1). Alias stasiun ada di jaringan_kereta.json. Alias 'stasiun <nama>' dan ejaan di peta ditambahkan otomatis oleh program.",
+    "sumber_stasiun": "Semua stasiun (KRL, MRT, LRT Jabodebek, LRT Jakarta, KA Bandara, Kalayang, KA Lokal) ada di 02_jaringan_kereta.json, dibaca dari Peta Jaringan KA Perkotaan Jakarta (JakLingko 2023, me/image.png). Nama stasiun di rute memakai nama baku dari file itu.",
+    "aturan_teks": "Semua nama dan alias huruf kecil tanpa tanda baca, tanpa tanda hubung, tanpa angka (aturan 2.1). Alias stasiun ada di 02_jaringan_kereta.json. Alias 'stasiun <nama>' dan ejaan di peta ditambahkan otomatis oleh program.",
     "mata_uang": "IDR"
   },
 
@@ -116,7 +116,7 @@
     {"id": "R17", "asal": "mrt dukuh atas bni", "tujuan": "lrt dukuh atas bni", "moda": ["jalan kaki"],
      "langkah": [{"moda": "jalan kaki", "naik": "mrt dukuh atas bni", "turun": "lrt dukuh atas bni"}],
      "transit": [], "jalan_kaki_menit": 8, "durasi_menit": 8, "tarif": 0,
-     "catatan": "Transfer MRT ke LRT Jabodebek di kawasan Dukuh Atas dilakukan dengan jalan kaki sekitar 8 menit."},
+     "catatan": "Transfer MRT ke LRT Jabodebek di kawasan Dukuh Atas dilakukan dengan jalan kaki sekitar delapan menit."},
     {"id": "R18", "asal": "bni city", "tujuan": "soekarno hatta", "moda": ["ka_bandara"],
      "langkah": [{"moda": "ka_bandara", "naik": "bni city", "turun": "soekarno hatta", "arah": "soekarno hatta", "jumlah_stasiun": 3}],
      "transit": [], "jalan_kaki_menit": 0, "durasi_menit": 50, "tarif": 70000, "catatan": "Lewat Duri dan Batu Ceper. Lihat jadwal_ka_bandara untuk jam keberangkatan."},
@@ -127,7 +127,7 @@
     {"id": "R20", "asal": "bni city", "tujuan": "manggarai", "moda": ["ka_bandara"],
      "langkah": [{"moda": "ka_bandara", "naik": "bni city", "turun": "manggarai", "arah": "manggarai", "jumlah_stasiun": 1}],
      "transit": [], "jalan_kaki_menit": 0, "durasi_menit": 8, "tarif": 10000,
-     "catatan": "Alternatif selain KRL dari Sudirman (rute R11) yang lebih murah."}
+     "catatan": "Alternatif dari KRL Sudirman. KRL lebih murah, KA Bandara lebih cepat."}
   ],
 
   "faq": [
@@ -142,7 +142,7 @@
      "jawaban": "Satu transaksi di kiosk ini bisa memesan paling banyak empat tiket."},
     {"id": "F04", "topik": "waktu_tempuh_bandara", "kata_kunci": ["berapa lama", "lama perjalanan", "sampai bandara"],
      "pertanyaan": "berapa lama dari bni city ke bandara",
-     "jawaban": "Perjalanan KA Bandara dari BNI City ke Soekarno Hatta sekitar 50 menit."},
+     "jawaban": "Perjalanan KA Bandara dari BNI City ke Soekarno Hatta sekitar lima puluh menit."},
     {"id": "F05", "topik": "jam_operasional", "kata_kunci": ["jam operasional", "paling pagi", "paling malam", "terakhir", "pertama"],
      "pertanyaan": "kereta bandara paling pagi dan paling malam jam berapa",
      "jawaban": "Kereta bandara pertama dari BNI City berangkat jam lima tiga puluh pagi dan yang terakhir jam sepuluh malam."},
