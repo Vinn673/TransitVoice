@@ -1,0 +1,180 @@
+{
+  "sumber": "TransitVoice_Dataset_dan_Pembagian_Tugas_revisi.docx bagian 3 (ground truth, dikunci 2 Des)",
+  "kalimat": [
+    {
+      "id": "K01",
+      "jenis": "tiket",
+      "teks": "pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore",
+      "split": "uji",
+      "cepat": true
+    },
+    {
+      "id": "K02",
+      "jenis": "tiket",
+      "teks": "saya mau beli satu tiket kereta bandara ke bandara soekarno hatta untuk jam delapan pagi",
+      "split": "tuning",
+      "cepat": false
+    },
+    {
+      "id": "K03",
+      "jenis": "tiket",
+      "teks": "tolong pesankan tiga tiket kereta bandara dari bni city jam sepuluh malam",
+      "split": "uji",
+      "cepat": true
+    },
+    {
+      "id": "K04",
+      "jenis": "tiket",
+      "teks": "ada kereta bandara dari bni city ke soekarno hatta yang berangkat setelah jam dua siang tidak",
+      "split": "uji",
+      "cepat": false
+    },
+    {
+      "id": "K05",
+      "jenis": "tiket",
+      "teks": "beli empat tiket kereta bandara ke soekarno hatta untuk keberangkatan jam tujuh malam",
+      "split": "uji",
+      "cepat": true
+    },
+    {
+      "id": "K06",
+      "jenis": "tiket",
+      "teks": "saya bawa koper besar mau pesan satu tiket kereta bandara jam enam pagi",
+      "split": "tuning",
+      "cepat": false
+    },
+    {
+      "id": "K07",
+      "jenis": "tiket",
+      "teks": "pesan dua tiket kereta bandara dari bni city jam sebelas siang dan bayar pakai qris",
+      "split": "uji",
+      "cepat": true
+    },
+    {
+      "id": "K08",
+      "jenis": "tiket",
+      "teks": "kereta bandara paling pagi dari bni city ke soekarno hatta jam berapa mau pesan satu tiket",
+      "split": "uji",
+      "cepat": false
+    },
+    {
+      "id": "K09",
+      "jenis": "tiket",
+      "teks": "pesan tiga tiket kereta bandara dari bni city ke soekarno hatta jam sembilan pagi",
+      "split": "uji",
+      "cepat": false
+    },
+    {
+      "id": "K10",
+      "jenis": "tiket",
+      "teks": "tolong booking dua tiket kereta bandara dari bni city jam tiga sore",
+      "split": "uji",
+      "cepat": false
+    },
+    {
+      "id": "K11",
+      "jenis": "rute",
+      "teks": "dari dukuh atas mau ke blok m naik mrt transit di mana dan tarifnya berapa",
+      "split": "uji",
+      "cepat": true
+    },
+    {
+      "id": "K12",
+      "jenis": "rute",
+      "teks": "kalau mau ke bekasi dari dukuh atas naik lrt atau krl yang lebih cepat",
+      "split": "uji",
+      "cepat": true
+    },
+    {
+      "id": "K13",
+      "jenis": "rute",
+      "teks": "dari bni city ke stasiun manggarai naik apa dan berapa lama",
+      "split": "tuning",
+      "cepat": false
+    },
+    {
+      "id": "K14",
+      "jenis": "rute",
+      "teks": "saya mau ke cawang dari dukuh atas naik lrt jabodebek tarifnya berapa",
+      "split": "uji",
+      "cepat": true
+    },
+    {
+      "id": "K15",
+      "jenis": "rute",
+      "teks": "dari dukuh atas ke bundaran hi naik mrt turun di stasiun mana",
+      "split": "uji",
+      "cepat": true
+    },
+    {
+      "id": "K16",
+      "jenis": "rute",
+      "teks": "mau ke stasiun sudirman dari bni city jalan kaki atau naik krl",
+      "split": "uji",
+      "cepat": false
+    },
+    {
+      "id": "K17",
+      "jenis": "rute",
+      "teks": "dari dukuh atas ke lebak bulus naik mrt harus transit tidak",
+      "split": "uji",
+      "cepat": true
+    },
+    {
+      "id": "K18",
+      "jenis": "rute",
+      "teks": "tarif lrt dari dukuh atas ke harjamukti berapa dan berapa lama perjalanannya",
+      "split": "uji",
+      "cepat": false
+    },
+    {
+      "id": "K19",
+      "jenis": "rute",
+      "teks": "dari dukuh atas ke stasiun senayan naik mrt berapa lama perjalanannya",
+      "split": "tuning",
+      "cepat": false
+    },
+    {
+      "id": "K20",
+      "jenis": "rute",
+      "teks": "mau transfer dari mrt dukuh atas ke lrt jabodebek jalan kakinya berapa menit",
+      "split": "uji",
+      "cepat": false
+    },
+    {
+      "id": "K21",
+      "jenis": "panjang",
+      "teks": "saya mau pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore dan setelah itu tanya naik apa dari bandara kembali ke dukuh atas",
+      "split": "uji",
+      "cepat": true
+    },
+    {
+      "id": "K22",
+      "jenis": "panjang",
+      "teks": "tolong carikan rute dari dukuh atas ke blok m naik mrt dan sekalian tanya tarifnya lalu pesan satu tiket kereta bandara untuk jam delapan malam",
+      "split": "uji",
+      "cepat": false
+    },
+    {
+      "id": "K23",
+      "jenis": "panjang",
+      "teks": "saya baru sampai di dukuh atas bawa dua koper mau ke bandara soekarno hatta naik kereta bandara jam berapa yang paling dekat dan berapa tarifnya",
+      "split": "tuning",
+      "cepat": false
+    },
+    {
+      "id": "K24",
+      "jenis": "panjang",
+      "teks": "kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke manggarai naik krl transitnya di mana tolong jelaskan sekalian",
+      "split": "uji",
+      "cepat": false
+    },
+    {
+      "id": "K25",
+      "jenis": "panjang",
+      "teks": "saya baru turun dari mrt di dukuh atas mau beli tiket kereta bandara dua orang jam enam sore terus tanya juga kalau mau ke stasiun manggarai naik krl tarifnya berapa",
+      "split": "uji",
+      "cepat": false
+    }
+  ]
+}
