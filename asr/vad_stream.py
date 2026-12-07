@@ -10,9 +10,9 @@ from typing import Dict, List, Optional
 import numpy as np
 
 SR = 16000
-FRAME = 512                      
+FRAME = 512                     
 FRAME_S = FRAME / SR
-CONTEXT = 64                     
+CONTEXT = 64
 
 
 def pcm16_to_float32(pcm_bytes: bytes) -> np.ndarray:
@@ -48,7 +48,7 @@ class StreamingSileroVAD:
         return np.asarray(out).reshape(-1)
 
 
-# segmenter
+# Segmenter
 @dataclass
 class Event:
     kind: str                    # speech_start | partial | speech_end | discarded
@@ -204,7 +204,7 @@ def run_file(path, seg: UtteranceSegmenter, model=None, prompt=None, beam=1,
         audio = decode_audio(path, sampling_rate=SR)
     audio = np.concatenate([audio, np.zeros(int(tail_silence_s * SR), dtype=np.float32)])
     seg.reset()
-    results, first_partial_done = [], set()
+    results, partial_lat = [], {}
 
     def log(msg):
         if not quiet:
@@ -219,16 +219,15 @@ def run_file(path, seg: UtteranceSegmenter, model=None, prompt=None, beam=1,
                 text, dt = transcribe_audio(model, ev.audio, prompt, beam)
                 key = ev.info["t_speech_start"]
                 line += f" proses {dt:.2f}s: {text}"
-                if key not in first_partial_done:
-                    first_partial_done.add(key)
-                    lat = (ev.t - key) + dt
-                    line += f"  [first_partial_latency {lat:.2f}s]"
+                if key not in partial_lat:
+                    partial_lat[key] = (ev.t - key) + dt
+                    line += f"  [first_partial_latency {partial_lat[key]:.2f}s]"
             log(line)
         elif ev.kind in ("speech_end", "discarded"):
             i = ev.info
             line = (f"  [{ev.t:6.2f}s] {ev.kind} alasan={i['reason']} durasi={i['duration_s']:.2f}s "
                     f"suara={i['speech_s']:.2f}s jeda_endpoint={i['endpoint_delay_s']:.2f}s")
-            rec = dict(i, kind=ev.kind)
+            rec = dict(i, kind=ev.kind, first_partial_latency_s=partial_lat.get(i['t_speech_start']))
             if model is not None and ev.kind == "speech_end":
                 text, dt = transcribe_audio(model, ev.audio, prompt, beam)
                 rec.update(text=text, finalization_latency_s=dt, rtf=dt / i["duration_s"])
