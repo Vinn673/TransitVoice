@@ -30,7 +30,7 @@ def number_to_words(n):
 
 
 def _fallback_normalize(text):
-    t = re.sub(r"[^a-z0-9\s]", " ", text.lower())
+    t = re.sub(r"[^a-z0-9\s]", " ", (text or "").lower())
     t = re.sub(r"\b\d+\b", lambda m: number_to_words(int(m.group())), t)
     return re.sub(r"\s+", " ", t).strip()
 
@@ -46,8 +46,6 @@ def _load_normalizer():
 
 normalize_text, NORMALIZER_SOURCE = _load_normalizer()
 
-NUMBER_WORDS = {"satu": 1, "dua": 2, "tiga": 3, "empat": 4, "lima": 5, "enam": 6, "tujuh": 7,
-         "delapan": 8, "sembilan": 9, "sepuluh": 10, "sebelas": 11, "dua belas": 12}
 MODES = {"mrt", "lrt", "krl", "jabodebek"}
 BOOKING_WORDS = {"pesan", "pesankan", "beli", "booking"}
 ROUTE_WORDS = {"rute", "transit", "transitnya", "tarif", "tarifnya", "naik", "turun", "lama", "transfer"}
@@ -56,8 +54,47 @@ MODE_LABELS = {"mrt": "MRT", "lrt": "LRT", "krl": "KRL", "ka_bandara": "KA Banda
 SCHEDULE = KB["jadwal_ka_bandara"]
 
 
+UNIT = "satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan"
+NUMBER_RE = rf"(?:(?:{UNIT}) (?:belas|puluh(?: (?:{UNIT}))?|ratus)|sepuluh|sebelas|seratus|{UNIT}|nol)"
+TIME_DIGITS = re.compile(r"\b(?:jam|pukul) (\d{1,2})(?:[.:](\d{2}))?\b", re.IGNORECASE)
+
+
+def words_to_number(words):
+    total = current = 0
+    for w in words:
+        if w == "seratus":
+            total += 100
+        elif w == "ratus":
+            total, current = total + current * 100, 0
+        elif w == "puluh":
+            current *= 10
+        elif w == "belas":
+            current += 10
+        else:
+            current += DIGIT_WORDS.index(w)
+    return total + current
+
+
+def _time_digits(m):
+    # "jam 19.00" diubah jadi "jam tujuh malam" sebelum normalizer, supaya jam 24 tidak terbaca jam 07
+    hour, minute = int(m.group(1)), int(m.group(2) or 0)
+    if hour > 23 or minute > 59:
+        return m.group(0)
+    h12 = hour % 12 or 12
+    if minute == 30:
+        words = f"setengah {number_to_words(h12 % 12 + 1)}"
+    elif minute:
+        words = f"{number_to_words(h12)} lewat {number_to_words(minute)}"
+    else:
+        words = number_to_words(h12)
+    if 0 < hour <= 12:
+        return f"jam {words}"
+    period = "pagi" if hour < 11 else "siang" if hour < 15 else "sore" if hour < 19 else "malam"
+    return f"jam {words} {period}"
+
+
 def normalize(text, threshold=DEFAULT_THRESHOLD):
-    t = normalize_text(text)
+    t = normalize_text(TIME_DIGITS.sub(_time_digits, text or ""))
     t, corrections = correct_stations(t, threshold)
     return t.replace("kereta bandara", "kereta_bandara"), corrections
 
@@ -85,14 +122,21 @@ def find_time(t):
         return "paling_pagi"
     if "terakhir" in t.split() or "paling malam" in t:
         return "terakhir"
-    m = re.search(r"jam (setengah )?(dua belas|\w+)(?: (pagi|siang|sore|malam))?", t)
-    if not m or m.group(2) not in NUMBER_WORDS:
+    m = re.search(rf"\bjam (setengah )?({NUMBER_RE})\b(?: lewat ({NUMBER_RE})\b)?(?: (pagi|siang|sore|malam)\b)?", t)
+    if not m:
         return None
-    time, minute = NUMBER_WORDS[m.group(2)], 0
+    spoken = words_to_number(m.group(2).split())
+    if spoken > 23 or (m.group(1) and spoken == 0):
+        return None
+    time, minute = spoken, 0
     if m.group(1):
         time, minute = time - 1, 30
-    period = m.group(3)
-    if period == "pagi" and time == 12:
+    elif m.group(3) and words_to_number(m.group(3).split()) < 60:
+        minute = words_to_number(m.group(3).split())
+    period = m.group(4)
+    if spoken == 0 or spoken > 12:
+        pass  # sudah format 24 jam, pagi/siang/sore/malam tidak mengubah apa-apa
+    elif period in ("pagi", "malam") and time == 12:
         time = 0
     elif period == "siang" and time < 11:
         time += 12
@@ -104,9 +148,9 @@ def find_time(t):
 
 
 def find_count(t):
-    for words, n in sorted(NUMBER_WORDS.items(), key=lambda x: -len(x[0])):
-        if re.search(rf"\b{words} (tiket|orang)\b", t):
-            return n
+    m = re.search(rf"\b({NUMBER_RE}) (tiket|orang)\b", t)
+    if m:
+        return words_to_number(m.group(1).split())
     return 1 if re.search(r"\btiket\b", t) else None
 
 
@@ -127,8 +171,8 @@ def match_faq(t, intent):
             if f["id"] not in skip and any(re.search(rf"\b{k}\b", t) for k in f["kata_kunci"])]
 
 
-def next_airport_train(time, after=False, now=None):
-    trips = SCHEDULE["perjalanan"]
+def next_airport_train(time, after=False, now=None, trips=None):
+    trips = trips or SCHEDULE["perjalanan"]
     if time == "paling_pagi":
         return trips[0]
     if time == "terakhir":
@@ -284,7 +328,15 @@ def process_clause(t, context, now=None):
         if intent == "pesan_tiket":
             slot["jumlah"] = find_count(t)
         if origin == SCHEDULE["tujuan"]:
-            sentences.append("Maaf, jadwal kereta bandara dari Soekarno Hatta belum ada di data simulasi kiosk.")
+            back = SCHEDULE["perjalanan_dari_bandara"]
+            k = next_airport_train(time, "setelah" in words, now, back)
+            if intent == "pesan_tiket":
+                sentences.append("Maaf, kiosk ini hanya menjual tiket KA Bandara dari BNI City.")
+            elif k:
+                sentences.append(f"Kereta bandara dari Soekarno Hatta ke {display_name(SCHEDULE['asal'])} "
+                               f"berangkat {time_words(k['berangkat'])} dan tiba {time_words(k['tiba'])}.")
+            else:
+                sentences.append(f"Kereta bandara terakhir dari Soekarno Hatta berangkat {time_words(back[-1]['berangkat'])}.")
         else:
             k = next_airport_train(time, after="setelah" in words, now=now)
             if k and time and ":" in time and k["berangkat"] != time and "setelah" not in words:
@@ -362,6 +414,21 @@ def respond(text, threshold=DEFAULT_THRESHOLD, now=None):
         "results": results,
         "nlu": {"teks_normal": t.replace("kereta_bandara", "kereta bandara"),
                 "koreksi": corrections, "frames": frames},
+    }
+
+
+SLOT_KEYS = ("asal", "tujuan", "jumlah", "jam")
+
+
+def process_query(text, use_fuzzy=True):
+    # kontrak O1/O4: "slots" = slot intent pertama; "frames" = slot tiap intent (multi-intent)
+    nlu = analyze(text, DEFAULT_THRESHOLD if use_fuzzy else None)
+    frames = [{"intent": f["intent"], **{k: f["slot"][k] for k in SLOT_KEYS}} for f in nlu["frames"]]
+    return {
+        "corrected_text": nlu["teks_normal"],
+        "intents": [f["intent"] for f in frames],
+        "slots": {k: frames[0][k] for k in SLOT_KEYS} if frames else dict.fromkeys(SLOT_KEYS),
+        "frames": frames,
     }
 
 

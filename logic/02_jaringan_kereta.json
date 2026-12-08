@@ -181,7 +181,7 @@
         {"kode": "M10", "nama": "bendungan hilir", "nama_peta": "Bendungan Hilir", "berhenti": true, "alias": ["benhil"]},
         {"kode": "M11", "nama": "setiabudi", "nama_peta": "Setiabudi Astra", "berhenti": true},
         {"kode": "M12", "nama": "dukuh atas bni", "nama_peta": "Dukuh Atas BNI", "berhenti": true, "alias": ["mrt dukuh atas bni"]},
-        {"kode": "M13", "nama": "bundaran hi", "nama_peta": "Bundaran HI", "berhenti": true, "alias": ["bundaran hi bank dki", "bundaran hotel indonesia"]}
+        {"kode": "M13", "nama": "bundaran hi", "nama_peta": "Bundaran HI", "berhenti": true, "alias": ["bundaran hi bank dki", "bundaran hotel indonesia", "grand indonesia"]}
       ]
     },
     {

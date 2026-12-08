@@ -3,9 +3,10 @@ import sys
 from datetime import datetime
 
 from ..data_kereta import FOLDER, GRAPH, ALIAS_MAP, KB, count_stations
-from ..intent_slot import NORMALIZER_SOURCE, respond
+from ..intent_slot import NORMALIZER_SOURCE, process_query, respond
 
 SENTENCES = json.loads((FOLDER / "03_kalimat.json").read_text(encoding="utf-8"))["kalimat"]
+GOLD = {x["id"]: x for x in json.loads((FOLDER / "04_gold_label.json").read_text(encoding="utf-8"))["label"]}
 FIXED_NOW = datetime(2026, 12, 4, 12, 0)
 
 
@@ -49,8 +50,12 @@ def main():
         for r in h["results"]:
             print(f"   kartu  : {r['type']} | {r['kind']} | {r['from']} -> {r['to']} | "
                   f"{r.get('departure') or r.get('detail')} | {r.get('total') or r.get('fare')}")
+        q = process_query(k["teks"])
+        beda_gold = [x for x in ("intents", "slots", "frames") if q[x] != GOLD[k["id"]][x]]
+        if beda_gold:
+            print(f"   beda dengan gold: {beda_gold}")
         if (any(f["intent"] is None for f in h["nlu"]["frames"]) or not h["results"]
-                or "Maaf" in h["answer"]):
+                or "Maaf" in h["answer"] or beda_gold):
             problems.append(k["id"])
     if not show_json:
         print(f"\nRingkasan: {len(problems)} kalimat bermasalah {problems}")

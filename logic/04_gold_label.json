@@ -1,6 +1,6 @@
 {
   "meta": {
-    "status": "DRAF. Ditulis manual dari arti kalimat di 03_kalimat.json (versi docx revisi), bukan dari keluaran program. Wajib dicek ulang oleh Orang 3 dan disepakati dengan Orang 4 sebelum 8 Desember.",
+    "status": "DRAF. Ditulis manual dari arti kalimat di 03_kalimat.json (versi tim, sama dengan metadata.csv Orang 4), bukan dari keluaran program. 9 kalimat (K03, K11, K13, K14, K15, K17, K19, K21, K24) ditulis ulang 8 Des setelah pindah dari versi docx ke versi tim. Perlu disepakati dengan Orang 4.",
     "intent": [
       "pesan_tiket",
       "tanya_jadwal",
@@ -18,53 +18,70 @@
       "Asal untuk tanya_rute boleh diwarisi dari klausa sebelumnya dalam kalimat yang sama.",
       "Nama memakai nama baku di 02_jaringan_kereta.json atau hub (dukuh atas)."
     ],
-    "cara_hitung": "Intent accuracy = frame dengan intent benar / jumlah frame gold. Slot accuracy = slot benar / (4 x jumlah frame gold); keempat slot (asal, tujuan, jumlah, jam) dibandingkan, termasuk yang bernilai null. Frame dipasangkan menurut urutan; frame yang hilang dihitung salah semua."
+    "cara_hitung": "Intent accuracy = frame dengan intent benar / jumlah frame gold. Slot accuracy = slot benar / (4 x jumlah frame gold); keempat slot (asal, tujuan, jumlah, jam) dibandingkan, termasuk yang bernilai null. Frame dipasangkan menurut urutan; frame yang hilang dihitung salah semua.",
+    "format": "Tiap kalimat punya intents, slots, dan frames, sama dengan keluaran process_query() di intent_slot.py. slots = slot intent pertama; frames = intent dan slot tiap klausa, dipakai untuk kalimat multi-intent."
   },
   "label": [
     {
       "id": "K01",
+      "intents": ["pesan_tiket"],
+      "slots": {"asal": "bni city", "tujuan": "soekarno hatta", "jumlah": 2, "jam": "16:30"},
       "frames": [
         {"intent": "pesan_tiket", "asal": "bni city", "tujuan": "soekarno hatta", "jumlah": 2, "jam": "16:30"}
       ]
     },
     {
       "id": "K02",
+      "intents": ["pesan_tiket"],
+      "slots": {"asal": null, "tujuan": "soekarno hatta", "jumlah": 1, "jam": "08:00"},
       "frames": [
         {"intent": "pesan_tiket", "asal": null, "tujuan": "soekarno hatta", "jumlah": 1, "jam": "08:00"}
       ]
     },
     {
       "id": "K03",
+      "intents": ["pesan_tiket"],
+      "slots": {"asal": "bni city", "tujuan": null, "jumlah": 3, "jam": "21:00"},
       "frames": [
-        {"intent": "pesan_tiket", "asal": "bni city", "tujuan": null, "jumlah": 3, "jam": "22:00"}
+        {"intent": "pesan_tiket", "asal": "bni city", "tujuan": null, "jumlah": 3, "jam": "21:00"}
       ]
     },
     {
       "id": "K04",
+      "intents": ["tanya_jadwal"],
+      "slots": {"asal": "bni city", "tujuan": "soekarno hatta", "jumlah": null, "jam": "14:00"},
       "frames": [
         {"intent": "tanya_jadwal", "asal": "bni city", "tujuan": "soekarno hatta", "jumlah": null, "jam": "14:00"}
       ]
     },
     {
       "id": "K05",
+      "intents": ["pesan_tiket"],
+      "slots": {"asal": null, "tujuan": "soekarno hatta", "jumlah": 4, "jam": "19:00"},
       "frames": [
         {"intent": "pesan_tiket", "asal": null, "tujuan": "soekarno hatta", "jumlah": 4, "jam": "19:00"}
       ]
     },
     {
       "id": "K06",
+      "intents": ["pesan_tiket"],
+      "slots": {"asal": null, "tujuan": null, "jumlah": 1, "jam": "06:00"},
       "frames": [
         {"intent": "pesan_tiket", "asal": null, "tujuan": null, "jumlah": 1, "jam": "06:00"}
       ]
     },
     {
       "id": "K07",
+      "intents": ["pesan_tiket"],
+      "slots": {"asal": "bni city", "tujuan": null, "jumlah": 2, "jam": "11:00"},
       "frames": [
         {"intent": "pesan_tiket", "asal": "bni city", "tujuan": null, "jumlah": 2, "jam": "11:00"}
       ]
     },
     {
       "id": "K08",
+      "intents": ["pesan_tiket"],
+      "slots": {"asal": "bni city", "tujuan": "soekarno hatta", "jumlah": 1, "jam": "paling_pagi"},
       "frames": [
         {"intent": "pesan_tiket", "asal": "bni city", "tujuan": "soekarno hatta", "jumlah": 1, "jam": "paling_pagi"}
       ],
@@ -72,24 +89,32 @@
     },
     {
       "id": "K09",
+      "intents": ["pesan_tiket"],
+      "slots": {"asal": "bni city", "tujuan": "soekarno hatta", "jumlah": 3, "jam": "09:00"},
       "frames": [
         {"intent": "pesan_tiket", "asal": "bni city", "tujuan": "soekarno hatta", "jumlah": 3, "jam": "09:00"}
       ]
     },
     {
       "id": "K10",
+      "intents": ["pesan_tiket"],
+      "slots": {"asal": "bni city", "tujuan": null, "jumlah": 2, "jam": "15:00"},
       "frames": [
         {"intent": "pesan_tiket", "asal": "bni city", "tujuan": null, "jumlah": 2, "jam": "15:00"}
       ]
     },
     {
       "id": "K11",
+      "intents": ["tanya_rute"],
+      "slots": {"asal": "dukuh atas", "tujuan": "bogor", "jumlah": null, "jam": null},
       "frames": [
-        {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": "blok m", "jumlah": null, "jam": null}
+        {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": "bogor", "jumlah": null, "jam": null}
       ]
     },
     {
       "id": "K12",
+      "intents": ["tanya_rute"],
+      "slots": {"asal": "dukuh atas", "tujuan": "bekasi", "jumlah": null, "jam": null},
       "frames": [
         {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": "bekasi", "jumlah": null, "jam": null}
       ],
@@ -97,48 +122,65 @@
     },
     {
       "id": "K13",
+      "intents": ["tanya_rute"],
+      "slots": {"asal": "bni city", "tujuan": "serpong", "jumlah": null, "jam": null},
       "frames": [
-        {"intent": "tanya_rute", "asal": "bni city", "tujuan": "manggarai", "jumlah": null, "jam": null}
+        {"intent": "tanya_rute", "asal": "bni city", "tujuan": "serpong", "jumlah": null, "jam": null}
       ]
     },
     {
       "id": "K14",
+      "intents": ["tanya_rute"],
+      "slots": {"asal": "dukuh atas", "tujuan": "halim", "jumlah": null, "jam": null},
       "frames": [
-        {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": "cawang", "jumlah": null, "jam": null}
+        {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": "halim", "jumlah": null, "jam": null}
       ]
     },
     {
       "id": "K15",
+      "intents": ["tanya_rute"],
+      "slots": {"asal": "dukuh atas", "tujuan": "bundaran hi", "jumlah": null, "jam": null},
       "frames": [
         {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": "bundaran hi", "jumlah": null, "jam": null}
-      ]
+      ],
+      "catatan": "Grand Indonesia bukan stasiun; ditulis stasiun terdekatnya, bundaran hi (nama baku di 02_jaringan_kereta.json)."
     },
     {
       "id": "K16",
+      "intents": ["tanya_rute"],
+      "slots": {"asal": "bni city", "tujuan": "sudirman", "jumlah": null, "jam": null},
       "frames": [
         {"intent": "tanya_rute", "asal": "bni city", "tujuan": "sudirman", "jumlah": null, "jam": null}
       ]
     },
     {
       "id": "K17",
+      "intents": ["tanya_rute"],
+      "slots": {"asal": "dukuh atas", "tujuan": "tangerang", "jumlah": null, "jam": null},
       "frames": [
-        {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": "lebak bulus", "jumlah": null, "jam": null}
+        {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": "tangerang", "jumlah": null, "jam": null}
       ]
     },
     {
       "id": "K18",
+      "intents": ["tanya_rute"],
+      "slots": {"asal": "dukuh atas", "tujuan": "harjamukti", "jumlah": null, "jam": null},
       "frames": [
         {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": "harjamukti", "jumlah": null, "jam": null}
       ]
     },
     {
       "id": "K19",
+      "intents": ["tanya_rute"],
+      "slots": {"asal": "dukuh atas", "tujuan": "lebak bulus", "jumlah": null, "jam": null},
       "frames": [
-        {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": "senayan", "jumlah": null, "jam": null}
+        {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": "lebak bulus", "jumlah": null, "jam": null}
       ]
     },
     {
       "id": "K20",
+      "intents": ["tanya_rute"],
+      "slots": {"asal": "dukuh atas", "tujuan": null, "jumlah": null, "jam": null},
       "frames": [
         {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": null, "jumlah": null, "jam": null}
       ],
@@ -146,13 +188,18 @@
     },
     {
       "id": "K21",
+      "intents": ["pesan_tiket", "tanya_jadwal"],
+      "slots": {"asal": "bni city", "tujuan": "soekarno hatta", "jumlah": 2, "jam": "16:30"},
       "frames": [
         {"intent": "pesan_tiket", "asal": "bni city", "tujuan": "soekarno hatta", "jumlah": 2, "jam": "16:30"},
-        {"intent": "tanya_rute", "asal": "soekarno hatta", "tujuan": "dukuh atas", "jumlah": null, "jam": null}
-      ]
+        {"intent": "tanya_jadwal", "asal": "soekarno hatta", "tujuan": "bni city", "jumlah": null, "jam": "terakhir"}
+      ],
+      "catatan": "Klausa kedua: 'dari bandara' ditulis soekarno hatta, 'terakhir' ditulis jam = terakhir."
     },
     {
       "id": "K22",
+      "intents": ["tanya_rute", "pesan_tiket"],
+      "slots": {"asal": "dukuh atas", "tujuan": "blok m", "jumlah": null, "jam": null},
       "frames": [
         {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": "blok m", "jumlah": null, "jam": null},
         {"intent": "pesan_tiket", "asal": null, "tujuan": null, "jumlah": 1, "jam": "20:00"}
@@ -161,6 +208,8 @@
     },
     {
       "id": "K23",
+      "intents": ["tanya_jadwal"],
+      "slots": {"asal": "dukuh atas", "tujuan": "soekarno hatta", "jumlah": null, "jam": null},
       "frames": [
         {"intent": "tanya_jadwal", "asal": "dukuh atas", "tujuan": "soekarno hatta", "jumlah": null, "jam": null}
       ],
@@ -168,14 +217,18 @@
     },
     {
       "id": "K24",
+      "intents": ["tanya_rute", "tanya_rute"],
+      "slots": {"asal": "dukuh atas", "tujuan": "bekasi", "jumlah": null, "jam": null},
       "frames": [
         {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": "bekasi", "jumlah": null, "jam": null},
-        {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": "manggarai", "jumlah": null, "jam": null}
+        {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": "depok", "jumlah": null, "jam": null}
       ],
       "catatan": "Asal klausa kedua diwarisi dari klausa pertama (dukuh atas)."
     },
     {
       "id": "K25",
+      "intents": ["pesan_tiket", "tanya_rute"],
+      "slots": {"asal": "dukuh atas", "tujuan": null, "jumlah": 2, "jam": "18:00"},
       "frames": [
         {"intent": "pesan_tiket", "asal": "dukuh atas", "tujuan": null, "jumlah": 2, "jam": "18:00"},
         {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": "manggarai", "jumlah": null, "jam": null}
