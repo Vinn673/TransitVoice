@@ -15,15 +15,28 @@ from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel
 
 import asr_eval
+from logic.intent_slot import respond
 from vad_stream import SR, StreamingSileroVAD, UtteranceSegmenter, pcm16_to_float32, transcribe_audio
 
+ASR_PROMPT = (
+    "RailTalk, BNI City, Soekarno-Hatta, Dukuh Atas, "
+    "Sudirman, Tangerang, Bogor, Bekasi, Depok, Halim, "
+    "KRL, MRT, LRT, Kereta Bandara, QRIS."
+)
+
 CFG = {
-    "mock": False, "model": "small", "beam": 1, "prompt": None,
-    "partial_every_s": None, "end_silence_ms": 700,
+    "mock": False,
+    "model": "small",
+    "beam": 1,
+    "prompt": ASR_PROMPT,
+    "partial_every_s": None,
+    "end_silence_ms": 700,
     "voice": "voices/id_ID-news_tts-medium.onnx"
 }
+
 STATE = {"model": None, "voice": None}
 ASR_EXEC = ThreadPoolExecutor(max_workers=1, thread_name_prefix="asr")
+NLU_EXEC = ThreadPoolExecutor(max_workers=1, thread_name_prefix="nlu")
 TTS_EXEC = ThreadPoolExecutor(max_workers=1, thread_name_prefix="tts")
 
 PELAFALAN = {}
@@ -113,6 +126,8 @@ async def ws_asr(ws: WebSocket):
                 else:
                     dur = job["info"]["duration_s"]
                     fin = now - job["t_end_wall"]
+
+                    # Kirim hasil ASR final
                     await send({
                         "type": "final", "utterance_id": uid, "text": text,
                         "duration_s": round(dur, 2),
@@ -124,6 +139,24 @@ async def ws_asr(ws: WebSocket):
                         "total_after_speech_s": round(job["info"]["endpoint_delay_s"] + fin, 3),
                         "reason": job["info"]["reason"],
                     })
+
+                    # Proses hasil transkripsi menggunakan NLU
+                    try:
+                        nlu_result = await loop.run_in_executor(
+                            NLU_EXEC, respond, text
+                        )
+
+                        await send({
+                            "type": "response",
+                            "utterance_id": uid,
+                            **nlu_result
+                        })
+                    except Exception as e:
+                        await send({
+                            "type": "nlu_error",
+                            "utterance_id": uid,
+                            "message": f"Pemrosesan NLU gagal: {e}"
+                        })
             except Exception as e:  
                 st["busy"] = False
                 try:
@@ -263,7 +296,7 @@ def main():
     ap.add_argument("--mock", action="store_true")
     ap.add_argument("--model", default="small")
     ap.add_argument("--beam", type=int, default=1)
-    ap.add_argument("--prompt", default=None)
+    ap.add_argument("--prompt", default=ASR_PROMPT)
     ap.add_argument("--partial-every", type=float, default=None)
     ap.add_argument("--end-silence-ms", type=int, default=700)
     ap.add_argument("--voice", default=CFG["voice"])
