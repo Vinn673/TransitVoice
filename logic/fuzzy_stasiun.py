@@ -2,7 +2,7 @@ from rapidfuzz import fuzz, process
 
 from .data_kereta import ALIAS_MAP
 
-DEFAULT_THRESHOLD = 80
+DEFAULT_THRESHOLD = 85
 MIN_LENGTH = 5
 MAX_WINDOW = 4
 ATTACHED_PREFIXES = ("dari", "ke", "di")
