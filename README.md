@@ -47,7 +47,7 @@ Tanpa `VITE_ASR_WS_URL`, mikrofon dan transkrip demo memakai data contoh. Dengan
 ## Integrasi berikutnya
 
 1. **Orang 1** menyediakan alamat WebSocket ASR lokal, format kiriman audio, dan contoh pesan transkrip parsial, transkrip final, serta metrik.
-2. **Orang 2** menyambungkan sesi mikrofon ke klien WebSocket dan menampilkan respons ASR. Frontend mengirim audio PCM signed 16-bit, mono, 16 kHz ke `VITE_ASR_WS_URL` (contoh: `ws://127.0.0.1:8000/ws/asr`). Setelah transkrip diperiksa, frontend mengirim `{ "type": "query", "text": "..." }` untuk menghitung ulang hasil NLU dari teks yang sudah diedit. Tanpa URL ini, kiosk tetap berjalan dalam mode demo.
+2. Frontend mengirim audio PCM signed 16-bit, mono, 16 kHz ke `VITE_ASR_WS_URL` (contoh: `ws://127.0.0.1:8000/ws/asr`). Setelah menekan **Selesai bicara**, kiosk menunggu transkrip final dan pesan `stopped` sebelum membuka konfirmasi. Frontend mengirim `{ "type": "query", "query_id": 1, "text": "..." }` untuk menghitung hasil dari teks yang dikonfirmasi. Server menyertakan `query_id` yang sama pada balasannya. Tanpa URL ini, kiosk tetap berjalan dalam mode demo.
 3. **Orang 3** menyediakan keluaran logika rute dan tiket. Frontend memakai keluaran itu untuk menampilkan hasil sesuai permintaan pengguna.
 4. Untuk TTS, sepakati URL layanan Piper dengan tim backend. Frontend membaca `VITE_TTS_URL` dari `.env.local` dan mengirim `POST` dengan JSON `{ "text": "isi jawaban" }`. Endpoint mengembalikan audio WAV dengan `Content-Type: audio/wav`. Jika endpoint memakai origin yang berbeda, backend perlu mengizinkan origin kiosk lewat CORS. Restart Vite setelah mengganti variabel.
 
@@ -69,3 +69,5 @@ python -m asr.server --mock
 ```
 
 Untuk ASR sungguhan, hilangkan `--mock`. Buat `.env.local` di root proyek dengan isi `VITE_ASR_WS_URL=ws://127.0.0.1:8000/ws/asr`, lalu restart Vite. Model Whisper akan dimuat saat server mulai.
+
+Untuk menguji dengan mode mock, ucapkan kalimat sampai transkrip tiruan muncul. Klik **Edit teks**, masukkan `Dari Dukuh Atas ke Halim`, lalu konfirmasi. Kartu hasil harus menampilkan rute ke Halim. Panel **Status sistem** (`?debug=1`) menampilkan metrik sesi yang dikirim server. Angka dari mode mock digunakan untuk verifikasi koneksi.

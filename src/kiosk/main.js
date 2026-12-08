@@ -43,6 +43,7 @@ const states = {
   ready: ['Siap', 'Mau ke mana hari ini?', 'Sebutkan tujuanmu untuk mencari rute, titik transit, dan tarif.', 'Mulai panggilan'],
   opening: ['Siap', 'Membuka mikrofon', 'Izinkan akses mikrofon di browser untuk mulai.', 'Membuka mikrofon…'],
   listening: ['Mendengarkan', 'Silakan bicara', 'Tekan Selesai bicara saat ucapanmu sudah lengkap.', 'Selesai bicara'],
+  finalizing: ['Memproses', 'Menyelesaikan transkrip', 'Tunggu transkrip final dari server.', 'Menyelesaikan transkrip…'],
   review: ['Konfirmasi', 'Sudah benar?', 'Periksa transkrip sebelum melanjutkan.', 'Konfirmasi & lanjut'],
   editing: ['Konfirmasi', 'Koreksi ucapanmu', 'Ubah kata yang belum sesuai, lalu konfirmasi.', 'Konfirmasi & lanjut'],
   processing: ['Memproses', 'Menyiapkan jawaban', 'Transkripsi selesai. RailTalk sedang mencari jawaban.', 'Menyiapkan jawaban…'],
@@ -67,7 +68,14 @@ let microphoneAttempt = 0;
 let audioRequest;
 let audioUrl;
 let asrSocket;
-let pendingQuery = false;
+let asrMode = 'simulated';
+let asrTimer;
+let pendingQueryId;
+let nextQueryId = 0;
+const finalTranscripts = new Map();
+const firstPartial = byId('first-partial-latency');
+const finalization = byId('finalization-latency');
+const rtf = byId('system-rtf');
 
 const checkout = createCheckout({
   renderTicket,
@@ -174,13 +182,15 @@ function setPhase(next) {
   resultHeading.textContent = next === 'result' ? 'Hasil layanan' : 'Panduan perjalanan';
   resultPanel.hidden = next === 'ready';
   byId('mic-icon').toggleAttribute('hidden', !['ready', 'result'].includes(next));
-  action.disabled = ['opening', 'processing'].includes(next);
+  action.disabled = ['opening', 'finalizing', 'processing'].includes(next)
+    || (next === 'review' && !transcriptText.textContent.trim());
   for (const button of serviceButtons) button.disabled = !ready;
   level.hidden = !(next === 'listening' && microphone);
   transcript.hidden = ['ready', 'opening'].includes(next);
   transcriptText.hidden = next === 'editing';
   transcriptLabel.hidden = next === 'editing';
-  transcriptLabel.textContent = next === 'listening' ? 'Transkrip parsial · Simulasi' : 'Transkrip final · Simulasi';
+  const transcriptKind = ['listening', 'finalizing'].includes(next) ? 'Transkrip parsial' : 'Transkrip final';
+  transcriptLabel.textContent = transcriptKind + { simulated: ' · Simulasi', mock: ' · Mock', live: '' }[asrMode];
   editor.hidden = next !== 'editing';
   callOptions.hidden = next !== 'review';
   endCall.hidden = next === 'ready';
@@ -275,6 +285,7 @@ function showError(text) {
 }
 
 function startDemo() {
+  showAsrMode('simulated');
   activeDemo = demoScenarios[selectedService];
   shownWords = 0;
   const words = activeDemo.text.split(' ');
@@ -303,19 +314,112 @@ function renderResponse(response) {
   void playReplyAudio(replyText.textContent);
 }
 
+function showAsrMode(mode) {
+  asrMode = mode;
+  document.querySelector('.simulation-label').textContent = {
+    simulated: 'Mode simulasi',
+    mock: 'ASR mock · tiket simulasi',
+    live: 'ASR live · tiket simulasi',
+  }[mode];
+}
+
+function closeAsrSocket() {
+  window.clearTimeout(asrTimer);
+  pendingQueryId = undefined;
+  const socket = asrSocket;
+  asrSocket = undefined;
+  socket?.close();
+}
+
+function failAsr(message) {
+  resetDemo();
+  showError(message);
+  fallback.hidden = false;
+  fallback.focus();
+}
+
+function watchAsr(message) {
+  window.clearTimeout(asrTimer);
+  asrTimer = window.setTimeout(() => failAsr(message), 30000);
+}
+
+function updateAsrTranscript(message) {
+  if (firstPartial.textContent === '-' && Number.isFinite(message.first_partial_latency_s)) {
+    firstPartial.textContent = `${message.first_partial_latency_s.toFixed(3)} s`;
+  }
+  if (message.type === 'final') {
+    if (message.text?.trim()) finalTranscripts.set(message.utterance_id, message.text.trim());
+    if (Number.isFinite(message.finalization_latency_s)) {
+      finalization.textContent = `${message.finalization_latency_s.toFixed(3)} s`;
+    }
+    if (Number.isFinite(message.rtf)) rtf.textContent = message.rtf.toFixed(3);
+  }
+  const partial = message.type === 'partial' ? message.text : '';
+  const text = [...finalTranscripts.values(), partial].filter(Boolean).join(' ');
+  if (text) transcriptText.textContent = text;
+}
+
 function handleAsrMessage(message) {
-  if (message.type === 'partial' && phase === 'listening' && message.text) {
-    transcriptText.textContent = message.text;
-  } else if (message.type === 'final' && message.text && phase === 'listening') {
-    transcriptText.textContent = message.text;
-  } else if (message.type === 'response' && pendingQuery) {
-    pendingQuery = false;
+  if (['listening', 'finalizing'].includes(phase)) {
+    if (message.type === 'partial' || message.type === 'final') {
+      updateAsrTranscript(message);
+    } else if (message.type === 'stopped' && phase === 'finalizing') {
+      window.clearTimeout(asrTimer);
+      transcriptText.textContent = [...finalTranscripts.values()].join(' ');
+      setPhase('review');
+      if (!transcriptText.textContent) showError('Belum ada ucapan yang dikenali. Ucapkan ulang atau pilih Edit teks.');
+      (action.disabled ? byId('edit-transcript') : action).focus();
+    } else if (message.type === 'error') {
+      failAsr(message.message ?? 'Transkripsi gagal. Coba lagi.');
+    }
+    return;
+  }
+
+  if (phase !== 'processing' || pendingQueryId === undefined || message.query_id !== pendingQueryId) return;
+  if (message.type === 'response') {
+    closeAsrSocket();
     renderResponse(message);
   } else if (message.type === 'nlu_error' || message.type === 'error') {
-    pendingQuery = false;
-    showError(message.message ?? 'Server ASR mengalami masalah.');
-    if (phase === 'processing') setPhase('review');
+    window.clearTimeout(asrTimer);
+    pendingQueryId = undefined;
+    showError(message.message ?? 'Server tidak bisa memproses pertanyaan.');
+    setPhase('review');
+    action.focus();
   }
+}
+
+function openAsrSession(attempt) {
+  return new Promise((resolve, reject) => {
+    let started = false;
+    const current = () => attempt === microphoneAttempt && asrSocket === socket;
+    const fail = (error) => {
+      window.clearTimeout(timeout);
+      if (!started) reject(error);
+      else if (current()) failAsr(error.message);
+    };
+    const socket = connectSpeechSocket({
+      decodeMessage: (data) => JSON.parse(data),
+      onClose: () => fail(new Error('Koneksi WebSocket ASR terputus.')),
+      onError: () => fail(new Error('Koneksi WebSocket ASR bermasalah.')),
+      onMessage: (message) => {
+        if (!current()) return;
+        if (message.type === 'ready') {
+          if (message.sample_rate !== 16000 || message.format !== 'pcm_s16le' || message.channels !== 1) {
+            fail(new Error('Format audio WebSocket ASR tidak didukung.'));
+            return;
+          }
+          showAsrMode(message.mock ? 'mock' : 'live');
+          socket.send(JSON.stringify({ type: 'start', partial_every_s: 1 }));
+        } else if (message.type === 'started') {
+          started = true;
+          window.clearTimeout(timeout);
+          resolve();
+        } else if (started) handleAsrMessage(message);
+      },
+    });
+    const timeout = window.setTimeout(() => reject(new Error('Koneksi WebSocket ASR timeout.')), 5000);
+    asrSocket = socket;
+  });
 }
 
 async function startWithMic() {
@@ -325,30 +429,24 @@ async function startWithMic() {
   setPhase('opening');
 
   try {
-    if (hasAsrEndpoint) await new Promise((resolve, reject) => {
-      const timeout = window.setTimeout(() => reject(new Error('Koneksi WebSocket ASR timeout.')), 5000);
-      asrSocket = connectSpeechSocket({
-        decodeMessage: (data) => JSON.parse(data),
-        onOpen: () => {
-          asrSocket.send(JSON.stringify({ type: 'start' }));
-          window.clearTimeout(timeout);
-          resolve();
-        },
-        onClose: () => { if (phase === 'listening') showError('Koneksi ASR terputus.'); },
-        onMessage: handleAsrMessage,
-        onError: (error) => { window.clearTimeout(timeout); reject(error); },
-      });
-    });
+    if (hasAsrEndpoint) await openAsrSession(attempt);
+    if (attempt !== microphoneAttempt) return;
     const opened = await openMicrophone(
       (value) => { meter.value = value; },
       () => {
         if (phase !== 'listening') return;
+        if (asrSocket) {
+          failAsr('Mikrofon terputus. Sambungkan kembali lalu coba lagi.');
+          return;
+        }
         closeMicrophone();
         level.hidden = true;
         showError('Mikrofon terputus. Sesi ini tetap bisa diselesaikan sebagai simulasi.');
         footnote.textContent = 'Mode simulasi tanpa mikrofon';
       },
-      (payload) => asrSocket?.send(payload),
+      hasAsrEndpoint ? (payload) => {
+        if (attempt === microphoneAttempt && phase === 'listening') asrSocket?.send(payload);
+      } : undefined,
     );
     if (attempt !== microphoneAttempt) {
       opened.close();
@@ -360,47 +458,44 @@ async function startWithMic() {
       startDemo();
       return;
     }
-    activeDemo = demoScenarios[selectedService];
+    footnote.textContent = 'Audio dikirim ke server ASR.';
     transcriptText.textContent = 'Menunggu transkrip dari server…';
     setPhase('listening');
     action.focus();
   } catch (error) {
     if (attempt !== microphoneAttempt) return;
-    setPhase('ready');
-    asrSocket?.close();
-    asrSocket = undefined;
-    showError(hasAsrEndpoint && error.message?.includes('WebSocket')
+    failAsr(hasAsrEndpoint && error.message?.includes('WebSocket')
       ? error.message
       : microphoneMessage(error));
-    fallback.hidden = false;
-    fallback.focus();
   }
 }
 
-function finishDemo() {
+function finishSpeech() {
   closeMicrophone();
   window.clearInterval(transcriptTimer);
-  asrSocket?.send(JSON.stringify({ type: 'stop' }));
   showError('');
-  if (!hasAsrEndpoint || !transcriptText.textContent || transcriptText.textContent.startsWith('Menunggu transkrip')) {
-    transcriptText.textContent = activeDemo.text;
+  if (asrSocket) {
+    setPhase('finalizing');
+    if (asrSocket.send(JSON.stringify({ type: 'stop' }))) watchAsr('Transkrip belum diterima. Coba lagi.');
+    else failAsr('Koneksi WebSocket ASR terputus.');
+    return;
   }
+  transcriptText.textContent = activeDemo.text;
   setPhase('review');
   action.focus();
 }
 
 function confirmTranscript() {
-  const question = phase === 'editing' ? input.value.trim() : transcriptText.textContent;
+  const question = (phase === 'editing' ? input.value : transcriptText.textContent).trim();
   if (!question) return;
+  showError('');
   transcriptText.textContent = question;
   setPhase('processing');
   if (asrSocket) {
-    pendingQuery = true;
-    if (!asrSocket.send(JSON.stringify({ type: 'query', text: question }))) {
-      pendingQuery = false;
-      showError('WebSocket ASR terputus. Periksa VITE_ASR_WS_URL dan server.');
-      setPhase('review');
-    }
+    pendingQueryId = ++nextQueryId;
+    if (asrSocket.send(JSON.stringify({ type: 'query', query_id: pendingQueryId, text: question }))) {
+      watchAsr('Jawaban server belum diterima. Coba lagi.');
+    } else failAsr('Koneksi WebSocket ASR terputus.');
     return;
   }
   resultTimer = window.setTimeout(() => {
@@ -425,9 +520,12 @@ function resetDemo() {
   window.clearInterval(transcriptTimer);
   window.clearTimeout(resultTimer);
   closeMicrophone();
-  asrSocket?.close();
-  asrSocket = undefined;
-  pendingQuery = false;
+  closeAsrSocket();
+  finalTranscripts.clear();
+  firstPartial.textContent = '-';
+  finalization.textContent = '-';
+  rtf.textContent = '-';
+  showAsrMode('simulated');
   stopReplyAudio();
   checkout.clear();
   reply.hidden = true;
@@ -446,7 +544,7 @@ function resetDemo() {
 
 action.addEventListener('click', () => {
   if (phase === 'ready') void startWithMic();
-  else if (phase === 'listening') finishDemo();
+  else if (phase === 'listening') finishSpeech();
   else if (phase === 'review' || phase === 'editing') confirmTranscript();
   else if (phase === 'result') {
     resetDemo();
@@ -457,6 +555,7 @@ action.addEventListener('click', () => {
 byId('edit-transcript').addEventListener('click', () => {
   input.value = transcriptText.textContent;
   setPhase('editing');
+  action.disabled = !input.value.trim();
   input.focus();
 });
 input.addEventListener('input', () => { action.disabled = !input.value.trim(); });

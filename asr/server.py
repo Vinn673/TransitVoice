@@ -232,15 +232,16 @@ async def ws_asr(ws: WebSocket):
                 elif kind == "ping":
                     await send({"type": "pong"})
                 elif kind == "query":
+                    query_id = cmd.get("query_id")
                     text = str(cmd.get("text", "")).strip()
                     if not text:
-                        await send({"type": "error", "message": "teks pertanyaan kosong"})
+                        await send({"type": "error", "query_id": query_id, "message": "teks pertanyaan kosong"})
                         continue
                     try:
                         nlu_result = await loop.run_in_executor(NLU_EXEC, respond, text)
-                        await send({"type": "response", "text": text, **nlu_result})
+                        await send({"type": "response", "query_id": query_id, "text": text, **nlu_result})
                     except Exception as e:
-                        await send({"type": "nlu_error", "message": f"Pemrosesan NLU gagal: {e}"})
+                        await send({"type": "nlu_error", "query_id": query_id, "message": f"Pemrosesan NLU gagal: {e}"})
                 else:
                     await send({"type": "error", "message": f"tipe tidak dikenal: {kind}"})
     except Exception as e:
