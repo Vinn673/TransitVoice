@@ -15,7 +15,7 @@ export function microphoneMessage(error) {
   }
 }
 
-export async function openMicrophone(onLevel, onEnded) {
+export async function openMicrophone(onLevel, onEnded, onAudio = () => {}) {
   if (!navigator.mediaDevices?.getUserMedia || !window.AudioContext) {
     throw new DOMException('Microphone unavailable', 'NotSupportedError');
   }
@@ -28,6 +28,8 @@ export async function openMicrophone(onLevel, onEnded) {
   let frame;
   let source;
   let analyser;
+  let processor;
+  let silentGain;
   let closed = false;
   const tracks = stream.getTracks();
   const close = () => {
@@ -40,6 +42,8 @@ export async function openMicrophone(onLevel, onEnded) {
     }
     source?.disconnect();
     analyser?.disconnect();
+    processor?.disconnect();
+    silentGain?.disconnect();
     if (context && context.state !== 'closed') void context.close().catch(() => {});
   };
 
@@ -50,6 +54,22 @@ export async function openMicrophone(onLevel, onEnded) {
     analyser = context.createAnalyser();
     analyser.fftSize = 1024;
     source.connect(analyser);
+    processor = context.createScriptProcessor(4096, 1, 1);
+    silentGain = context.createGain();
+    silentGain.gain.value = 0;
+    processor.onaudioprocess = (event) => {
+      const input = event.inputBuffer.getChannelData(0);
+      const ratio = context.sampleRate / 16000;
+      const output = new Int16Array(Math.floor(input.length / ratio));
+      for (let i = 0; i < output.length; i++) {
+        const sample = input[Math.floor(i * ratio)];
+        output[i] = Math.max(-1, Math.min(1, sample)) * 0x7fff;
+      }
+      if (output.length) onAudio(output.buffer);
+    };
+    source.connect(processor);
+    processor.connect(silentGain);
+    silentGain.connect(context.destination);
     for (const track of tracks) track.addEventListener('ended', onEnded);
 
     const samples = new Float32Array(analyser.fftSize);

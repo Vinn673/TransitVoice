@@ -4,6 +4,7 @@ import QRCode from 'qrcode';
 import { microphoneMessage, openMicrophone } from '../shared/microphone.js';
 import { demoScenarios, findDemoReply } from '../services/mock-data.js';
 import { fetchReplyAudio, hasTtsEndpoint } from '../services/tts.js';
+import { connectSpeechSocket, hasAsrEndpoint } from '../services/websocket.js';
 import { IDLE_TIMEOUT_SECONDS, kioskOptions } from './config.js';
 import { createCheckout } from './checkout.js';
 
@@ -65,6 +66,8 @@ let shownWords = 0;
 let microphoneAttempt = 0;
 let audioRequest;
 let audioUrl;
+let asrSocket;
+let pendingQuery = false;
 
 const checkout = createCheckout({
   renderTicket,
@@ -285,6 +288,36 @@ function startDemo() {
   }, 480);
 }
 
+function renderResponse(response) {
+  const ticket = response.results?.find((item) => item.type === 'ticket');
+  if (ticket && kioskOptions.mode === 'uji') {
+    setPhase('result');
+    checkout.confirmForTest(ticket, response.results.filter((item) => item.type === 'route'));
+    return;
+  }
+  resultContent.replaceChildren(...(response.results ?? []).map((item) => renderTicket(item)));
+  replyText.textContent = response.answer ?? 'Jawaban server kosong.';
+  reply.hidden = false;
+  setPhase('result');
+  action.focus();
+  void playReplyAudio(replyText.textContent);
+}
+
+function handleAsrMessage(message) {
+  if (message.type === 'partial' && phase === 'listening' && message.text) {
+    transcriptText.textContent = message.text;
+  } else if (message.type === 'final' && message.text && phase === 'listening') {
+    transcriptText.textContent = message.text;
+  } else if (message.type === 'response' && pendingQuery) {
+    pendingQuery = false;
+    renderResponse(message);
+  } else if (message.type === 'nlu_error' || message.type === 'error') {
+    pendingQuery = false;
+    showError(message.message ?? 'Server ASR mengalami masalah.');
+    if (phase === 'processing') setPhase('review');
+  }
+}
+
 async function startWithMic() {
   const attempt = ++microphoneAttempt;
   showError('');
@@ -292,6 +325,20 @@ async function startWithMic() {
   setPhase('opening');
 
   try {
+    if (hasAsrEndpoint) await new Promise((resolve, reject) => {
+      const timeout = window.setTimeout(() => reject(new Error('Koneksi WebSocket ASR timeout.')), 5000);
+      asrSocket = connectSpeechSocket({
+        decodeMessage: (data) => JSON.parse(data),
+        onOpen: () => {
+          asrSocket.send(JSON.stringify({ type: 'start' }));
+          window.clearTimeout(timeout);
+          resolve();
+        },
+        onClose: () => { if (phase === 'listening') showError('Koneksi ASR terputus.'); },
+        onMessage: handleAsrMessage,
+        onError: (error) => { window.clearTimeout(timeout); reject(error); },
+      });
+    });
     const opened = await openMicrophone(
       (value) => { meter.value = value; },
       () => {
@@ -301,6 +348,7 @@ async function startWithMic() {
         showError('Mikrofon terputus. Sesi ini tetap bisa diselesaikan sebagai simulasi.');
         footnote.textContent = 'Mode simulasi tanpa mikrofon';
       },
+      (payload) => asrSocket?.send(payload),
     );
     if (attempt !== microphoneAttempt) {
       opened.close();
@@ -308,11 +356,22 @@ async function startWithMic() {
     }
     microphone = opened;
     footnote.textContent = 'Audio tetap di browser.';
-    startDemo();
+    if (!hasAsrEndpoint) {
+      startDemo();
+      return;
+    }
+    activeDemo = demoScenarios[selectedService];
+    transcriptText.textContent = 'Menunggu transkrip dari server…';
+    setPhase('listening');
+    action.focus();
   } catch (error) {
     if (attempt !== microphoneAttempt) return;
     setPhase('ready');
-    showError(microphoneMessage(error));
+    asrSocket?.close();
+    asrSocket = undefined;
+    showError(hasAsrEndpoint && error.message?.includes('WebSocket')
+      ? error.message
+      : microphoneMessage(error));
     fallback.hidden = false;
     fallback.focus();
   }
@@ -321,8 +380,11 @@ async function startWithMic() {
 function finishDemo() {
   closeMicrophone();
   window.clearInterval(transcriptTimer);
+  asrSocket?.send(JSON.stringify({ type: 'stop' }));
   showError('');
-  transcriptText.textContent = activeDemo.text;
+  if (!hasAsrEndpoint || !transcriptText.textContent || transcriptText.textContent.startsWith('Menunggu transkrip')) {
+    transcriptText.textContent = activeDemo.text;
+  }
   setPhase('review');
   action.focus();
 }
@@ -332,6 +394,15 @@ function confirmTranscript() {
   if (!question) return;
   transcriptText.textContent = question;
   setPhase('processing');
+  if (asrSocket) {
+    pendingQuery = true;
+    if (!asrSocket.send(JSON.stringify({ type: 'query', text: question }))) {
+      pendingQuery = false;
+      showError('WebSocket ASR terputus. Periksa VITE_ASR_WS_URL dan server.');
+      setPhase('review');
+    }
+    return;
+  }
   resultTimer = window.setTimeout(() => {
     const response = findDemoReply(question);
     const ticket = response.results.find((item) => item.type === 'ticket');
@@ -354,6 +425,9 @@ function resetDemo() {
   window.clearInterval(transcriptTimer);
   window.clearTimeout(resultTimer);
   closeMicrophone();
+  asrSocket?.close();
+  asrSocket = undefined;
+  pendingQuery = false;
   stopReplyAudio();
   checkout.clear();
   reply.hidden = true;

@@ -24,7 +24,7 @@ npm run preview
 
 Pada hasil tiket dengan QR, tekan **Saya sudah bayar** untuk memulai verifikasi simulasi. Setelah itu kamu bisa mencoba cetak tiket, kirim tiket ke alamat email yang diketik, atau keduanya. Semua langkah berjalan lokal sebagai simulasi. **Selesai** membuka layar terima kasih, lalu kiosk kembali ke awal. Tiket dan alamat email hanya dipakai selama sesi dan dihapus saat reset.
 
-Mikrofon browser dan indikator level suara bekerja di demo. Transkrip dan jawaban masih berasal dari data contoh. Untuk mencoba koreksi yang menghasilkan jawaban berbeda, pilih **Edit teks** dan ketik `Dari Dukuh Atas ke Halim`. Balasan suara diputar otomatis saat endpoint Piper sudah terhubung. Jika browser memblokir autoplay, tombol **Dengarkan jawaban** akan muncul. Jadwal, tarif, dan QR checkout juga berlabel simulasi. Latency dan RTF aktual tersedia setelah aplikasi terintegrasi dengan ASR lokal. Tim merekam dataset dari HP masing-masing.
+Tanpa `VITE_ASR_WS_URL`, mikrofon dan transkrip demo memakai data contoh. Dengan URL tersebut, audio dikirim ke server ASR lokal dan transkrip yang diedit dikirim kembali untuk dihitung oleh NLU. Untuk mencoba koreksi di mode demo, pilih **Edit teks** dan ketik `Dari Dukuh Atas ke Halim`. Balasan suara diputar otomatis saat endpoint Piper sudah terhubung. Jika browser memblokir autoplay, tombol **Dengarkan jawaban** akan muncul. Jadwal, tarif, dan QR checkout berlabel simulasi. Tim merekam dataset dari HP masing-masing.
 
 | Parameter | Fungsi |
 | --- | --- |
@@ -47,8 +47,25 @@ Mikrofon browser dan indikator level suara bekerja di demo. Transkrip dan jawaba
 ## Integrasi berikutnya
 
 1. **Orang 1** menyediakan alamat WebSocket ASR lokal, format kiriman audio, dan contoh pesan transkrip parsial, transkrip final, serta metrik.
-2. **Orang 2** menyambungkan sesi mikrofon ke klien WebSocket dan menampilkan respons ASR. Simpan alamat lokal di `.env.local` dengan nama `VITE_ASR_WS_URL` saat integrasi. Variabel ini hanya memberi alamat ke modul klien. Alur kiosk saat ini masih memakai data demo.
+2. **Orang 2** menyambungkan sesi mikrofon ke klien WebSocket dan menampilkan respons ASR. Frontend mengirim audio PCM signed 16-bit, mono, 16 kHz ke `VITE_ASR_WS_URL` (contoh: `ws://127.0.0.1:8000/ws/asr`). Setelah transkrip diperiksa, frontend mengirim `{ "type": "query", "text": "..." }` untuk menghitung ulang hasil NLU dari teks yang sudah diedit. Tanpa URL ini, kiosk tetap berjalan dalam mode demo.
 3. **Orang 3** menyediakan keluaran logika rute dan tiket. Frontend memakai keluaran itu untuk menampilkan hasil sesuai permintaan pengguna.
 4. Untuk TTS, sepakati URL layanan Piper dengan tim backend. Frontend membaca `VITE_TTS_URL` dari `.env.local` dan mengirim `POST` dengan JSON `{ "text": "isi jawaban" }`. Endpoint mengembalikan audio WAV dengan `Content-Type: audio/wav`. Jika endpoint memakai origin yang berbeda, backend perlu mengizinkan origin kiosk lewat CORS. Restart Vite setelah mengganti variabel.
 
 Uji integrasi dengan ucapan panjang. Transkrip parsial harus tampil dan berubah ketika pengguna masih bicara.
+
+## Menjalankan backend ASR lokal
+
+Dari root proyek, pasang dependensi Python:
+
+```sh
+python -m pip install -r asr/requirements.txt
+python -m pip install -r logic/requirements.txt
+```
+
+Lalu jalankan server dalam mode mock untuk memeriksa koneksi tanpa memuat model Whisper:
+
+```sh
+python -m asr.server --mock
+```
+
+Untuk ASR sungguhan, hilangkan `--mock`. Buat `.env.local` di root proyek dengan isi `VITE_ASR_WS_URL=ws://127.0.0.1:8000/ws/asr`, lalu restart Vite. Model Whisper akan dimuat saat server mulai.

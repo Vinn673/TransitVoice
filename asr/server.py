@@ -14,9 +14,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel
 
-import asr_eval
+from asr import asr_eval
 from logic.intent_slot import respond
-from vad_stream import SR, StreamingSileroVAD, UtteranceSegmenter, pcm16_to_float32, transcribe_audio
+from asr.vad_stream import SR, StreamingSileroVAD, UtteranceSegmenter, pcm16_to_float32, transcribe_audio
 
 ASR_PROMPT = (
     "RailTalk, BNI City, Soekarno-Hatta, Dukuh Atas, "
@@ -231,6 +231,16 @@ async def ws_asr(ws: WebSocket):
                     await send({"type": "reset_done"})
                 elif kind == "ping":
                     await send({"type": "pong"})
+                elif kind == "query":
+                    text = str(cmd.get("text", "")).strip()
+                    if not text:
+                        await send({"type": "error", "message": "teks pertanyaan kosong"})
+                        continue
+                    try:
+                        nlu_result = await loop.run_in_executor(NLU_EXEC, respond, text)
+                        await send({"type": "response", "text": text, **nlu_result})
+                    except Exception as e:
+                        await send({"type": "nlu_error", "message": f"Pemrosesan NLU gagal: {e}"})
                 else:
                     await send({"type": "error", "message": f"tipe tidak dikenal: {kind}"})
     except Exception as e:

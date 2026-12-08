@@ -4,7 +4,10 @@ from typing import Optional, Union
 
 import numpy as np
 
-from vad_stream import SR, UtteranceSegmenter, run_file, transcribe_audio
+try:
+    from .vad_stream import SR, UtteranceSegmenter, run_file, transcribe_audio
+except ImportError:  # Support the standalone evaluation scripts run from asr/.
+    from vad_stream import SR, UtteranceSegmenter, run_file, transcribe_audio
 
 WAV2VEC_DEFAULT = "indonesian-nlp/wav2vec2-large-xlsr-indonesian"
 
