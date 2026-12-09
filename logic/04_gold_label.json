@@ -1,6 +1,6 @@
 {
   "meta": {
-    "status": "DRAF. Ditulis manual dari arti kalimat di 03_kalimat.json (versi tim, sama dengan metadata.csv Orang 4), bukan dari keluaran program. 9 kalimat (K03, K11, K13, K14, K15, K17, K19, K21, K24) ditulis ulang 8 Des setelah pindah dari versi docx ke versi tim. Perlu disepakati dengan Orang 4.",
+    "status": "Acuan evaluasi bersama Orang 4. Ditulis manual dari arti kalimat di 03_kalimat.json (versi tim, sama dengan metadata.csv Orang 4), bukan dari keluaran program. 9 kalimat (K03, K11, K13, K14, K15, K17, K19, K21, K24) ditulis ulang 8 Des setelah pindah dari versi docx ke versi tim. K25 diputuskan 9 Des: asal dukuh atas.",
     "intent": [
       "pesan_tiket",
       "tanya_jadwal",
@@ -233,7 +233,7 @@
         {"intent": "pesan_tiket", "asal": "dukuh atas", "tujuan": null, "jumlah": 2, "jam": "18:00"},
         {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": "manggarai", "jumlah": null, "jam": null}
       ],
-      "catatan": "Asal ditulis dukuh atas sesuai ucapan ('di dukuh atas'). PERLU DIPUTUSKAN dengan Orang 4: dukuh atas atau bni city. Asal klausa kedua diwarisi."
+      "catatan": "Asal dukuh atas sesuai ucapan ('di dukuh atas'), bukan bni city (diputuskan 9 Des). Asal klausa kedua diwarisi."
     }
   ]
 }

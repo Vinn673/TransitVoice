@@ -3,7 +3,7 @@ import sys
 from datetime import datetime
 
 from ..data_kereta import FOLDER, GRAPH, ALIAS_MAP, KB, count_stations
-from ..intent_slot import NORMALIZER_SOURCE, process_query, respond
+from ..intent_slot import NORMALIZER_SOURCE, SLOT_KEYS, process_query, respond
 
 SENTENCES = json.loads((FOLDER / "03_kalimat.json").read_text(encoding="utf-8"))["kalimat"]
 GOLD = {x["id"]: x for x in json.loads((FOLDER / "04_gold_label.json").read_text(encoding="utf-8"))["label"]}
@@ -36,6 +36,7 @@ def main():
     selected = {a.upper() for a in sys.argv[1:] if not a.startswith("--")}
     print(f"normalizer: {NORMALIZER_SOURCE}")
     problems = []
+    intent_hits = intent_total = slot_hits = slot_total = 0
     for k in SENTENCES:
         if selected and k["id"] not in selected:
             continue
@@ -51,14 +52,22 @@ def main():
             print(f"   kartu  : {r['type']} | {r['kind']} | {r['from']} -> {r['to']} | "
                   f"{r.get('departure') or r.get('detail')} | {r.get('total') or r.get('fare')}")
         q = process_query(k["teks"])
+        for i, g in enumerate(GOLD[k["id"]]["frames"]):
+            p = q["frames"][i] if i < len(q["frames"]) else {}
+            intent_hits += p.get("intent") == g["intent"]
+            slot_hits += sum(p.get(s) == g[s] for s in SLOT_KEYS)
+            intent_total, slot_total = intent_total + 1, slot_total + len(SLOT_KEYS)
         beda_gold = [x for x in ("intents", "slots", "frames") if q[x] != GOLD[k["id"]][x]]
         if beda_gold:
             print(f"   beda dengan gold: {beda_gold}")
         if (any(f["intent"] is None for f in h["nlu"]["frames"]) or not h["results"]
                 or "Maaf" in h["answer"] or beda_gold):
             problems.append(k["id"])
+    if not show_json and intent_total:
+        print(f"\nAkurasi terhadap gold (teks bersih): intent {intent_hits}/{intent_total} "
+              f"({intent_hits / intent_total:.0%}), slot {slot_hits}/{slot_total} ({slot_hits / slot_total:.0%})")
     if not show_json:
-        print(f"\nRingkasan: {len(problems)} kalimat bermasalah {problems}")
+        print(f"Ringkasan: {len(problems)} kalimat bermasalah {problems}")
 
 
 if __name__ == "__main__":

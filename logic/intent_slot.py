@@ -56,7 +56,7 @@ SCHEDULE = KB["jadwal_ka_bandara"]
 
 UNIT = "satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan"
 NUMBER_RE = rf"(?:(?:{UNIT}) (?:belas|puluh(?: (?:{UNIT}))?|ratus)|sepuluh|sebelas|seratus|{UNIT}|nol)"
-TIME_DIGITS = re.compile(r"\b(?:jam|pukul) (\d{1,2})(?:[.:](\d{2}))?\b", re.IGNORECASE)
+TIME_DIGITS = re.compile(r"\b(?:jam|pukul) (\d{1,2})(?:[.:](\d{2}))?\b(?: (pagi|siang|sore|malam)\b)?", re.IGNORECASE)
 
 
 def words_to_number(words):
@@ -88,7 +88,8 @@ def _time_digits(m):
     else:
         words = number_to_words(h12)
     if 0 < hour <= 12:
-        return f"jam {words}"
+        return f"jam {words} {m.group(3).lower()}" if m.group(3) else f"jam {words}"
+    # format 24 jam sudah pasti, jadi "sore"/"malam" yang ikut diucapkan tidak ditulis dua kali
     period = "pagi" if hour < 11 else "siang" if hour < 15 else "sore" if hour < 19 else "malam"
     return f"jam {words} {period}"
 
