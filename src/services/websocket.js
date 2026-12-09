@@ -1,5 +1,6 @@
 // The backend team supplies the URL and the wire format.
 const configuredUrl = import.meta.env.VITE_ASR_WS_URL;
+export const hasAsrEndpoint = Boolean(configuredUrl);
 
 export function connectSpeechSocket({
   url = configuredUrl,

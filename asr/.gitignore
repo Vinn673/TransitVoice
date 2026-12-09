@@ -1,0 +1,11 @@
+dataset_spk01/
+voices/
+tts_out/
+__pycache__/
+.venv/
+poc_hasil.csv
+*.onnx
+*.onnx.json
+*.wav
+*.mp3
+*.mp4
