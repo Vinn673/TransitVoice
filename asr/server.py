@@ -29,7 +29,7 @@ CFG = {
     "model": "small",
     "beam": 1,
     "prompt": ASR_PROMPT,
-    "partial_every_s": None,
+    "partial_every_s": 1.0,
     "end_silence_ms": 700,
     "voice": "voices/id_ID-news_tts-medium.onnx"
 }
@@ -307,7 +307,7 @@ def main():
     ap.add_argument("--model", default="small")
     ap.add_argument("--beam", type=int, default=1)
     ap.add_argument("--prompt", default=ASR_PROMPT)
-    ap.add_argument("--partial-every", type=float, default=None)
+    ap.add_argument("--partial-every", type=float, default=1.0)
     ap.add_argument("--end-silence-ms", type=int, default=700)
     ap.add_argument("--voice", default=CFG["voice"])
     a = ap.parse_args()
