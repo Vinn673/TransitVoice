@@ -1,0 +1,62 @@
+HASIL VAD STREAMING (Silero) -- RailTalk / TransitVoice (O1: ASR Engineer)
+Tanggal run: Jumat, 4 Des 2026
+Skrip: asr/vad_stream.py
+Lingkungan: i5-1235U, 15.6 GB RAM, Windows 11, Python 3.12.4, faster-whisper 1.2.1
+            (small, int8, beam 1, tanpa initial_prompt), charger terpasang.
+
+======================================================================
+1. PARAMETER VAD (default)
+======================================================================
+threshold 0.5 | neg_threshold 0.35 | end_silence 700 ms | pre_roll 300 ms | tail 200 ms
+min_speech 250 ms | max_utterance 20 s | partial: mati
+VAD memakai model silero_vad_v6.onnx bawaan paket faster-whisper (tanpa torch).
+Frame 512 sampel (32 ms), state dibawa antar-chunk.
+
+======================================================================
+2. VALIDASI DETEKSI UCAPAN
+======================================================================
+Perintah: python vad_stream.py dataset_spk01/*.mp4 | grep "ucapan terdeteksi" | sort | uniq -c
+Hasil   : 35 file -> 35 file menghasilkan tepat 1 ucapan terdeteksi.
+Cek ucapan yang dipaksa berhenti / dibuang (grep "max_length|discarded|stream_end"):
+          [ISI: hasil perintah itu; harus kosong]
+Batasan : hanya rekaman bersih, 1 pembicara (spk01). Rekaman ber-noise (E1, SNR 15 dan 5 dB)
+          BELUM diuji; threshold dan end_silence mungkin perlu disetel ulang.
+
+======================================================================
+3. LATENCY FINALISASI (python vad_stream.py --transcribe --beam 1)
+======================================================================
+file               durasi ucapan  suara   proses final  RTF    jeda total setelah berhenti bicara
+                                                                (0.70 s endpoint + proses)
+spk01_k01_normal       5.38 s     4.80 s     3.28 s     0.61     3.98 s
+spk01_k21_normal      11.01 s    10.24 s     3.37 s     0.31     4.07 s
+spk01_k25_normal      11.58 s    10.05 s     3.70 s     0.32     4.40 s
+spk01_k01_cepat        4.42 s     3.87 s     3.09 s     0.70     3.79 s
+
+Catatan:
+- Waktu proses final relatif datar (3.1-3.7 s) walau durasi ucapan 4.4-11.6 s.
+- Semua RTF < 1.0, termasuk k01_cepat (0.70). Pada PoC tanpa VAD, k01_cepat berkisar 0.90-1.23.
+  Penyebabnya belum dipastikan (audio dipotong VAD, kondisi CPU berbeda, atau variasi biasa);
+  1 kali jalan per file.
+- Jeda total yang dirasakan user setelah selesai bicara sekitar 3.8-4.4 s.
+
+======================================================================
+4. TRANSKRIP (tanpa initial_prompt)
+======================================================================
+k01_normal: pesan dua tiket kereta bandara dari bayan ICT ke Sukarno Hata jam setengah lima sore
+k21_normal: Saya mau pesan dua tiket kereta bandara dari BNICT kesukarnuh hati jam setengah 5 sore
+            dan setelah itu tanya kereta bandara terakhir dari bandara ke BNICT jam berapa
+k25_normal: saya baru turun dari MRT di Dukuh Atas mau beli tiket kereta bandara dua orang jam 6
+            sore, terus tanya juga kalau mau ke stasiun Magarae naik KRL, tarifnya berapa?
+k01_cepat : pesan dua tiket kereta bandara dari BNICT ke Suar Nuhata jam setengah lima sore
+- Nama tempat tetap salah ("BNI City", "Soekarno-Hatta", "Manggarai"): perlu initial_prompt
+  dengan daftar resmi (E3a) dan koreksi RapidFuzz (O3).
+- Format angka bervariasi ("setengah 5", "jam 6", "dua orang" vs "2 orang" pada run lain):
+  Text Normalizer O4 harus menangani.
+
+======================================================================
+5. KESIMPULAN SEMENTARA
+======================================================================
+- Segmentasi VAD berfungsi pada rekaman bersih (35/35). Finalisasi berbasis VAD dipilih
+  karena transkrip ulang buffer tiap 1 detik tidak kuat real-time pada CPU ini.
+- Jeda total sekitar 4 detik setelah user selesai bicara; UI perlu status "Memproses...".
+- Belum diuji: audio ber-noise, banyak pembicara, mic berbeda, dan streaming nyata lewat WebSocket.
