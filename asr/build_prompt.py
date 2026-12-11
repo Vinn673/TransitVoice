@@ -28,7 +28,7 @@ saya baru sampai di dukuh atas bawa dua koper mau ke bandara soekarno hatta naik
 kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke depok naik krl transitnya di mana tolong jelaskan sekalian
 saya baru turun dari mrt di dukuh atas mau beli tiket kereta bandara dua orang jam enam sore terus tanya juga kalau mau ke stasiun manggarai naik krl tarifnya berapa""".split("\n")
 
-MAX_CHARS = 500 
+MAX_CHARS = 1000 
 
 
 def toks(s):
@@ -54,7 +54,7 @@ def load_names(path):
 
 
 def build(names):
-    return " ".join(names)
+    return ", ".join(names)
 
 
 def leak_check(prompt, names):
@@ -92,5 +92,5 @@ if __name__ == "__main__":
     print(f"{len(names)} nama, {len(prompt)} karakter")
     print("Cek kebocoran:")
     ok = leak_check(prompt, names)
-    Path("prompt_stasiun.txt").write_text(prompt, encoding="utf-8")
+    Path("prompt_stasiun.txt").write_text(prompt + "\n", encoding="utf-8")
     print("Prompt ->", "prompt_stasiun.txt", "| status:", "AMAN" if ok else "PERIKSA")

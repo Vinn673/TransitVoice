@@ -4,6 +4,7 @@ import io
 import json
 import re
 import time
+from pathlib import Path
 import wave
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
@@ -18,18 +19,15 @@ from asr import asr_eval
 from logic.intent_slot import respond
 from asr.vad_stream import SR, StreamingSileroVAD, UtteranceSegmenter, pcm16_to_float32, transcribe_audio
 
-ASR_PROMPT = (
-    "RailTalk, BNI City, Soekarno-Hatta, Dukuh Atas, "
-    "Sudirman, Tangerang, Bogor, Bekasi, Depok, Halim, "
-    "KRL, MRT, LRT, Kereta Bandara, QRIS."
-)
+PROMPT_PATH = Path(__file__).with_name("prompt_stasiun.txt")
+ASR_PROMPT = PROMPT_PATH.read_text(encoding="utf-8").strip()
 
 CFG = {
     "mock": False,
     "model": "small",
     "beam": 1,
     "prompt": ASR_PROMPT,
-    "partial_every_s": None,
+    "partial_every_s": 1.0,
     "end_silence_ms": 700,
     "voice": "voices/id_ID-news_tts-medium.onnx"
 }
@@ -308,7 +306,7 @@ def main():
     ap.add_argument("--model", default="small")
     ap.add_argument("--beam", type=int, default=1)
     ap.add_argument("--prompt", default=ASR_PROMPT)
-    ap.add_argument("--partial-every", type=float, default=None)
+    ap.add_argument("--partial-every", type=float, default=1.0)
     ap.add_argument("--end-silence-ms", type=int, default=700)
     ap.add_argument("--voice", default=CFG["voice"])
     a = ap.parse_args()
