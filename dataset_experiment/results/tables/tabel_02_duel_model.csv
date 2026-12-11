@@ -1,0 +1,7 @@
+Kondisi,Model,WER_Corpus_%,CER_Mean_%,S,D,I,Intent_Acc_%,Slot_Acc_%,NonNull_F1_%,RTF_Mean
+Bersih (Normal),Faster-Whisper (Small),23.77,7.49,264,97,24,90.5,62.0,51.14,0.185
+Bersih (Normal),Wav2Vec 2.0 (CTC),33.4,12.19,448,62,31,77.0,52.5,33.81,0.238
+Station Noise 5 dB,Faster-Whisper (Small),28.21,10.07,339,92,26,79.5,55.88,40.54,0.183
+Station Noise 5 dB,Wav2Vec 2.0 (CTC),43.64,17.81,583,96,28,62.0,44.75,18.13,0.222
+Babble Noise 5 dB,Faster-Whisper (Small),31.73,12.05,397,90,27,78.5,53.75,36.09,0.179
+Babble Noise 5 dB,Wav2Vec 2.0 (CTC),48.09,19.73,641,112,26,46.5,39.88,8.8,0.187

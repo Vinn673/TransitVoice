@@ -1,0 +1,13 @@
+Jenis,Skenario,N,WER_Corpus_%,Intent_Acc_%,NonNull_F1_%
+Tiket,baseline,40,30.97,80.0,55.5
+Tiket,e3c_prompt_fuzzy,40,9.2,67.5,85.25
+Tiket,e1_babble_snr5,40,34.51,67.5,41.25
+Tiket,wav2vec_baseline,40,36.28,65.0,35.83
+Rute,baseline,40,24.31,100.0,40.0
+Rute,e3c_prompt_fuzzy,40,10.59,100.0,99.17
+Rute,e1_babble_snr5,40,34.51,95.0,26.67
+Rute,wav2vec_baseline,40,38.63,87.5,24.17
+Panjang,baseline,20,15.78,92.5,64.72
+Panjang,e3c_prompt_fuzzy,20,5.69,92.5,95.51
+Panjang,e1_babble_snr5,20,26.24,67.5,44.63
+Panjang,wav2vec_baseline,20,25.5,80.0,49.06
