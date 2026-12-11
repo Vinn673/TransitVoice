@@ -69,16 +69,15 @@ def audit_dataset(dataset_dir: Path):
     missing_stems = sorted(expected_stems - found_valid_stems)
     duplicates = {s: paths for s, paths in stem_to_paths.items() if len(paths) > 1}
 
-    print("=== RINGKASAN DATASET RAW ===")
     print(f"Folder         : {dataset_dir.resolve()}")
     print(f"Total file     : {len(files)} (Target: {len(expected_stems)})")
     print(f"Valid & unik   : {len(found_valid_stems)}/{len(expected_stems)}")
 
-    print("\n=== EKSTENSI ===")
+    print("\nEKSTENSI")
     for ext, count in ext_counter.most_common():
         print(f"  {ext:<15}: {count} file")
-
-    print("\n=== KETERANGAN PER SPEAKER ===")
+        
+    print()
     print(f"  {'Speaker':<8} | {'Normal':<8} | {'Cepat':<8} | {'Total':<8} | Status")
     print("  " + "-" * 50)
     for spk in SPEAKERS:

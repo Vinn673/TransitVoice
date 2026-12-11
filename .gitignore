@@ -18,3 +18,4 @@ spk[0-9][0-9]_k[0-9][0-9]_*.*
 .env
 .env.*
 !.env.example
+__pycache__/
