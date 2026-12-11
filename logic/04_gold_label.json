@@ -1,6 +1,6 @@
 {
   "meta": {
-    "status": "Acuan evaluasi bersama Orang 4. Ditulis manual dari arti kalimat di 03_kalimat.json (versi tim, sama dengan metadata.csv Orang 4), bukan dari keluaran program. 9 kalimat (K03, K11, K13, K14, K15, K17, K19, K21, K24) ditulis ulang 8 Des setelah pindah dari versi docx ke versi tim. K25 diputuskan 9 Des: asal dukuh atas.",
+    "status": "Acuan evaluasi bersama Orang 4. Ditulis manual dari arti kalimat di 03_kalimat.json, bukan dari keluaran program.",
     "intent": [
       "pesan_tiket",
       "tanya_jadwal",
@@ -84,8 +84,7 @@
       "slots": {"asal": "bni city", "tujuan": "soekarno hatta", "jumlah": 1, "jam": "paling_pagi"},
       "frames": [
         {"intent": "pesan_tiket", "asal": "bni city", "tujuan": "soekarno hatta", "jumlah": 1, "jam": "paling_pagi"}
-      ],
-      "catatan": "paling_pagi adalah nilai khusus untuk 'kereta paling pagi'."
+      ]
     },
     {
       "id": "K09",
@@ -117,8 +116,7 @@
       "slots": {"asal": "dukuh atas", "tujuan": "bekasi", "jumlah": null, "jam": null},
       "frames": [
         {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": "bekasi", "jumlah": null, "jam": null}
-      ],
-      "catatan": "Slot tujuan ditulis sesuai yang diucapkan (bekasi). Pemetaan ke LRT Bekasi Barat adalah tugas pencarian rute, bukan slot."
+      ]
     },
     {
       "id": "K13",
@@ -142,8 +140,7 @@
       "slots": {"asal": "dukuh atas", "tujuan": "bundaran hi", "jumlah": null, "jam": null},
       "frames": [
         {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": "bundaran hi", "jumlah": null, "jam": null}
-      ],
-      "catatan": "Grand Indonesia bukan stasiun; ditulis stasiun terdekatnya, bundaran hi (nama baku di 02_jaringan_kereta.json)."
+      ]
     },
     {
       "id": "K16",
@@ -183,8 +180,7 @@
       "slots": {"asal": "dukuh atas", "tujuan": null, "jumlah": null, "jam": null},
       "frames": [
         {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": null, "jumlah": null, "jam": null}
-      ],
-      "catatan": "Yang ditanyakan adalah transfer MRT ke LRT di kawasan yang sama. 'lrt jabodebek' bukan nama stasiun, jadi tujuan null."
+      ]
     },
     {
       "id": "K21",
@@ -193,8 +189,7 @@
       "frames": [
         {"intent": "pesan_tiket", "asal": "bni city", "tujuan": "soekarno hatta", "jumlah": 2, "jam": "16:30"},
         {"intent": "tanya_jadwal", "asal": "soekarno hatta", "tujuan": "bni city", "jumlah": null, "jam": "terakhir"}
-      ],
-      "catatan": "Klausa kedua: 'dari bandara' ditulis soekarno hatta, 'terakhir' ditulis jam = terakhir."
+      ]
     },
     {
       "id": "K22",
@@ -203,8 +198,7 @@
       "frames": [
         {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": "blok m", "jumlah": null, "jam": null},
         {"intent": "pesan_tiket", "asal": null, "tujuan": null, "jumlah": 1, "jam": "20:00"}
-      ],
-      "catatan": "Klausa tiket tidak menyebut asal, jadi asal null (asal tidak diwarisi untuk tiket)."
+      ]
     },
     {
       "id": "K23",
@@ -212,8 +206,7 @@
       "slots": {"asal": "dukuh atas", "tujuan": "soekarno hatta", "jumlah": null, "jam": null},
       "frames": [
         {"intent": "tanya_jadwal", "asal": "dukuh atas", "tujuan": "soekarno hatta", "jumlah": null, "jam": null}
-      ],
-      "catatan": "jam null karena pengguna menanyakan jam (kereta terdekat), bukan menyebut jam."
+      ]
     },
     {
       "id": "K24",
@@ -222,8 +215,7 @@
       "frames": [
         {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": "bekasi", "jumlah": null, "jam": null},
         {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": "depok", "jumlah": null, "jam": null}
-      ],
-      "catatan": "Asal klausa kedua diwarisi dari klausa pertama (dukuh atas)."
+      ]
     },
     {
       "id": "K25",
@@ -232,8 +224,7 @@
       "frames": [
         {"intent": "pesan_tiket", "asal": "dukuh atas", "tujuan": null, "jumlah": 2, "jam": "18:00"},
         {"intent": "tanya_rute", "asal": "dukuh atas", "tujuan": "manggarai", "jumlah": null, "jam": null}
-      ],
-      "catatan": "Asal dukuh atas sesuai ucapan ('di dukuh atas'), bukan bni city (diputuskan 9 Des). Asal klausa kedua diwarisi."
+      ]
     }
   ]
 }

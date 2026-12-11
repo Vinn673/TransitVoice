@@ -3,7 +3,7 @@ import sys
 from datetime import datetime
 
 from ..data_kereta import FOLDER, GRAPH, ALIAS_MAP, KB, count_stations
-from ..intent_slot import NORMALIZER_SOURCE, SLOT_KEYS, process_query, respond
+from ..intent_slot import ANSWER_MAX, NORMALIZER_SOURCE, SLOT_KEYS, process_query, respond
 
 SENTENCES = json.loads((FOLDER / "03_kalimat.json").read_text(encoding="utf-8"))["kalimat"]
 GOLD = {x["id"]: x for x in json.loads((FOLDER / "04_gold_label.json").read_text(encoding="utf-8"))["label"]}
@@ -61,7 +61,7 @@ def main():
         if beda_gold:
             print(f"   beda dengan gold: {beda_gold}")
         if (any(f["intent"] is None for f in h["nlu"]["frames"]) or not h["results"]
-                or "Maaf" in h["answer"] or beda_gold):
+                or "Maaf" in h["answer"] or len(h["answer"]) > ANSWER_MAX or beda_gold):
             problems.append(k["id"])
     if not show_json and intent_total:
         print(f"\nAkurasi terhadap gold (teks bersih): intent {intent_hits}/{intent_total} "

@@ -64,7 +64,8 @@ DISPLAY_NAMES = {}
 def _add(name, alias=()):
     for n in [name, *alias]:
         ALIAS_MAP.setdefault(n, name)
-        ALIAS_MAP.setdefault(f"stasiun {n}", name)
+        if not n.startswith("stasiun "):
+            ALIAS_MAP.setdefault(f"stasiun {n}", name)
 
 
 HUB = set(KB["hub"]["alias"])

@@ -1,3 +1,4 @@
+import importlib.util
 import re
 import sys
 from datetime import datetime
@@ -36,11 +37,14 @@ def _fallback_normalize(text):
 
 
 def _load_normalizer():
-    for folder in (FOLDER.parent, FOLDER.parent.parent / "TV-dataset-evaluasi"):
-        if (folder / "normalizer.py").exists():
-            sys.path.insert(0, str(folder))
-            from normalizer import normalize_text
-            return normalize_text, str(folder / "normalizer.py")
+    # normalizer.py Orang 4 ada di sebelah salinan logic O4, atau di dataset_experiment pada repo utama.
+    # Dimuat lewat path file supaya sys.path tidak berubah dan paket asr/logic milik O4 tidak ikut terbaca.
+    for path in (FOLDER.parent / "normalizer.py", FOLDER.parent / "dataset_experiment" / "normalizer.py"):
+        if path.exists():
+            spec = importlib.util.spec_from_file_location("normalizer_orang4", path)
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.normalize_text, str(path)
     return _fallback_normalize, "cadangan internal (normalizer.py Orang 4 tidak ditemukan)"
 
 
@@ -51,6 +55,8 @@ BOOKING_WORDS = {"pesan", "pesankan", "beli", "booking"}
 ROUTE_WORDS = {"rute", "transit", "transitnya", "tarif", "tarifnya", "naik", "turun", "lama", "transfer"}
 CLAUSE_SEPARATORS = ["dan setelah itu", "lalu", "terus", "dan kalau"]
 MODE_LABELS = {"mrt": "MRT", "lrt": "LRT", "krl": "KRL", "ka_bandara": "KA Bandara", "jalan kaki": "jalan kaki"}
+ANSWER_MAX = 600  # batas teks endpoint /tts di server ASR
+ANSWER_MORE = "Rincian lainnya ada di layar."
 SCHEDULE = KB["jadwal_ka_bandara"]
 
 
@@ -102,6 +108,9 @@ def normalize(text, threshold=DEFAULT_THRESHOLD):
 
 def split_clauses(t):
     pattern = "|".join(re.escape(p) for p in CLAUSE_SEPARATORS)
+    # "dan" sebelum kata pesan/beli membuka permintaan baru, misalnya "... ke blok m dan pesan satu tiket ..."
+    booking = "|".join(sorted(BOOKING_WORDS))
+    pattern += rf"|dan(?= (?:(?:tolong|sekalian|juga|mau|saya) )*(?:{booking})\b)"
     return [b.strip() for b in re.split(rf"\b(?:{pattern})\b", t) if b.strip()]
 
 
@@ -392,13 +401,34 @@ def analyze(text, threshold=DEFAULT_THRESHOLD, now=None):
     return respond(text, threshold, now)["nlu"]
 
 
+def fit_answer(groups, limit=ANSWER_MAX):
+    sentences = [s for g in groups for s in g]
+    text = " ".join(sentences)
+    if len(text) <= limit:
+        return text
+    # kalimat pertama tiap pertanyaan didahulukan, sisanya masuk selama muat
+    budget = limit - len(ANSWER_MORE) - 1
+    order = [(i, 0) for i, g in enumerate(groups) if g]
+    order += [(i, j) for i, g in enumerate(groups) for j in range(1, len(g))]
+    keep, used = set(), 0
+    for i, j in order:
+        extra = len(groups[i][j]) + (1 if keep else 0)
+        if used + extra <= budget:
+            keep.add((i, j))
+            used += extra
+    chosen = [s for i, g in enumerate(groups) for j, s in enumerate(g) if (i, j) in keep]
+    if not chosen:
+        chosen = [sentences[0][:budget].rsplit(" ", 1)[0]]
+    return " ".join(chosen + [ANSWER_MORE])
+
+
 def respond(text, threshold=DEFAULT_THRESHOLD, now=None):
     t, corrections = normalize(text, threshold)
-    context, frames, sentences, results = {}, [], [], []
+    context, frames, groups, results = {}, [], [], []
     for clause in split_clauses(t):
         frame, k, item = process_clause(clause, context, now)
         frames.append(frame)
-        sentences += k
+        groups.append(k)
         results += item
     answered = {"F07"} if any(r.get("id") == "R17" for r in results) else set()
     used_faqs = []
@@ -406,12 +436,12 @@ def respond(text, threshold=DEFAULT_THRESHOLD, now=None):
         for fid in f["faq"]:
             if fid not in used_faqs and fid not in answered:
                 used_faqs.append(fid)
-    sentences += [f["jawaban"] for f in KB["faq"] if f["id"] in used_faqs]
-    if not sentences:
-        sentences = ["Maaf, saya belum mengerti permintaannya. Coba sebutkan stasiun tujuan "
-                   "atau jam keberangkatan kereta bandara."]
+    groups += [[f["jawaban"]] for f in KB["faq"] if f["id"] in used_faqs]
+    if not any(groups):
+        groups = [["Maaf, saya belum mengerti permintaannya. Coba sebutkan stasiun tujuan "
+                   "atau jam keberangkatan kereta bandara."]]
     return {
-        "answer": " ".join(sentences),
+        "answer": fit_answer(groups),
         "results": results,
         "nlu": {"teks_normal": t.replace("kereta_bandara", "kereta bandara"),
                 "koreksi": corrections, "frames": frames},
