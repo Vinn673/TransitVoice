@@ -1,3 +1,4 @@
+import importlib.util
 import re
 import sys
 from datetime import datetime
@@ -30,40 +31,91 @@ def number_to_words(n):
 
 
 def _fallback_normalize(text):
-    t = re.sub(r"[^a-z0-9\s]", " ", text.lower())
+    t = re.sub(r"[^a-z0-9\s]", " ", (text or "").lower())
     t = re.sub(r"\b\d+\b", lambda m: number_to_words(int(m.group())), t)
     return re.sub(r"\s+", " ", t).strip()
 
 
 def _load_normalizer():
-    for folder in (FOLDER.parent, FOLDER.parent.parent / "TV-dataset-evaluasi"):
-        if (folder / "normalizer.py").exists():
-            sys.path.insert(0, str(folder))
-            from normalizer import normalize_text
-            return normalize_text, str(folder / "normalizer.py")
+    # normalizer.py Orang 4 ada di sebelah salinan logic O4, atau di dataset_experiment pada repo utama.
+    # Dimuat lewat path file supaya sys.path tidak berubah dan paket asr/logic milik O4 tidak ikut terbaca.
+    for path in (FOLDER.parent / "normalizer.py", FOLDER.parent / "dataset_experiment" / "normalizer.py"):
+        if path.exists():
+            spec = importlib.util.spec_from_file_location("normalizer_orang4", path)
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.normalize_text, str(path)
     return _fallback_normalize, "cadangan internal (normalizer.py Orang 4 tidak ditemukan)"
 
 
 normalize_text, NORMALIZER_SOURCE = _load_normalizer()
 
-NUMBER_WORDS = {"satu": 1, "dua": 2, "tiga": 3, "empat": 4, "lima": 5, "enam": 6, "tujuh": 7,
-         "delapan": 8, "sembilan": 9, "sepuluh": 10, "sebelas": 11, "dua belas": 12}
 MODES = {"mrt", "lrt", "krl", "jabodebek"}
 BOOKING_WORDS = {"pesan", "pesankan", "beli", "booking"}
 ROUTE_WORDS = {"rute", "transit", "transitnya", "tarif", "tarifnya", "naik", "turun", "lama", "transfer"}
 CLAUSE_SEPARATORS = ["dan setelah itu", "lalu", "terus", "dan kalau"]
 MODE_LABELS = {"mrt": "MRT", "lrt": "LRT", "krl": "KRL", "ka_bandara": "KA Bandara", "jalan kaki": "jalan kaki"}
+# salah tulis Whisper saat pakai prompt (error analysis); hanya untuk jalur app, bukan evaluasi
+APP_ALIASES = {"ticket": "tiket", "kris": "qris"}
+ANSWER_MAX = 600  # batas teks endpoint /tts di server ASR
+ANSWER_MORE = "Rincian lainnya ada di layar."
 SCHEDULE = KB["jadwal_ka_bandara"]
 
 
-def normalize(text, threshold=DEFAULT_THRESHOLD):
-    t = normalize_text(text)
+UNIT = "satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan"
+NUMBER_RE = rf"(?:(?:{UNIT}) (?:belas|puluh(?: (?:{UNIT}))?|ratus)|sepuluh|sebelas|seratus|{UNIT}|nol)"
+TIME_DIGITS = re.compile(r"\b(?:jam|pukul) (\d{1,2})(?:[.:](\d{2}))?\b(?: (pagi|siang|sore|malam)\b)?", re.IGNORECASE)
+
+
+def words_to_number(words):
+    total = current = 0
+    for w in words:
+        if w == "seratus":
+            total += 100
+        elif w == "ratus":
+            total, current = total + current * 100, 0
+        elif w == "puluh":
+            current *= 10
+        elif w == "belas":
+            current += 10
+        else:
+            current += DIGIT_WORDS.index(w)
+    return total + current
+
+
+def _time_digits(m):
+    # "jam 19.00" diubah jadi "jam tujuh malam" sebelum normalizer, supaya jam 24 tidak terbaca jam 07
+    hour, minute = int(m.group(1)), int(m.group(2) or 0)
+    if hour > 23 or minute > 59:
+        return m.group(0)
+    h12 = hour % 12 or 12
+    if minute == 30:
+        words = f"setengah {number_to_words(h12 % 12 + 1)}"
+    elif minute:
+        words = f"{number_to_words(h12)} lewat {number_to_words(minute)}"
+    else:
+        words = number_to_words(h12)
+    if 0 < hour <= 12:
+        return f"jam {words} {m.group(3).lower()}" if m.group(3) else f"jam {words}"
+    # format 24 jam sudah pasti, jadi "sore"/"malam" yang ikut diucapkan tidak ditulis dua kali
+    period = "pagi" if hour < 11 else "siang" if hour < 15 else "sore" if hour < 19 else "malam"
+    return f"jam {words} {period}"
+
+
+def normalize(text, threshold=DEFAULT_THRESHOLD, aliases=True):
+    t = normalize_text(TIME_DIGITS.sub(_time_digits, text or ""))
+    if aliases:
+        for heard, word in APP_ALIASES.items():
+            t = re.sub(rf"\b{heard}\b", word, t)
     t, corrections = correct_stations(t, threshold)
     return t.replace("kereta bandara", "kereta_bandara"), corrections
 
 
 def split_clauses(t):
     pattern = "|".join(re.escape(p) for p in CLAUSE_SEPARATORS)
+    # "dan" sebelum kata pesan/beli membuka permintaan baru, misalnya "... ke blok m dan pesan satu tiket ..."
+    booking = "|".join(sorted(BOOKING_WORDS))
+    pattern += rf"|dan(?= (?:(?:tolong|sekalian|juga|mau|saya) )*(?:{booking})\b)"
     return [b.strip() for b in re.split(rf"\b(?:{pattern})\b", t) if b.strip()]
 
 
@@ -85,14 +137,21 @@ def find_time(t):
         return "paling_pagi"
     if "terakhir" in t.split() or "paling malam" in t:
         return "terakhir"
-    m = re.search(r"jam (setengah )?(dua belas|\w+)(?: (pagi|siang|sore|malam))?", t)
-    if not m or m.group(2) not in NUMBER_WORDS:
+    m = re.search(rf"\bjam (setengah )?({NUMBER_RE})\b(?: lewat ({NUMBER_RE})\b)?(?: (pagi|siang|sore|malam)\b)?", t)
+    if not m:
         return None
-    time, minute = NUMBER_WORDS[m.group(2)], 0
+    spoken = words_to_number(m.group(2).split())
+    if spoken > 23 or (m.group(1) and spoken == 0):
+        return None
+    time, minute = spoken, 0
     if m.group(1):
         time, minute = time - 1, 30
-    period = m.group(3)
-    if period == "pagi" and time == 12:
+    elif m.group(3) and words_to_number(m.group(3).split()) < 60:
+        minute = words_to_number(m.group(3).split())
+    period = m.group(4)
+    if spoken == 0 or spoken > 12:
+        pass  # sudah format 24 jam, pagi/siang/sore/malam tidak mengubah apa-apa
+    elif period in ("pagi", "malam") and time == 12:
         time = 0
     elif period == "siang" and time < 11:
         time += 12
@@ -104,9 +163,9 @@ def find_time(t):
 
 
 def find_count(t):
-    for words, n in sorted(NUMBER_WORDS.items(), key=lambda x: -len(x[0])):
-        if re.search(rf"\b{words} (tiket|orang)\b", t):
-            return n
+    m = re.search(rf"\b({NUMBER_RE}) (tiket|orang)\b", t)
+    if m:
+        return words_to_number(m.group(1).split())
     return 1 if re.search(r"\btiket\b", t) else None
 
 
@@ -127,8 +186,8 @@ def match_faq(t, intent):
             if f["id"] not in skip and any(re.search(rf"\b{k}\b", t) for k in f["kata_kunci"])]
 
 
-def next_airport_train(time, after=False, now=None):
-    trips = SCHEDULE["perjalanan"]
+def next_airport_train(time, after=False, now=None, trips=None):
+    trips = trips or SCHEDULE["perjalanan"]
     if time == "paling_pagi":
         return trips[0]
     if time == "terakhir":
@@ -284,7 +343,15 @@ def process_clause(t, context, now=None):
         if intent == "pesan_tiket":
             slot["jumlah"] = find_count(t)
         if origin == SCHEDULE["tujuan"]:
-            sentences.append("Maaf, jadwal kereta bandara dari Soekarno Hatta belum ada di data simulasi kiosk.")
+            back = SCHEDULE["perjalanan_dari_bandara"]
+            k = next_airport_train(time, "setelah" in words, now, back)
+            if intent == "pesan_tiket":
+                sentences.append("Maaf, kiosk ini hanya menjual tiket KA Bandara dari BNI City.")
+            elif k:
+                sentences.append(f"Kereta bandara dari Soekarno Hatta ke {display_name(SCHEDULE['asal'])} "
+                               f"berangkat {time_words(k['berangkat'])} dan tiba {time_words(k['tiba'])}.")
+            else:
+                sentences.append(f"Kereta bandara terakhir dari Soekarno Hatta berangkat {time_words(back[-1]['berangkat'])}.")
         else:
             k = next_airport_train(time, after="setelah" in words, now=now)
             if k and time and ":" in time and k["berangkat"] != time and "setelah" not in words:
@@ -335,17 +402,38 @@ def process_clause(t, context, now=None):
     return frame, sentences, item
 
 
-def analyze(text, threshold=DEFAULT_THRESHOLD, now=None):
-    return respond(text, threshold, now)["nlu"]
+def analyze(text, threshold=DEFAULT_THRESHOLD, now=None, aliases=False):
+    return respond(text, threshold, now, aliases)["nlu"]
 
 
-def respond(text, threshold=DEFAULT_THRESHOLD, now=None):
-    t, corrections = normalize(text, threshold)
-    context, frames, sentences, results = {}, [], [], []
+def fit_answer(groups, limit=ANSWER_MAX):
+    sentences = [s for g in groups for s in g]
+    text = " ".join(sentences)
+    if len(text) <= limit:
+        return text
+    # kalimat pertama tiap pertanyaan didahulukan, sisanya masuk selama muat
+    budget = limit - len(ANSWER_MORE) - 1
+    order = [(i, 0) for i, g in enumerate(groups) if g]
+    order += [(i, j) for i, g in enumerate(groups) for j in range(1, len(g))]
+    keep, used = set(), 0
+    for i, j in order:
+        extra = len(groups[i][j]) + (1 if keep else 0)
+        if used + extra <= budget:
+            keep.add((i, j))
+            used += extra
+    chosen = [s for i, g in enumerate(groups) for j, s in enumerate(g) if (i, j) in keep]
+    if not chosen:
+        chosen = [sentences[0][:budget].rsplit(" ", 1)[0]]
+    return " ".join(chosen + [ANSWER_MORE])
+
+
+def respond(text, threshold=DEFAULT_THRESHOLD, now=None, aliases=True):
+    t, corrections = normalize(text, threshold, aliases)
+    context, frames, groups, results = {}, [], [], []
     for clause in split_clauses(t):
         frame, k, item = process_clause(clause, context, now)
         frames.append(frame)
-        sentences += k
+        groups.append(k)
         results += item
     answered = {"F07"} if any(r.get("id") == "R17" for r in results) else set()
     used_faqs = []
@@ -353,15 +441,30 @@ def respond(text, threshold=DEFAULT_THRESHOLD, now=None):
         for fid in f["faq"]:
             if fid not in used_faqs and fid not in answered:
                 used_faqs.append(fid)
-    sentences += [f["jawaban"] for f in KB["faq"] if f["id"] in used_faqs]
-    if not sentences:
-        sentences = ["Maaf, saya belum mengerti permintaannya. Coba sebutkan stasiun tujuan "
-                   "atau jam keberangkatan kereta bandara."]
+    groups += [[f["jawaban"]] for f in KB["faq"] if f["id"] in used_faqs]
+    if not any(groups):
+        groups = [["Maaf, saya belum mengerti permintaannya. Coba sebutkan stasiun tujuan "
+                   "atau jam keberangkatan kereta bandara."]]
     return {
-        "answer": " ".join(sentences),
+        "answer": fit_answer(groups),
         "results": results,
         "nlu": {"teks_normal": t.replace("kereta_bandara", "kereta bandara"),
                 "koreksi": corrections, "frames": frames},
+    }
+
+
+SLOT_KEYS = ("asal", "tujuan", "jumlah", "jam")
+
+
+def process_query(text, use_fuzzy=True):
+    # kontrak O1/O4: "slots" = slot intent pertama; "frames" = slot tiap intent (multi-intent)
+    nlu = analyze(text, DEFAULT_THRESHOLD if use_fuzzy else None)
+    frames = [{"intent": f["intent"], **{k: f["slot"][k] for k in SLOT_KEYS}} for f in nlu["frames"]]
+    return {
+        "corrected_text": nlu["teks_normal"],
+        "intents": [f["intent"] for f in frames],
+        "slots": {k: frames[0][k] for k in SLOT_KEYS} if frames else dict.fromkeys(SLOT_KEYS),
+        "frames": frames,
     }
 
 

@@ -1,5 +1,5 @@
 {
-  "sumber": "TransitVoice_Dataset_dan_Pembagian_Tugas_revisi.docx bagian 3 (ground truth, dikunci 2 Des)",
+  "sumber": "Versi tim: Google Doc tab FIX PROJEK bagian 3, sama dengan ground_truth di metadata.csv Orang 4 (dicek 8 Des)",
   "kalimat": [
     {
       "id": "K01",
@@ -18,7 +18,7 @@
     {
       "id": "K03",
       "jenis": "tiket",
-      "teks": "tolong pesankan tiga tiket kereta bandara dari bni city jam sepuluh malam",
+      "teks": "tolong pesankan tiga tiket kereta bandara dari bni city jam sembilan malam",
       "split": "uji",
       "cepat": true
     },
@@ -74,7 +74,7 @@
     {
       "id": "K11",
       "jenis": "rute",
-      "teks": "dari dukuh atas mau ke blok m naik mrt transit di mana dan tarifnya berapa",
+      "teks": "dari dukuh atas mau ke bogor naik krl transit di mana dan tarifnya berapa",
       "split": "uji",
       "cepat": true
     },
@@ -88,21 +88,21 @@
     {
       "id": "K13",
       "jenis": "rute",
-      "teks": "dari bni city ke stasiun manggarai naik apa dan berapa lama",
+      "teks": "dari bni city ke serpong naik krl transit di stasiun mana dan berapa lama",
       "split": "tuning",
       "cepat": false
     },
     {
       "id": "K14",
       "jenis": "rute",
-      "teks": "saya mau ke cawang dari dukuh atas naik lrt jabodebek tarifnya berapa",
+      "teks": "saya mau ke stasiun halim dari dukuh atas naik lrt jabodebek tarifnya berapa",
       "split": "uji",
       "cepat": true
     },
     {
       "id": "K15",
       "jenis": "rute",
-      "teks": "dari dukuh atas ke bundaran hi naik mrt turun di stasiun mana",
+      "teks": "dari dukuh atas ke grand indonesia naik mrt turun di stasiun mana",
       "split": "uji",
       "cepat": true
     },
@@ -116,7 +116,7 @@
     {
       "id": "K17",
       "jenis": "rute",
-      "teks": "dari dukuh atas ke lebak bulus naik mrt harus transit tidak",
+      "teks": "dari dukuh atas ke tangerang naik krl harus transit di stasiun mana",
       "split": "uji",
       "cepat": true
     },
@@ -130,7 +130,7 @@
     {
       "id": "K19",
       "jenis": "rute",
-      "teks": "dari dukuh atas ke stasiun senayan naik mrt berapa lama perjalanannya",
+      "teks": "dari dukuh atas ke stasiun lebak bulus naik mrt harus transit tidak",
       "split": "tuning",
       "cepat": false
     },
@@ -144,7 +144,7 @@
     {
       "id": "K21",
       "jenis": "panjang",
-      "teks": "saya mau pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore dan setelah itu tanya naik apa dari bandara kembali ke dukuh atas",
+      "teks": "saya mau pesan dua tiket kereta bandara dari bni city ke soekarno hatta jam setengah lima sore dan setelah itu tanya kereta bandara terakhir dari bandara ke bni city jam berapa",
       "split": "uji",
       "cepat": true
     },
@@ -165,7 +165,7 @@
     {
       "id": "K24",
       "jenis": "panjang",
-      "teks": "kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke manggarai naik krl transitnya di mana tolong jelaskan sekalian",
+      "teks": "kalau dari dukuh atas ke bekasi naik lrt tarifnya berapa dan kalau mau ke depok naik krl transitnya di mana tolong jelaskan sekalian",
       "split": "uji",
       "cepat": false
     },

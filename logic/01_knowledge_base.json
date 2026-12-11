@@ -1,8 +1,8 @@
 {
   "meta": {
     "nama": "RailTalk Knowledge Base",
-    "versi": "draf-5",
-    "tanggal": "2026-12-04",
+    "versi": "draf-6",
+    "tanggal": "2026-12-08",
     "penanggung_jawab": "Orang 3 (Logic dan Data)",
     "peringatan": "DATA SIMULASI. Jadwal, tarif, durasi, dan ketersediaan kursi di file ini dibuat untuk keperluan proyek dan BUKAN data resmi KAI, KAI Bandara, KAI Commuter, MRT Jakarta, atau LRT Jabodebek.",
     "sumber_stasiun": "Semua stasiun (KRL, MRT, LRT Jabodebek, LRT Jakarta, KA Bandara, Kalayang, KA Lokal) ada di 02_jaringan_kereta.json, dibaca dari Peta Jaringan KA Perkotaan Jakarta (JakLingko 2023, me/image.png). Nama stasiun di rute memakai nama baku dari file itu.",
@@ -42,6 +42,19 @@
       {"kode": "KAB-115", "berangkat": "18:20", "tiba": "19:10", "kursi_tersedia": 41},
       {"kode": "KAB-117", "berangkat": "20:10", "tiba": "21:00", "kursi_tersedia": 110},
       {"kode": "KAB-119", "berangkat": "22:00", "tiba": "22:50", "kursi_tersedia": 130}
+    ],
+    "keterangan_dari_bandara": "SIMULASI. Keberangkatan dari Soekarno Hatta ke BNI City, hanya untuk menjawab pertanyaan jadwal (kiosk tidak menjual tiket dari bandara).",
+    "perjalanan_dari_bandara": [
+      {"kode": "KAB-102", "berangkat": "06:20", "tiba": "07:10"},
+      {"kode": "KAB-104", "berangkat": "08:10", "tiba": "09:00"},
+      {"kode": "KAB-106", "berangkat": "10:00", "tiba": "10:50"},
+      {"kode": "KAB-108", "berangkat": "11:50", "tiba": "12:40"},
+      {"kode": "KAB-110", "berangkat": "13:40", "tiba": "14:30"},
+      {"kode": "KAB-112", "berangkat": "15:30", "tiba": "16:20"},
+      {"kode": "KAB-114", "berangkat": "17:20", "tiba": "18:10"},
+      {"kode": "KAB-116", "berangkat": "19:10", "tiba": "20:00"},
+      {"kode": "KAB-118", "berangkat": "21:00", "tiba": "21:50"},
+      {"kode": "KAB-120", "berangkat": "22:50", "tiba": "23:40"}
     ]
   },
 
@@ -127,7 +140,28 @@
     {"id": "R20", "asal": "bni city", "tujuan": "manggarai", "moda": ["ka_bandara"],
      "langkah": [{"moda": "ka_bandara", "naik": "bni city", "turun": "manggarai", "arah": "manggarai", "jumlah_stasiun": 1}],
      "transit": [], "jalan_kaki_menit": 0, "durasi_menit": 8, "tarif": 10000,
-     "catatan": "Alternatif dari KRL Sudirman. KRL lebih murah, KA Bandara lebih cepat."}
+     "catatan": "Alternatif dari KRL Sudirman. KRL lebih murah, KA Bandara lebih cepat."},
+    {"id": "R22", "asal": "dukuh atas", "tujuan": "serpong", "moda": ["krl"],
+     "langkah": [
+       {"moda": "krl", "naik": "sudirman", "turun": "tanah abang", "arah": "tanah abang", "jumlah_stasiun": 3},
+       {"moda": "krl", "naik": "tanah abang", "turun": "serpong", "arah": "rangkasbitung", "jumlah_stasiun": 7}
+     ],
+     "transit": ["tanah abang"], "jalan_kaki_menit": 5, "durasi_menit": 40, "tarif": 4000,
+     "catatan": "Transit di Tanah Abang, pindah ke KRL lin Rangkasbitung."},
+    {"id": "R23", "asal": "dukuh atas", "tujuan": "tangerang", "moda": ["krl"],
+     "langkah": [
+       {"moda": "krl", "naik": "sudirman", "turun": "duri", "arah": "kampung bandan", "jumlah_stasiun": 4},
+       {"moda": "krl", "naik": "duri", "turun": "tangerang", "arah": "tangerang", "jumlah_stasiun": 10}
+     ],
+     "transit": ["duri"], "jalan_kaki_menit": 5, "durasi_menit": 50, "tarif": 4000,
+     "catatan": "Transit di Duri, pindah ke KRL lin Tangerang."},
+    {"id": "R24", "asal": "dukuh atas", "tujuan": "depok", "moda": ["krl"],
+     "langkah": [
+       {"moda": "krl", "naik": "sudirman", "turun": "manggarai", "arah": "manggarai", "jumlah_stasiun": 1},
+       {"moda": "krl", "naik": "manggarai", "turun": "depok", "arah": "bogor", "jumlah_stasiun": 12}
+     ],
+     "transit": ["manggarai"], "jalan_kaki_menit": 5, "durasi_menit": 50, "tarif": 4000,
+     "catatan": "Transit di Manggarai, pindah ke KRL lin Bogor."}
   ],
 
   "faq": [
