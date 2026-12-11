@@ -4,6 +4,7 @@ import io
 import json
 import re
 import time
+from pathlib import Path
 import wave
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
@@ -18,11 +19,8 @@ from asr import asr_eval
 from logic.intent_slot import respond
 from asr.vad_stream import SR, StreamingSileroVAD, UtteranceSegmenter, pcm16_to_float32, transcribe_audio
 
-ASR_PROMPT = (
-    "RailTalk, BNI City, Soekarno-Hatta, Dukuh Atas, "
-    "Sudirman, Tangerang, Bogor, Bekasi, Depok, Halim, "
-    "KRL, MRT, LRT, Kereta Bandara, QRIS."
-)
+PROMPT_PATH = Path(__file__).with_name("prompt_stasiun.txt")
+ASR_PROMPT = PROMPT_PATH.read_text(encoding="utf-8").strip()
 
 CFG = {
     "mock": False,
