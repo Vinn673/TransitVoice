@@ -42,7 +42,7 @@ const paymentFailureToggle = byId('toggle-payment-failure');
 const states = {
   ready: ['Siap', 'Mau ke mana hari ini?', 'Sebutkan tujuanmu untuk mencari rute, titik transit, dan tarif.', 'Mulai panggilan'],
   opening: ['Siap', 'Membuka mikrofon', 'Izinkan akses mikrofon di browser untuk mulai.', 'Membuka mikrofon…'],
-  listening: ['Mendengarkan', 'Silakan bicara', 'Tekan Selesai bicara saat ucapanmu sudah lengkap.', 'Selesai bicara'],
+  listening: ['Mendengarkan', 'Silakan bicara', 'Bicara dengan tempo normal dan jelas (maks. 20 detik), lalu tekan Selesai bicara.', 'Selesai bicara'],
   finalizing: ['Memproses', 'Menyelesaikan transkrip', 'Tunggu transkrip final dari server.', 'Menyelesaikan transkrip…'],
   review: ['Konfirmasi', 'Sudah benar?', 'Periksa transkrip sebelum melanjutkan.', 'Konfirmasi & lanjut'],
   editing: ['Konfirmasi', 'Koreksi ucapanmu', 'Ubah kata yang belum sesuai, lalu konfirmasi.', 'Konfirmasi & lanjut'],
