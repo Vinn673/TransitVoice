@@ -55,6 +55,8 @@ BOOKING_WORDS = {"pesan", "pesankan", "beli", "booking"}
 ROUTE_WORDS = {"rute", "transit", "transitnya", "tarif", "tarifnya", "naik", "turun", "lama", "transfer"}
 CLAUSE_SEPARATORS = ["dan setelah itu", "lalu", "terus", "dan kalau"]
 MODE_LABELS = {"mrt": "MRT", "lrt": "LRT", "krl": "KRL", "ka_bandara": "KA Bandara", "jalan kaki": "jalan kaki"}
+# salah tulis Whisper saat pakai prompt (error analysis); hanya untuk jalur app, bukan evaluasi
+APP_ALIASES = {"ticket": "tiket", "kris": "qris"}
 ANSWER_MAX = 600  # batas teks endpoint /tts di server ASR
 ANSWER_MORE = "Rincian lainnya ada di layar."
 SCHEDULE = KB["jadwal_ka_bandara"]
@@ -100,8 +102,11 @@ def _time_digits(m):
     return f"jam {words} {period}"
 
 
-def normalize(text, threshold=DEFAULT_THRESHOLD):
+def normalize(text, threshold=DEFAULT_THRESHOLD, aliases=True):
     t = normalize_text(TIME_DIGITS.sub(_time_digits, text or ""))
+    if aliases:
+        for heard, word in APP_ALIASES.items():
+            t = re.sub(rf"\b{heard}\b", word, t)
     t, corrections = correct_stations(t, threshold)
     return t.replace("kereta bandara", "kereta_bandara"), corrections
 
@@ -397,8 +402,8 @@ def process_clause(t, context, now=None):
     return frame, sentences, item
 
 
-def analyze(text, threshold=DEFAULT_THRESHOLD, now=None):
-    return respond(text, threshold, now)["nlu"]
+def analyze(text, threshold=DEFAULT_THRESHOLD, now=None, aliases=False):
+    return respond(text, threshold, now, aliases)["nlu"]
 
 
 def fit_answer(groups, limit=ANSWER_MAX):
@@ -422,8 +427,8 @@ def fit_answer(groups, limit=ANSWER_MAX):
     return " ".join(chosen + [ANSWER_MORE])
 
 
-def respond(text, threshold=DEFAULT_THRESHOLD, now=None):
-    t, corrections = normalize(text, threshold)
+def respond(text, threshold=DEFAULT_THRESHOLD, now=None, aliases=True):
+    t, corrections = normalize(text, threshold, aliases)
     context, frames, groups, results = {}, [], [], []
     for clause in split_clauses(t):
         frame, k, item = process_clause(clause, context, now)
