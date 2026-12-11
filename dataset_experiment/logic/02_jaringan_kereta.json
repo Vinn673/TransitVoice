@@ -1,0 +1,349 @@
+{
+  "meta": {
+    "nama": "Jaringan kereta perkotaan Jakarta untuk RailTalk",
+    "sumber": "Peta Jaringan KA Perkotaan Jakarta / Jakarta Urban Railway Network Map (JakLingko, 2023, berdasarkan peta KAI), file me/image.png.",
+    "cara_baca": "Kode, urutan, dan nama stasiun dibaca langsung dari peta. Satu objek jalur = satu lin di peta, stasiun ditulis berurutan.",
+    "aturan_teks": "nama ditulis huruf kecil tanpa tanda baca dan angka ditulis sebagai kata (aturan 2.1). Ejaan asli di peta disimpan di nama_peta. Sponsor stasiun MRT (BCA, Mandiri, dll.) tidak dipakai di nama, tetapi tetap dikenali karena nama_peta otomatis menjadi alias.",
+    "berhenti": "false berarti stasiun digambar pudar di peta (tidak dilayani, belum beroperasi, atau kereta tidak berhenti).",
+    "nama_sama": "Stasiun dengan nama sama di moda berbeda (misalnya cawang KRL dan cawang LRT) adalah bangunan berbeda. Graf dihitung per moda, jadi tidak tercampur.",
+    "tidak_dimasukkan": "Lin yang masih direncanakan atau dibangun (MRT fase 2, MRT Timur-Barat, MRT Lingkar Luar, LRT Jakarta Utara, LRT Jakarta pengembangan, KRL Lin JIS) dan KA Lokal Garut Cibatuan karena belum beroperasi atau hanya digambar sebagian.",
+    "beda_dengan_svg": "Dibanding KRL_Jabotabek_Lines.svg (2026): peta ini tidak menggambar Mampang, Cipinang, Rawabebek, dan Pondok Betung; menggambar Sukaresmi (pudar) di lin Bogor dan Parayasa serta Tigaraksa Podomoro (pudar) di lin Rangkasbitung; Jatake digambar pudar. Jumlah stasiun pemberhentian untuk rute di knowledge base tetap sama."
+  },
+  "jalur": [
+    {
+      "id": "bogor",
+      "kode": "B",
+      "moda": "krl",
+      "nama": "KRL Lin Bogor (Jakarta Kota - Nambo/Bogor)",
+      "warna_peta": "merah",
+      "stasiun": [
+        {"kode": "B01", "nama": "jakarta kota", "nama_peta": "Jakarta Kota", "berhenti": true},
+        {"kode": "B02", "nama": "jayakarta", "nama_peta": "Jayakarta", "berhenti": true},
+        {"kode": "B03", "nama": "mangga besar", "nama_peta": "Mangga Besar", "berhenti": true},
+        {"kode": "B04", "nama": "sawah besar", "nama_peta": "Sawah Besar", "berhenti": true},
+        {"kode": "B05", "nama": "juanda", "nama_peta": "Juanda", "berhenti": true},
+        {"kode": "B06", "nama": "gambir", "nama_peta": "Gambir", "berhenti": false},
+        {"kode": "B07", "nama": "gondangdia", "nama_peta": "Gondangdia", "berhenti": true},
+        {"kode": "B08", "nama": "cikini", "nama_peta": "Cikini", "berhenti": true},
+        {"kode": "B09", "nama": "manggarai", "nama_peta": "Manggarai", "berhenti": true},
+        {"kode": "B10", "nama": "tebet", "nama_peta": "Tebet", "berhenti": true},
+        {"kode": "B11", "nama": "cawang", "nama_peta": "Cawang", "berhenti": true},
+        {"kode": "B12", "nama": "duren kalibata", "nama_peta": "Duren Kalibata", "berhenti": true, "alias": ["kalibata"]},
+        {"kode": "B13", "nama": "pasar minggu baru", "nama_peta": "Pasar Minggu Baru", "berhenti": true},
+        {"kode": "B14", "nama": "pasar minggu", "nama_peta": "Pasar Minggu", "berhenti": true},
+        {"kode": "B15", "nama": "tanjung barat", "nama_peta": "Tanjung Barat", "berhenti": true},
+        {"kode": "B16", "nama": "lenteng agung", "nama_peta": "Lenteng Agung", "berhenti": true},
+        {"kode": "B17", "nama": "universitas pancasila", "nama_peta": "Universitas Pancasila", "berhenti": true},
+        {"kode": "B18", "nama": "universitas indonesia", "nama_peta": "Universitas Indonesia", "berhenti": true, "alias": ["ui"]},
+        {"kode": "B19", "nama": "pondok cina", "nama_peta": "Pondok Cina", "berhenti": true},
+        {"kode": "B20", "nama": "depok baru", "nama_peta": "Depok Baru", "berhenti": true},
+        {"kode": "B21", "nama": "depok", "nama_peta": "Depok", "berhenti": true},
+        {"kode": "B22", "nama": "citayam", "nama_peta": "Citayam", "berhenti": true},
+        {"kode": "B23", "nama": "bojong gede", "nama_peta": "Bojong Gede", "berhenti": true, "alias": ["bojonggede"]},
+        {"kode": "B24", "nama": "cilebut", "nama_peta": "Cilebut", "berhenti": true},
+        {"kode": "B25", "nama": "sukaresmi", "nama_peta": "Sukaresmi", "berhenti": false},
+        {"kode": "B26", "nama": "bogor", "nama_peta": "Bogor", "berhenti": true}
+      ],
+      "cabang": [
+        {
+          "dari": "citayam",
+          "nama": "Cabang Nambo",
+          "stasiun": [
+            {"kode": "b23", "nama": "pondok rajeg", "nama_peta": "Pondok Rajeg", "berhenti": false},
+            {"kode": "b24", "nama": "cibinong", "nama_peta": "Cibinong", "berhenti": true},
+            {"kode": "b25", "nama": "gunung putri", "nama_peta": "Gunung Putri", "berhenti": false},
+            {"kode": "b26", "nama": "nambo", "nama_peta": "Nambo", "berhenti": true}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cikarang",
+      "kode": "C",
+      "moda": "krl",
+      "nama": "KRL Lin Cikarang (Loop Line)",
+      "warna_peta": "biru muda",
+      "stasiun": [
+        {"kode": "C01", "nama": "pondok jati", "nama_peta": "Pondok Jati", "berhenti": true},
+        {"kode": "C02", "nama": "kramat", "nama_peta": "Kramat", "berhenti": true},
+        {"kode": "C03", "nama": "gang sentiong", "nama_peta": "Gang Sentiong", "berhenti": true},
+        {"kode": "C04", "nama": "pasar senen", "nama_peta": "Pasar Senen", "berhenti": true, "alias": ["senen"]},
+        {"kode": "C05", "nama": "kemayoran", "nama_peta": "Kemayoran", "berhenti": true},
+        {"kode": "C06", "nama": "rajawali", "nama_peta": "Rajawali", "berhenti": true},
+        {"kode": "C07", "nama": "kampung bandan", "nama_peta": "Kampung Bandan", "berhenti": true},
+        {"kode": "C08", "nama": "angke", "nama_peta": "Angke", "berhenti": true},
+        {"kode": "C09", "nama": "duri", "nama_peta": "Duri", "berhenti": true},
+        {"kode": "C10", "nama": "tanah abang", "nama_peta": "Tanah Abang", "berhenti": true, "alias": ["tanahabang"]},
+        {"kode": "C11a", "nama": "karet", "nama_peta": "Karet", "berhenti": true},
+        {"kode": "C11", "nama": "bni city", "nama_peta": "BNI City", "berhenti": true, "alias": ["sudirman baru", "bni city station"]},
+        {"kode": "C12", "nama": "sudirman", "nama_peta": "Dukuh Atas BNI/Sudirman", "berhenti": true},
+        {"kode": "C13", "nama": "manggarai", "nama_peta": "Manggarai", "berhenti": true},
+        {"kode": "C14", "nama": "matraman", "nama_peta": "Matraman", "berhenti": true},
+        {"kode": "C15", "nama": "jatinegara", "nama_peta": "Jatinegara", "berhenti": true},
+        {"kode": "C16", "nama": "klender", "nama_peta": "Klender", "berhenti": true},
+        {"kode": "C17", "nama": "buaran", "nama_peta": "Buaran", "berhenti": true},
+        {"kode": "C18", "nama": "klender baru", "nama_peta": "Klender Baru", "berhenti": true},
+        {"kode": "C19", "nama": "cakung", "nama_peta": "Cakung", "berhenti": true},
+        {"kode": "C20", "nama": "kranji", "nama_peta": "Kranji", "berhenti": true},
+        {"kode": "C21", "nama": "bekasi", "nama_peta": "Bekasi", "berhenti": true},
+        {"kode": "C22", "nama": "bekasi timur", "nama_peta": "Bekasi Timur", "berhenti": true},
+        {"kode": "C23", "nama": "tambun", "nama_peta": "Tambun", "berhenti": true},
+        {"kode": "C24", "nama": "cibitung", "nama_peta": "Cibitung", "berhenti": true},
+        {"kode": "C25", "nama": "metland telaga murni", "nama_peta": "Metland Telaga Murni", "berhenti": true, "alias": ["telaga murni", "telagamurni"]},
+        {"kode": "C26", "nama": "cikarang", "nama_peta": "Cikarang", "berhenti": true}
+      ],
+      "sambungan": [
+        ["pondok jati", "jatinegara"]
+      ],
+      "catatan": "Loop: Pondok Jati (C01) tersambung kembali ke Jatinegara (C15). Urutan kode C10, C11a, C11, C12 sesuai peta (Karet diberi kode C11a)."
+    },
+    {
+      "id": "rangkasbitung",
+      "kode": "R",
+      "moda": "krl",
+      "nama": "KRL Lin Rangkasbitung (Tanah Abang - Rangkasbitung)",
+      "warna_peta": "hijau muda",
+      "stasiun": [
+        {"kode": "R01", "nama": "tanah abang", "nama_peta": "Tanah Abang", "berhenti": true, "alias": ["tanahabang"]},
+        {"kode": "R02", "nama": "palmerah", "nama_peta": "Palmerah", "berhenti": true},
+        {"kode": "R03", "nama": "kebayoran", "nama_peta": "Kebayoran", "berhenti": true},
+        {"kode": "R04", "nama": "pondok ranji", "nama_peta": "Pondok Ranji", "berhenti": true},
+        {"kode": "R05", "nama": "jurangmangu", "nama_peta": "Jurangmangu", "berhenti": true},
+        {"kode": "R06", "nama": "sudimara", "nama_peta": "Sudimara", "berhenti": true},
+        {"kode": "R07", "nama": "rawa buntu", "nama_peta": "Rawa Buntu", "berhenti": true, "alias": ["rawabuntu"]},
+        {"kode": "R08", "nama": "serpong", "nama_peta": "Serpong", "berhenti": true},
+        {"kode": "R09", "nama": "cisauk", "nama_peta": "Cisauk", "berhenti": true},
+        {"kode": "R10", "nama": "cicayur", "nama_peta": "Cicayur", "berhenti": true},
+        {"kode": "R11", "nama": "jatake", "nama_peta": "Jatake", "berhenti": false},
+        {"kode": "R12", "nama": "parung panjang", "nama_peta": "Parung Panjang", "berhenti": true, "alias": ["parungpanjang"]},
+        {"kode": "R13", "nama": "parayasa", "nama_peta": "Parayasa", "berhenti": false},
+        {"kode": "R14", "nama": "cilejit", "nama_peta": "Cilejit", "berhenti": true},
+        {"kode": "R15", "nama": "daru", "nama_peta": "Daru", "berhenti": true},
+        {"kode": "R16", "nama": "tenjo", "nama_peta": "Tenjo", "berhenti": true},
+        {"kode": "R17", "nama": "tigaraksa podomoro", "nama_peta": "Tigaraksa Podomoro", "berhenti": false},
+        {"kode": "R18", "nama": "tigaraksa", "nama_peta": "Tigaraksa", "berhenti": true},
+        {"kode": "R19", "nama": "cikoya", "nama_peta": "Cikoya", "berhenti": true},
+        {"kode": "R20", "nama": "maja", "nama_peta": "Maja", "berhenti": true},
+        {"kode": "R21", "nama": "citeras", "nama_peta": "Citeras", "berhenti": true},
+        {"kode": "R22", "nama": "rangkasbitung", "nama_peta": "Rangkasbitung", "berhenti": true}
+      ]
+    },
+    {
+      "id": "tangerang",
+      "kode": "T",
+      "moda": "krl",
+      "nama": "KRL Lin Tangerang (Duri - Tangerang)",
+      "warna_peta": "cokelat",
+      "stasiun": [
+        {"kode": "T01", "nama": "duri", "nama_peta": "Duri", "berhenti": true},
+        {"kode": "T02", "nama": "grogol", "nama_peta": "Grogol", "berhenti": true},
+        {"kode": "T03", "nama": "pesing", "nama_peta": "Pesing", "berhenti": true},
+        {"kode": "T04", "nama": "taman kota", "nama_peta": "Taman Kota", "berhenti": true},
+        {"kode": "T05", "nama": "bojong indah", "nama_peta": "Bojong Indah", "berhenti": true},
+        {"kode": "T06", "nama": "rawa buaya", "nama_peta": "Rawa Buaya", "berhenti": true},
+        {"kode": "T07", "nama": "kali deres", "nama_peta": "Kali Deres", "berhenti": true, "alias": ["kalideres"]},
+        {"kode": "T08", "nama": "poris", "nama_peta": "Poris", "berhenti": true},
+        {"kode": "T09", "nama": "batu ceper", "nama_peta": "Batu Ceper", "berhenti": true, "alias": ["batuceper"]},
+        {"kode": "T10", "nama": "tanah tinggi", "nama_peta": "Tanah Tinggi", "berhenti": true},
+        {"kode": "T11", "nama": "tangerang", "nama_peta": "Tangerang", "berhenti": true}
+      ]
+    },
+    {
+      "id": "tanjung_priok",
+      "kode": "TP",
+      "moda": "krl",
+      "nama": "KRL Lin Tanjung Priok (Jakarta Kota - Tanjung Priok)",
+      "warna_peta": "merah muda",
+      "stasiun": [
+        {"kode": "TP01", "nama": "jakarta kota", "nama_peta": "Jakarta Kota", "berhenti": true},
+        {"kode": "TP02", "nama": "kampung bandan", "nama_peta": "Kampung Bandan", "berhenti": true},
+        {"kode": "TP03", "nama": "ancol", "nama_peta": "Ancol", "berhenti": true},
+        {"kode": "TP04", "nama": "jis", "nama_peta": "JIS", "berhenti": true, "alias": ["jakarta international stadium"]},
+        {"kode": "TP05", "nama": "tanjung priok", "nama_peta": "Tanjung Priok", "berhenti": true}
+      ]
+    },
+    {
+      "id": "mrt_utara_selatan",
+      "kode": "M",
+      "moda": "mrt",
+      "nama": "MRT Jakarta Lin Utara-Selatan (Lebak Bulus - Bundaran HI)",
+      "warna_peta": "merah tua",
+      "stasiun": [
+        {"kode": "M01", "nama": "lebak bulus", "nama_peta": "Lebak Bulus", "berhenti": true, "alias": ["lebak bulus grab"]},
+        {"kode": "M02", "nama": "fatmawati", "nama_peta": "Fatmawati Indomaret", "berhenti": true},
+        {"kode": "M03", "nama": "cipete raya", "nama_peta": "Cipete Raya Bank BTN", "berhenti": true, "alias": ["cipete"]},
+        {"kode": "M04", "nama": "haji nawi", "nama_peta": "Haji Nawi", "berhenti": true},
+        {"kode": "M05", "nama": "blok a", "nama_peta": "Blok A", "berhenti": true},
+        {"kode": "M06", "nama": "blok m", "nama_peta": "Blok M BCA", "berhenti": true},
+        {"kode": "M07", "nama": "asean", "nama_peta": "ASEAN", "berhenti": true},
+        {"kode": "M08", "nama": "senayan", "nama_peta": "Senayan", "berhenti": true, "alias": ["senayan mastercard"]},
+        {"kode": "M09", "nama": "istora", "nama_peta": "Istora Mandiri", "berhenti": true},
+        {"kode": "M10", "nama": "bendungan hilir", "nama_peta": "Bendungan Hilir", "berhenti": true, "alias": ["benhil"]},
+        {"kode": "M11", "nama": "setiabudi", "nama_peta": "Setiabudi Astra", "berhenti": true},
+        {"kode": "M12", "nama": "dukuh atas bni", "nama_peta": "Dukuh Atas BNI", "berhenti": true, "alias": ["mrt dukuh atas bni"]},
+        {"kode": "M13", "nama": "bundaran hi", "nama_peta": "Bundaran HI", "berhenti": true, "alias": ["bundaran hi bank dki", "bundaran hotel indonesia", "grand indonesia"]}
+      ]
+    },
+    {
+      "id": "lrt_bekasi",
+      "kode": "BK",
+      "moda": "lrt",
+      "nama": "LRT Jabodebek Lin Bekasi (Dukuh Atas - Jati Mulya)",
+      "warna_peta": "hijau tua",
+      "stasiun": [
+        {"kode": "BK01", "nama": "dukuh atas bni", "nama_peta": "Dukuh Atas BNI", "berhenti": true, "alias": ["lrt dukuh atas bni"]},
+        {"kode": "BK02", "nama": "setiabudi", "nama_peta": "Setiabudi", "berhenti": true},
+        {"kode": "BK03", "nama": "rasuna said", "nama_peta": "Rasuna Said", "berhenti": true},
+        {"kode": "BK04", "nama": "kuningan", "nama_peta": "Kuningan", "berhenti": true},
+        {"kode": "BK05", "nama": "pancoran", "nama_peta": "Pancoran", "berhenti": true, "alias": ["pancoran bank bjb"]},
+        {"kode": "BK06", "nama": "cikoko", "nama_peta": "Cikoko", "berhenti": true},
+        {"kode": "BK07", "nama": "ciliwung", "nama_peta": "Ciliwung", "berhenti": true},
+        {"kode": "BK08", "nama": "cawang", "nama_peta": "Cawang", "berhenti": true},
+        {"kode": "BK09", "nama": "halim", "nama_peta": "Halim", "berhenti": true},
+        {"kode": "BK10", "nama": "jati bening baru", "nama_peta": "Jati Bening Baru", "berhenti": true, "alias": ["jatibening baru", "jatibening", "jati bening"]},
+        {"kode": "BK11", "nama": "cikunir satu", "nama_peta": "Cikunir 1", "berhenti": true},
+        {"kode": "BK12", "nama": "cikunir dua", "nama_peta": "Cikunir 2", "berhenti": true},
+        {"kode": "BK13", "nama": "bekasi barat", "nama_peta": "Bekasi Barat", "berhenti": true},
+        {"kode": "BK14", "nama": "jati mulya", "nama_peta": "Jati Mulya", "berhenti": true, "alias": ["jatimulya"]}
+      ]
+    },
+    {
+      "id": "lrt_cibubur",
+      "kode": "CB",
+      "moda": "lrt",
+      "nama": "LRT Jabodebek Lin Cibubur (Dukuh Atas - Harjamukti)",
+      "warna_peta": "biru tua",
+      "stasiun": [
+        {"kode": "CB01", "nama": "dukuh atas bni", "nama_peta": "Dukuh Atas BNI", "berhenti": true, "alias": ["lrt dukuh atas bni"]},
+        {"kode": "CB02", "nama": "setiabudi", "nama_peta": "Setiabudi", "berhenti": true},
+        {"kode": "CB03", "nama": "rasuna said", "nama_peta": "Rasuna Said", "berhenti": true},
+        {"kode": "CB04", "nama": "kuningan", "nama_peta": "Kuningan", "berhenti": true},
+        {"kode": "CB05", "nama": "pancoran", "nama_peta": "Pancoran", "berhenti": true, "alias": ["pancoran bank bjb"]},
+        {"kode": "CB06", "nama": "cikoko", "nama_peta": "Cikoko", "berhenti": true},
+        {"kode": "CB07", "nama": "ciliwung", "nama_peta": "Ciliwung", "berhenti": true},
+        {"kode": "CB08", "nama": "cawang", "nama_peta": "Cawang", "berhenti": true},
+        {"kode": "CB09", "nama": "tmii", "nama_peta": "TMII", "berhenti": true, "alias": ["taman mini", "taman mini indonesia indah"]},
+        {"kode": "CB10", "nama": "kampung rambutan", "nama_peta": "Kampung Rambutan", "berhenti": true},
+        {"kode": "CB11", "nama": "ciracas", "nama_peta": "Ciracas", "berhenti": true},
+        {"kode": "CB12", "nama": "harjamukti", "nama_peta": "Harjamukti", "berhenti": true, "alias": ["cibubur"]}
+      ],
+      "catatan": "CB01 sampai CB08 adalah stasiun yang sama dengan BK01 sampai BK08. Kedua lin berpisah di Cawang."
+    },
+    {
+      "id": "lrt_jakarta",
+      "kode": "S",
+      "moda": "lrt_jakarta",
+      "nama": "LRT Jakarta Lin Selatan (Pegangsaan Dua - Velodrome)",
+      "warna_peta": "oranye",
+      "stasiun": [
+        {"kode": "S01", "nama": "pegangsaan dua", "nama_peta": "Pegangsaan Dua", "berhenti": true},
+        {"kode": "S02", "nama": "boulevard utara", "nama_peta": "Boulevard Utara", "berhenti": true},
+        {"kode": "S03", "nama": "boulevard selatan", "nama_peta": "Boulevard Selatan", "berhenti": true},
+        {"kode": "S04", "nama": "pulomas", "nama_peta": "Pulomas", "berhenti": true},
+        {"kode": "S05", "nama": "equestrian", "nama_peta": "Equestrian", "berhenti": true},
+        {"kode": "S06", "nama": "velodrome", "nama_peta": "Velodrome", "berhenti": true}
+      ]
+    },
+    {
+      "id": "ka_bandara",
+      "kode": "A",
+      "moda": "ka_bandara",
+      "nama": "KA Bandara Soekarno-Hatta (Manggarai - Soekarno-Hatta)",
+      "warna_peta": "biru dongker",
+      "stasiun": [
+        {"kode": "A01", "nama": "manggarai", "nama_peta": "Manggarai", "berhenti": true},
+        {"kode": "A02", "nama": "bni city", "nama_peta": "BNI City", "berhenti": true, "alias": ["sudirman baru", "bni city station"]},
+        {"kode": "A03", "nama": "duri", "nama_peta": "Duri", "berhenti": true},
+        {"kode": "A04", "nama": "batu ceper", "nama_peta": "Batu Ceper", "berhenti": true, "alias": ["batuceper"]},
+        {"kode": "A05", "nama": "soekarno hatta", "nama_peta": "Soekarno-Hatta Airport", "berhenti": true, "alias": ["bandara soekarno hatta", "stasiun bandara soekarno hatta", "bandara", "soetta", "bandara cengkareng"]}
+      ],
+      "catatan": "Menurut peta, KA Bandara tidak berhenti di Rawa Buaya."
+    },
+    {
+      "id": "kalayang",
+      "kode": "✈",
+      "moda": "kalayang",
+      "nama": "Kalayang / Skytrain Bandara Soekarno-Hatta",
+      "warna_peta": "abu-abu",
+      "stasiun": [
+        {"kode": "01", "nama": "terminal satu", "nama_peta": "Terminal 1", "berhenti": true},
+        {"kode": "02", "nama": "soekarno hatta", "nama_peta": "Soekarno-Hatta Airport", "berhenti": true},
+        {"kode": "03", "nama": "terminal dua", "nama_peta": "Terminal 2", "berhenti": true},
+        {"kode": "04", "nama": "terminal tiga", "nama_peta": "Terminal 3", "berhenti": true}
+      ],
+      "catatan": "Kode stasiun di peta memakai simbol pesawat. Stasiun 02 bersambung dengan Stasiun KA Bandara (A05)."
+    },
+    {
+      "id": "ka_lokal_merak",
+      "kode": "LM",
+      "moda": "ka_lokal",
+      "nama": "KA Lokal Merak (Rangkasbitung - Merak)",
+      "warna_peta": "hijau",
+      "stasiun": [
+        {"kode": "LM01", "nama": "rangkasbitung", "nama_peta": "Rangkasbitung", "berhenti": true},
+        {"kode": "LM02", "nama": "jambu baru", "nama_peta": "Jambu Baru", "berhenti": true},
+        {"kode": "LM03", "nama": "catang", "nama_peta": "Catang", "berhenti": true},
+        {"kode": "LM04", "nama": "cikeusal", "nama_peta": "Cikeusal", "berhenti": true},
+        {"kode": "LM05", "nama": "walantaka", "nama_peta": "Walantaka", "berhenti": true},
+        {"kode": "LM06", "nama": "serang", "nama_peta": "Serang", "berhenti": true},
+        {"kode": "LM07", "nama": "karangantu", "nama_peta": "Karangantu", "berhenti": true},
+        {"kode": "LM08", "nama": "tonjongbaru", "nama_peta": "Tonjongbaru", "berhenti": true},
+        {"kode": "LM09", "nama": "cilegon", "nama_peta": "Cilegon", "berhenti": true},
+        {"kode": "LM10", "nama": "krenceng", "nama_peta": "Krenceng", "berhenti": true},
+        {"kode": "LM11", "nama": "merak", "nama_peta": "Merak", "berhenti": true}
+      ]
+    },
+    {
+      "id": "ka_lokal_walahar",
+      "kode": "LW",
+      "moda": "ka_lokal",
+      "nama": "KA Lokal Walahar (Cikarang - Purwakarta)",
+      "warna_peta": "abu-abu",
+      "stasiun": [
+        {"kode": "LW01", "nama": "cikarang", "nama_peta": "Cikarang", "berhenti": true},
+        {"kode": "LW02", "nama": "lemahabang", "nama_peta": "Lemahabang", "berhenti": true},
+        {"kode": "LW03", "nama": "kedunggedeh", "nama_peta": "Kedunggedeh", "berhenti": true},
+        {"kode": "LW04", "nama": "karawang", "nama_peta": "Karawang", "berhenti": true},
+        {"kode": "LW05", "nama": "klari", "nama_peta": "Klari", "berhenti": true},
+        {"kode": "LW06", "nama": "kosambi", "nama_peta": "Kosambi", "berhenti": true},
+        {"kode": "LW07", "nama": "dawuan", "nama_peta": "Dawuan", "berhenti": true},
+        {"kode": "LW08", "nama": "cikampek", "nama_peta": "Cikampek", "berhenti": true},
+        {"kode": "LW09", "nama": "cibungur", "nama_peta": "Cibungur", "berhenti": true},
+        {"kode": "LW10", "nama": "purwakarta", "nama_peta": "Purwakarta", "berhenti": true}
+      ]
+    },
+    {
+      "id": "ka_pangrango",
+      "kode": "PG",
+      "moda": "ka_lokal",
+      "nama": "KA Pangrango (Bogor - Sukabumi)",
+      "warna_peta": "hijau pucat",
+      "stasiun": [
+        {"kode": "PG00", "nama": "bogor", "nama_peta": "Bogor", "berhenti": true},
+        {"kode": "PG01", "nama": "bogor paledang", "nama_peta": "Bogor Paledang", "berhenti": true},
+        {"kode": "PG02", "nama": "batutulis", "nama_peta": "Batutulis", "berhenti": true},
+        {"kode": "PG03", "nama": "ciomas", "nama_peta": "Ciomas", "berhenti": false},
+        {"kode": "PG04", "nama": "maseng", "nama_peta": "Maseng", "berhenti": true},
+        {"kode": "PG05", "nama": "cigombong", "nama_peta": "Cigombong", "berhenti": true},
+        {"kode": "PG06", "nama": "cicurug", "nama_peta": "Cicurug", "berhenti": true},
+        {"kode": "PG07", "nama": "parungkuda", "nama_peta": "Parungkuda", "berhenti": true},
+        {"kode": "PG08", "nama": "cibadak", "nama_peta": "Cibadak", "berhenti": true},
+        {"kode": "PG09", "nama": "karangtengah", "nama_peta": "Karangtengah", "berhenti": true},
+        {"kode": "PG10", "nama": "cisaat", "nama_peta": "Cisaat", "berhenti": true},
+        {"kode": "PG11", "nama": "sukabumi", "nama_peta": "Sukabumi", "berhenti": true}
+      ]
+    },
+    {
+      "id": "ka_lokal_siliwangi",
+      "kode": "SW",
+      "moda": "ka_lokal",
+      "nama": "KA Lokal Siliwangi (Sukabumi - Cipatat)",
+      "warna_peta": "kuning",
+      "stasiun": [
+        {"kode": "SW01", "nama": "sukabumi", "nama_peta": "Sukabumi", "berhenti": true},
+        {"kode": "SW02", "nama": "gandasoli", "nama_peta": "Gandasoli", "berhenti": true}
+      ],
+      "catatan": "Di peta hanya digambar sampai Gandasoli, lalu panah ke Cipatat."
+    }
+  ]
+}

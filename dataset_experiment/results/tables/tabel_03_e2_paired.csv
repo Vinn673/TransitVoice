@@ -1,0 +1,3 @@
+Skenario,N,WER_Corpus_%,WER_Mean_%,CER_Mean_%,S,D,I,Intent_Acc_%,Slot_Acc_%,NonNull_F1_%,First_Partial_Med_s,First_Partial_Mean_s,Final_Lat_Med_s,Final_Lat_Mean_s,RTF_Mean,VAD_Kosong,Durasi_Mean_s
+Baseline Normal,50,26.09,26.62,8.11,135,50,12,88.0,60.0,46.84,2.4,2.68,1.46,1.57,0.203,0,9.04
+E2 Bicara Cepat,50,31.52,32.77,11.48,173,49,16,84.0,56.0,38.99,2.4,2.63,1.49,1.64,0.275,0,6.32
